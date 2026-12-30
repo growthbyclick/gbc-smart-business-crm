@@ -342,11 +342,30 @@ input,select,textarea{font-size:16px}
   .drawer .sheet{width:min(320px,88vw);padding:20px}
 }
 </style>
+
+<style id="smooth-fix-v3">
+/* v3: stable header, no shrink jump, light motion */
+html{scroll-padding-top:86px}
+section,[id]{scroll-margin-top:86px}
+header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(8px) saturate(1.1);-webkit-backdrop-filter:blur(8px) saturate(1.1);transform:translateZ(0);will-change:box-shadow;transition:box-shadow .25s ease}
+header.scrolled{box-shadow:0 6px 20px rgba(10,26,47,.10)}
+.wrap.nav,.nav{height:68px;padding-top:0!important;padding-bottom:0!important;align-items:center}
+header.scrolled .wrap.nav,header.scrolled .nav{padding-top:0!important;padding-bottom:0!important}
+.trialbar{position:relative;z-index:1}
+.gbc-logo-img{width:46px;height:46px;object-fit:contain;flex:none;display:block}
+.footlogo-img{width:56px;height:56px;object-fit:contain;display:block;margin-bottom:14px}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease}
+.reveal.in{opacity:1;transform:none}
+.card,.plan,.btn,.iconbtn,.tab,.mpchip{transition:transform .22s ease,box-shadow .22s ease,background-color .22s ease,border-color .22s ease}
+.card:hover{transform:translateY(-3px)}
+@media(max-width:640px){.wrap.nav,.nav{height:64px}.gbc-logo-img{width:42px;height:42px}html{scroll-padding-top:78px}section,[id]{scroll-margin-top:78px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
 </head>
 <body>
 <div class="trialbar"><b>FREE TRIAL LIVE</b> — Label Cropper abhi sab sellers ke liye bilkul free hai</div>
 <header id="hdr"><div class="wrap nav">
-<div class="logo glogo" role="img" aria-label="Growth By Click logo"></div>
+<img class="gbc-logo-img" src="gbc-logo-v3.png?v=3" alt="Growth By Click logo" width="46" height="46">
 <div class="brand"><b>GBC <span class="teal">SellerHub</span></b><span>E-COMMERCE SOLUTIONS</span></div>
 <nav class="navlinks">
 <a href="#alltools">All Tools</a><a href="#tool">Label Crop</a><a href="#sh-pricing">Pricing</a><a href="#management">Management</a><a href="#contact">Contact</a>
@@ -358,7 +377,7 @@ input,select,textarea{font-size:16px}
 </div></header>
 
 <div class="drawer" id="drawer"><div class="scrim" id="drawerScrim"></div><div class="sheet">
-<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px"><div class="logo glogo" role="img" aria-label="Growth By Click logo"></div><div class="brand"><b>GBC <span class="teal">SellerHub</span></b><span>E-COMMERCE SOLUTIONS</span></div>
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px"><img class="gbc-logo-img" src="gbc-logo-v3.png?v=3" alt="Growth By Click logo" width="46" height="46"><div class="brand"><b>GBC <span class="teal">SellerHub</span></b><span>E-COMMERCE SOLUTIONS</span></div>
 <button class="iconbtn" id="drawerClose" style="margin-left:auto"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
 <a class="mlink" href="#top">Home <span>›</span></a>
 <a class="mlink" href="#management">Management <span>›</span></a>
@@ -696,7 +715,7 @@ input,select,textarea{font-size:16px}
 
 <footer><div class="wrap">
 <div class="footgrid">
-<div><div class="glogo footlogo" role="img" aria-label="Growth By Click logo"></div><h4>GBC SellerHub</h4><p>Growth By Click ka seller platform — free label tools, marketplace account management aur GST help, ek hi jagah.</p><p style="margin-top:12px"><i>Click. Grow. Repeat.</i></p></div>
+<div><img class="footlogo-img" src="gbc-logo-v3.png?v=3" alt="Growth By Click logo" width="56" height="56"><h4>GBC SellerHub</h4><p>Growth By Click ka seller platform — free label tools, marketplace account management aur GST help, ek hi jagah.</p><p style="margin-top:12px"><i>Click. Grow. Repeat.</i></p></div>
 <div><h4>Navigation</h4><a href="#top">Home</a><a href="#management">Management</a><a href="#gst">Get GST</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#contact">Contact</a></div>
 <div><h4>Services</h4><a href="#tool">Label Crop (FREE)</a><a href="#tools">Seller Tools</a><a href="#management">Account Management</a><a href="#gst">GST Services</a><a href="#sh-pricing">SellerHub Pricing</a><a href="app.html">Seller Login</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms</a><a href="#refund">Refund Policy</a></div>
 <div><h4>Marketplaces</h4><a href="#tool">Meesho</a><a href="#tool">Flipkart</a><a href="#tool">Amazon</a><a href="#tool">Snapdeal</a><a href="https://www.instagram.com/growthbyclick.co" target="_blank">Instagram @growthbyclick.co</a></div>
@@ -726,7 +745,7 @@ input,select,textarea{font-size:16px}
 const $=id=>document.getElementById(id);
 const API='https://gbc-account-panel-api.vercel.app/api/v1';
 /* header + drawer + reveal */
-window.addEventListener('scroll',()=>$('hdr').classList.toggle('scrolled',scrollY>10),{passive:true});
+(function(){var hdr=$('hdr'),ticking=false,state=false;function upd(){var y=window.scrollY||0;var on=state?y>4:y>24;if(on!==state){state=on;hdr.classList.toggle('scrolled',on);}ticking=false;}window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(upd);}},{passive:true});upd();})();
 const drawer=$('drawer');
 const closeDrawer=()=>{drawer.classList.remove('open');document.body.style.overflow='';};
 $('burgerBtn').onclick=()=>{drawer.classList.add('open');document.body.style.overflow='hidden';};
