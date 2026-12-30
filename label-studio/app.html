@@ -283,7 +283,7 @@ async function enterDash(){
 async function refreshMe(){ME=await api('/sellerhub/me');}
 function render(){
   document.querySelectorAll('#sideNav button').forEach(b=>b.classList.toggle('on',b.dataset.p===page));
-  $('pageTitle').textContent=(PAGES.find(p=>p[0]===page)||[])[1].replace(/^\S+\s/,'');
+  $('pageTitle').textContent=((PAGES.find(p=>p[0]===page)||[])[1]||'').replace(/<svg[\s\S]*?<\/svg>\s*/,'').trim();
   ({overview:pgOverview,accounts:pgAccounts,shipping:pgShipping,pdf:pgPdf,product:pgProduct,analytics:pgAnalytics,
     finance:pgFinance,ai:pgAi,files:pgFiles,notifications:pgNotifs,subscription:pgSub,profile:pgProfile,help:pgHelp}[page]||pgOverview)();
   window.scrollTo(0,0);

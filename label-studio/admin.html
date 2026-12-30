@@ -146,7 +146,87 @@ footer a, .foot a{padding:5px 0}
   *{animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
 :focus-visible{outline:3px solid rgba(0,138,158,.55);outline-offset:2px}
-</style></head><body>
+</style>
+<style id="admin26">
+:root{--navy:#0A1A2F;--teal:#00AEEF;--deep:#013C48;--bg:#F4F7FA;--txt:#172B3A;--mut:#5b7183;--line:#e2ebf1}
+body{font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1{font-size:22px!important;letter-spacing:-.4px;color:var(--navy);line-height:1.2}
+h3{font-size:16px;letter-spacing:-.2px}
+.card{border-radius:16px;padding:18px;box-shadow:0 4px 18px rgba(10,26,47,.045)}
+.card:hover{transform:none}
+.btn{border-radius:10px;padding:10px 16px;font-size:14px;transition:filter .15s,transform .15s}
+.btn:hover{filter:brightness(1.06)}.btn:active{transform:scale(.98)}
+.btn.small{padding:8px 13px;font-size:13px}
+input,select,textarea{border-radius:10px;padding:10px 12px;font-size:14px}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(0,174,239,.45);border-color:var(--teal)}
+/* sidebar */
+.side{width:248px;padding:22px 14px;background:linear-gradient(180deg,#0A1A2F,#013C48)}
+.sidelogo,.adminlogo{width:52px;height:52px;margin:0 6px 10px}
+.sidebrand{color:#fff;font-weight:800;font-size:17px;padding:0 8px;letter-spacing:-.2px}
+.sidesub{color:#8fc3d9;font-size:10px;letter-spacing:2.4px;font-weight:800;padding:2px 8px 0}
+.side nav{margin-top:16px;gap:2px}
+.navgroup{color:#7fa8bc;font-size:10.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;padding:14px 12px 5px}
+.side nav button{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;font-size:13.5px;font-weight:600;color:#c4dde9;transition:background .15s,color .15s;text-align:left}
+.side nav button .ic-svg{width:17px;height:17px;flex:none;opacity:.85}
+.side nav button:hover{background:rgba(255,255,255,.09);color:#fff}
+.side nav button.on{background:linear-gradient(90deg,rgba(0,174,239,.28),rgba(0,174,239,.12));color:#fff;box-shadow:inset 3px 0 0 var(--teal)}
+/* topbar */
+.main{padding:0 26px 34px;max-width:1240px}
+.topbar{position:sticky;top:0;z-index:50;display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+ background:rgba(244,247,250,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+ padding:16px 0 14px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.titlewrap{min-width:0}
+.pagesub{color:var(--mut);font-size:13px;margin-top:2px}
+.menubtn{display:none}
+.backdrop{display:none}
+/* kpi */
+.kpi{display:flex;align-items:center;gap:13px;padding:16px}
+.kpi-ic{width:42px;height:42px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(145deg,#e6f6fe,#d3eefb);color:#0077a8}
+.kpi-ic svg{width:21px;height:21px}
+.kpi b{font-size:23px;letter-spacing:-.5px;line-height:1.15}
+.kpi span{font-size:12px}
+/* tables */
+table{font-size:13.5px}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);padding:10px 8px;white-space:nowrap}
+td{padding:10px 8px}
+tr:hover td{background:#f7fbfd}
+.listsearch{margin-bottom:12px;max-width:340px}
+.filtergrid{grid-template-columns:2fr 1fr 1fr 1fr}
+.coupongrid{grid-template-columns:1fr 1fr 1fr auto;align-items:end}
+.pricegrid{grid-template-columns:1fr 1fr 1fr}
+.badge{font-size:10.5px}
+.bar-row span{width:120px;font-size:13px}
+/* auth */
+.authwrap{background:linear-gradient(160deg,#0A1A2F,#013C48 70%,#00697a)}
+.authcard{border-radius:20px;padding:34px 30px}
+.authcard h2{font-size:23px;letter-spacing:-.4px;line-height:1.25}
+@media(max-width:900px){.g4{grid-template-columns:1fr 1fr}.filtergrid{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){
+ .menubtn{display:inline-flex;align-items:center;gap:6px}
+ .side{left:-262px;width:248px;transition:left .25s ease;box-shadow:0 0 40px rgba(0,0,0,.35)}
+ .side.open{left:0}
+ .backdrop{display:block;position:fixed;inset:0;background:rgba(10,26,47,.45);z-index:80;opacity:0;pointer-events:none;transition:opacity .25s}
+ .backdrop.show{opacity:1;pointer-events:auto}
+ .main{padding:0 16px 30px}
+ .topbar{padding:13px 0 12px;gap:9px}
+ h1{font-size:20px!important}
+ .pagesub{font-size:12.5px}
+ .logoutbtn{display:none}
+ .titlewrap{flex:1;min-width:0}.pagesub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .g2{grid-template-columns:1fr}
+ .card{padding:16px;border-radius:14px}
+ .kpi{padding:14px;gap:11px}.kpi b{font-size:20px}.kpi-ic{width:38px;height:38px}
+ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ th,td{white-space:nowrap}
+ td .mut{white-space:normal}
+ .coupongrid{grid-template-columns:1fr 1fr}
+ .pricegrid{grid-template-columns:1fr 1fr 1fr;gap:10px}
+ .listsearch{max-width:none}
+}
+@media(max-width:480px){.g4{grid-template-columns:1fr 1fr;gap:11px}.filtergrid{grid-template-columns:1fr}}
+</style>
+</head><body>
 
 <div id="authView" class="authwrap"><div class="authcard">
 <div class="glogo adminlogo" role="img" aria-label="Growth By Click logo"></div><h2 style="color:var(--navy)"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> GBC SellerHub<br>Super Admin</h2>
@@ -159,16 +239,16 @@ footer a, .foot a{padding:5px 0}
 
 <div id="dashView" class="layout hidden">
 <aside class="side" id="side">
-<div class="glogo sidelogo" role="img" aria-label="Growth By Click logo"></div><div style="color:#fff;font-weight:900;font-size:18px;padding:2px 8px">GBC SellerHub</div>
-<div style="color:#9fc6d8;font-size:10px;letter-spacing:2px;font-weight:800;padding:0 8px">SUPER ADMIN</div>
+<div class="glogo sidelogo" role="img" aria-label="Growth By Click logo"></div><div class="sidebrand">GBC SellerHub</div>
+<div class="sidesub">SUPER ADMIN</div>
 <nav id="sideNav"></nav>
 <button class="btn ghost small" style="width:100%;margin-top:22px" onclick="logout()">Logout</button>
 </aside>
-<main class="main">
-<div style="display:flex;gap:12px;align-items:center;margin-bottom:20px;flex-wrap:wrap">
-<button class="btn ghost small" onclick="document.getElementById('side').classList.toggle('open')"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg> Menu</button>
-<h1 id="pageTitle" style="font-size:25px;color:var(--navy)">Dashboard</h1>
-<a href="index.html" class="btn ghost small" style="margin-left:auto;text-decoration:none"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg> Website</a></div>
+<div class="backdrop" id="backdrop" onclick="toggleSide(false)"></div><main class="main">
+<div class="topbar">
+<button class="btn ghost small menubtn" onclick="toggleSide()"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg> Menu</button>
+<div class="titlewrap"><h1 id="pageTitle">Dashboard</h1><p class="pagesub" id="pageSub">GBC SellerHub ka poora overview</p></div>
+<a href="index.html" class="btn ghost small" style="margin-left:auto;text-decoration:none"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg> Website</a><button class="btn ghost small logoutbtn" onclick="logout()">Logout</button></div>
 <div id="pageBody"></div>
 </main></div>
 
@@ -194,13 +274,18 @@ const PAGES=[['dashboard','<svg class="ic-svg" viewBox="0 0 24 24" fill="none" s
 let page='dashboard';
 function enter(){
   $('authView').classList.add('hidden');$('dashView').classList.remove('hidden');
-  $('sideNav').innerHTML=PAGES.map(([k,l])=>'<button data-p="'+k+'">'+l+'</button>').join('');
-  document.querySelectorAll('#sideNav button').forEach(b=>b.onclick=()=>{page=b.dataset.p;$('side').classList.remove('open');render();});
+  const GROUPS={dashboard:'Overview',sellers:'Sellers & Leads',tools:'Manage',contact:'Support & Content',audit:'System'};
+  $('sideNav').innerHTML=PAGES.map(([k,l])=>(GROUPS[k]?'<div class="navgroup">'+GROUPS[k]+'</div>':'')+'<button data-p="'+k+'">'+l+'</button>').join('');
+  document.querySelectorAll('#sideNav button').forEach(b=>b.onclick=()=>{page=b.dataset.p;toggleSide(false);render();window.scrollTo({top:0});});
   render();
 }
+const SUBS={dashboard:'GBC SellerHub ka poora overview',sellers:'Saare registered sellers — search, filter, plan aur status',leads:'Sirf marketing opt-in sellers (consent wale)',labelusers:'Label Cropper use karne wale sellers',activity:'Tool usage activity',tools:'Tools on/off aur free limits',plans:'Plan prices aur features — website par auto update',coupons:'Discount coupons banao aur manage karo',contact:'Contact form, GST aur Label Cropper se aayi leads',tickets:'Seller support tickets aur replies',settings:'Announcement, registration aur maintenance settings',greviews:'Website par dikhne wale Google reviews',audit:'Admin actions ka record'};
+function toggleSide(force){const open=force!==undefined?force:!$('side').classList.contains('open');$('side').classList.toggle('open',open);$('backdrop').classList.toggle('show',open);}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleSide(false);});
 function render(){
   document.querySelectorAll('#sideNav button').forEach(b=>b.classList.toggle('on',b.dataset.p===page));
-  $('pageTitle').textContent=(PAGES.find(p=>p[0]===page)||[])[1].replace(/^\S+\s/,'');
+  if($('pageSub'))$('pageSub').textContent=SUBS[page]||'';
+  $('pageTitle').textContent=((PAGES.find(p=>p[0]===page)||[])[1]||'').replace(/<svg[\s\S]*?<\/svg>\s*/,'').trim();
   ({dashboard:pgDash,sellers:()=>pgSellers(false),leads:()=>pgSellers(true),labelusers:pgLabel,activity:pgActivity,
     tools:pgTools,plans:pgPlans,coupons:pgCoupons,contact:pgContact,tickets:pgTickets,settings:pgSettings,greviews:pgGReviews,audit:pgAudit}[page]||pgDash)();
 }
@@ -210,7 +295,9 @@ async function pgDash(){
   $('pageBody').innerHTML='<p class="mut">Load ho raha hai…</p>';
   try{
     const d=await api(SA+'/dashboard');const t=d.totals;
-    const kpi=(v,l)=>'<div class="card kpi"><b>'+v+'</b><span>'+l+'</span></div>';
+    const KPIICONS=['<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5"/>','<path d="M3 3v18h18"/><path d="m7 15 4-6 4 3 5-8"/>','<path d="M12 5v14M5 12h14"/>','<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>','<path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7"/>','<path d="M6 3h12l4 6-10 12L2 9z"/>','<path d="M6 3h12M6 8h12"/><path d="m6 13 8.5 8.5"/><path d="M6 13h3.5c4.5 0 4.5-5 0-5H6"/>','<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>','<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20"/>','<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>','<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>','<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>'];
+    let kpiIdx=0;
+    const kpi=(v,l)=>{const ic=KPIICONS[kpiIdx++%KPIICONS.length];return '<div class="card kpi"><div class="kpi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ic+'</svg></div><div class="kpi-tx"><b>'+v+'</b><span>'+l+'</span></div></div>';};
     $('pageBody').innerHTML='<div class="grid g4">'+
     kpi(t.totalSellers,'Registered sellers')+kpi(t.activeSellers30d,'Active (30 din)')+
     kpi(t.newInRange,'New registrations')+kpi(t.marketingOptedIn,'Marketing opt-in')+
@@ -230,8 +317,8 @@ async function pgDash(){
 }
 let sellerCache=[];
 async function pgSellers(leadsOnly){
-  $('pageBody').innerHTML='<div class="card"><div class="grid" style="grid-template-columns:2fr 1fr 1fr 1fr">'+
-  '<input id="q" placeholder="<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> Naam / WhatsApp / email / store dhundo">'+
+  $('pageBody').innerHTML='<div class="card"><div class="grid filtergrid">'+
+  '<input id="q" placeholder="Naam / WhatsApp / email / store dhundo">'+
   '<select id="fMp"><option value="">Sab Marketplace</option><option>Meesho</option><option>Flipkart</option><option>Amazon</option></select>'+
   '<select id="fLead"><option value="">Sab Lead Status</option>'+['New','Contacted','Interested','Follow-up','Converted','Not Interested'].map(s=>'<option>'+s+'</option>').join('')+'</select>'+
   '<select id="fConsent"><option value="">Consent: Sab</option><option value="yes">Opt-in</option><option value="no">Opt-out</option></select></div>'+
@@ -290,11 +377,11 @@ async function pgLabel(){
   $('pageBody').innerHTML='<p class="mut">Load ho raha hai…</p>';
   try{
     const d=await api('/label-studio/admin/users');
-    $('pageBody').innerHTML='<div class="grid g4"><div class="card kpi"><b>'+d.totalUsers+'</b><span>Label tool users</span></div>'+
-    '<div class="card kpi"><b>'+d.totalLabels+'</b><span>Labels processed</span></div></div>'+
+    $('pageBody').innerHTML='<div class="grid g4"><div class="card kpi"><div class="kpi-tx"><b>'+d.totalUsers+'</b><span>Label tool users</span></div></div>'+
+    '<div class="card kpi"><div class="kpi-tx"><b>'+d.totalLabels+'</b><span>Labels processed</span></div></div></div>'+
     '<div class="grid g2" style="margin-top:16px"><div class="card"><h3 style="color:var(--navy);margin-bottom:10px">City-wise</h3>'+bars(d.byCity)+'</div>'+
     '<div class="card"><h3 style="color:var(--navy);margin-bottom:10px">Platform-wise</h3>'+bars(d.byPlatform)+'</div></div>'+
-    '<div class="card" style="margin-top:16px;overflow:auto"><table><tr><th>Naam</th><th>City</th><th>WhatsApp</th><th>Email</th><th>Platform</th><th>Store</th><th>Source</th><th>Labels</th><th>Last Active</th></tr>'+
+    '<div class="card" style="margin-top:16px;overflow:auto"><input class="listsearch" placeholder="Naam / WhatsApp / store dhundo…" oninput="filterRows(this)"><table><tr><th>Naam</th><th>City</th><th>WhatsApp</th><th>Email</th><th>Platform</th><th>Store</th><th>Source</th><th>Labels</th><th>Last Active</th></tr>'+
     d.users.map(u=>'<tr><td><b>'+esc(u.name)+'</b></td><td>'+esc(u.city)+'</td><td><a href="https://wa.me/91'+esc(u.whatsapp)+'" target="_blank"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> '+esc(u.whatsapp)+'</a></td><td>'+esc(u.email||'-')+'</td><td>'+esc(u.platform||'-')+'</td><td>'+esc(u.storeName||'-')+'</td><td><span class="badge">'+esc(u.source||'Label Cropper')+'</span></td><td>'+u.labelsProcessed+'</td><td>'+new Date(u.lastActiveAt).toLocaleDateString('en-IN')+'</td></tr>').join('')+'</table></div>';
   }catch(e){$('pageBody').innerHTML='<p class="err">'+esc(e.message)+'</p>';}
 }
@@ -318,7 +405,7 @@ async function pgPlans(){
   const d=await api(SA+'/plans');
   $('pageBody').innerHTML='<p class="mut" style="margin-bottom:14px">Prices yahan se badlo — website aur seller dashboard par auto update hoga. Payment (Razorpay) abhi coming soon hai.</p>'+
   '<div class="grid g2">'+d.plans.map(p=>'<div class="card"><h3 style="color:var(--navy)">'+esc(p.name)+' <span class="badge">'+esc(p.code)+'</span></h3>'+
-  '<div class="grid" style="grid-template-columns:1fr 1fr 1fr"><div><label class="f">Monthly ₹</label><input type="number" id="pm-'+p.id+'" value="'+p.priceMonthly+'"></div>'+
+  '<div class="grid pricegrid"><div><label class="f">Monthly ₹</label><input type="number" id="pm-'+p.id+'" value="'+p.priceMonthly+'"></div>'+
   '<div><label class="f">Quarterly ₹</label><input type="number" id="pq-'+p.id+'" value="'+p.priceQuarterly+'"></div>'+
   '<div><label class="f">Annual ₹</label><input type="number" id="pa-'+p.id+'" value="'+p.priceAnnual+'"></div></div>'+
   '<label class="f">Features (har line ek)</label><textarea id="pf-'+p.id+'" rows="3">'+esc((p.features||[]).join('\n'))+'</textarea>'+
@@ -333,7 +420,7 @@ window.savePlan=async id=>{
 async function pgCoupons(){
   const d=await api(SA+'/coupons');
   $('pageBody').innerHTML='<div class="card"><h3 style="color:var(--navy)"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg> Coupons</h3>'+
-  '<div class="grid" style="grid-template-columns:1fr 1fr 1fr auto;align-items:end"><div><label class="f">Code</label><input id="cpCode" placeholder="LAUNCH50"></div>'+
+  '<div class="grid coupongrid"><div><label class="f">Code</label><input id="cpCode" placeholder="LAUNCH50"></div>'+
   '<div><label class="f">Discount %</label><input id="cpDisc" type="number" placeholder="50"></div>'+
   '<div><label class="f">Max Uses (0=unlimited)</label><input id="cpMax" type="number" placeholder="100"></div>'+
   '<button class="btn" onclick="addCoupon()">+ Banao</button></div>'+
@@ -352,7 +439,7 @@ async function pgContact(){
   $('pageBody').innerHTML='<div class="card" style="overflow:auto"><h3 style="color:var(--navy);margin-bottom:12px">Leads ('+leads.length+')</h3>'+
   '<div style="display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap"><label class="f" style="margin:0">Source filter</label>'+
   '<select id="leadSourceFilter" style="width:auto" onchange="renderContactLeads()"><option value="">Sab sources</option>'+
-  sources.map(x=>'<option>'+esc(x)+'</option>').join('')+'</select></div><div id="contactLeadList"></div></div>';
+  sources.map(x=>'<option>'+esc(x)+'</option>').join('')+'</select><input class="listsearch" style="flex:1;min-width:180px" placeholder="Naam / WhatsApp / store dhundo…" oninput="filterRows(this)"></div><div id="contactLeadList"></div></div>';
   window.renderContactLeads=()=>{
     const f=$('leadSourceFilter').value;
     const rows=window._contactLeads.filter(l=>!f||srcOf(l)===f);
@@ -432,6 +519,7 @@ window.saveGRating=async()=>{await api(SA+'/settings',{method:'PATCH',body:JSON.
 window.addGReview=async()=>{try{await api(SA+'/google-reviews',{method:'POST',body:JSON.stringify({name:$('grName').value.trim(),rating:Number($('grStars').value),text:$('grText').value.trim(),relativeTime:$('grTime').value.trim()})});alert('Review add ho gaya — website par dikhega');render();}catch(e){alert(e.message);}};
 window.delGReview=async id=>{if(!confirm('Ye review website se hat jayega. Pakka?'))return;await api(SA+'/google-reviews/'+id,{method:'DELETE'});render();};
 
+window.filterRows=inp=>{const q=inp.value.trim().toLowerCase();const tbl=(inp.closest('.card')||document).querySelector('table');if(!tbl)return;tbl.querySelectorAll('tr').forEach((tr,i)=>{if(i===0)return;tr.style.display=!q||tr.textContent.toLowerCase().includes(q)?'':'none';});};
 if(token){api('/auth/me').then(j=>{if(j.user.role==='admin')enter();else logout();}).catch(()=>{});}
 </script>
 <script>
