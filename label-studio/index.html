@@ -356,6 +356,65 @@ footer p{font-size:14.5px}
 .extmini p{color:var(--mut);font-size:16px;max-width:680px}
 .chromeic{display:inline-flex;align-items:center;gap:8px}
 @media(max-width:640px){.labelcropcard,.extmini{padding:28px 22px;border-radius:28px}.labelcropcard h3{font-size:25px}}
+
+/* gst16 home */
+#gst{padding:44px 0 14px}
+.gst16head{max-width:760px}
+.gst16badge{display:inline-flex;align-items:center;gap:7px;background:#e3f0f2;color:#00697a;font-size:12px;font-weight:800;letter-spacing:2.4px;padding:8px 16px;border-radius:999px}
+.gst16badge svg{width:15px;height:15px}
+.gst16title{display:flex;align-items:center;gap:16px;margin-top:22px}
+.gst16title .gdoc{width:56px;height:56px;flex:none}
+.gst16title .gdoc svg{width:100%;height:100%}
+.gst16title h2{font-size:clamp(28px,6vw,40px);line-height:1.12;letter-spacing:-.8px;color:var(--deep2);margin:0}
+.gst16title h2 .hl{color:#2e6b73}
+.gst16sub{color:#3d5566;font-size:16.5px;margin:18px 0 26px;max-width:640px;line-height:1.6}
+.gst16card{background:linear-gradient(160deg,#fff 55%,#eef6f7);border:1px solid var(--line);border-radius:26px;box-shadow:0 20px 46px rgba(1,60,72,.10);padding:clamp(20px,4vw,36px)}
+.gst16grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,42px);align-items:start}
+.gst16turn{display:inline-flex;align-items:center;gap:7px;border:1.5px solid #bcd8de;color:#00697a;font-size:12.5px;font-weight:700;padding:7px 14px;border-radius:999px;background:#fff}
+.gst16turn svg{width:15px;height:15px}
+.gst16left h3{font-size:clamp(23px,4.6vw,30px);line-height:1.2;letter-spacing:-.6px;color:var(--deep2);margin:16px 0 10px}
+.gst16left>p{color:#3d5566;font-size:15.5px;margin:0;line-height:1.6}
+.gst16prices{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+.gst16price{background:#f4f7f9;border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.gst16price small{display:block;color:var(--mut);font-weight:600;font-size:13px}
+.gst16price b{font-size:28px;color:var(--deep2);letter-spacing:-.5px}
+.gst16price s{color:#9db2c0;font-weight:600;margin-left:6px;font-size:14.5px}
+.gst16price span{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.gst16check{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:11px}
+.gst16check li{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--ink)}
+.gst16check svg{width:20px;height:20px;flex:none;color:#2e6b73}
+.gst16track{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 14px 34px rgba(1,60,72,.09)}
+.gst16thead{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.gst16thead .tic{width:46px;height:46px;border-radius:13px;background:#2e6b73;color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.gst16thead .tic svg{width:22px;height:22px}
+.gst16thead h4{font-size:17px;color:var(--deep2);margin:0}
+.gst16thead p{color:var(--mut);font-size:13px;margin:2px 0 0}
+.gst16ring{position:relative;width:58px;height:58px;flex:none;margin-left:auto}
+.gst16ring svg{width:58px;height:58px;transform:rotate(-90deg)}
+.gst16ring .bgc{fill:none;stroke:#e3edf2;stroke-width:6}
+.gst16ring .fgc{fill:none;stroke:#2e6b73;stroke-width:6;stroke-linecap:round;stroke-dasharray:151;stroke-dashoffset:151}
+.gst16ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--deep2)}
+.gst16steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.gst16steps li{display:flex;align-items:center;gap:13px;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;opacity:.45;transition:opacity .45s,background .45s,border-color .45s}
+.gst16steps .sic{width:40px;height:40px;border-radius:11px;background:#eef3f6;color:#5b7183;display:flex;align-items:center;justify-content:center;flex:none;transition:background .35s,color .35s}
+.gst16steps .sic svg{width:20px;height:20px}
+.gst16steps li b{font-size:15px;color:var(--deep2)}
+.gst16steps li>span{margin-left:auto;color:var(--mut);font-weight:600;font-size:13.5px}
+.gst16prog{margin-top:14px;background:#f4f7f9;border-radius:16px;padding:14px 16px}
+.gst16prog p{display:flex;align-items:center;gap:9px;font-size:13.5px;color:#3d5566;margin:0 0 10px}
+.gst16prog p svg{width:17px;height:17px;color:#2e6b73;flex:none}
+.gst16bar{height:7px;background:#dde8ee;border-radius:99px;overflow:hidden}
+.gst16bar i{display:block;height:100%;width:0;background:#2e6b73;border-radius:99px;transition:width 3.6s ease .2s}
+.gst16track.play .fgc{transition:stroke-dashoffset 3.6s ease .15s;stroke-dashoffset:0}
+.gst16track.play .gst16bar i{width:100%}
+.gst16track.play .gst16steps li{opacity:1;background:#f2f8f8;border-color:#bcd8de}
+.gst16track.play .gst16steps li:nth-child(1){transition-delay:.25s}.gst16track.play .gst16steps li:nth-child(2){transition-delay:1.15s}.gst16track.play .gst16steps li:nth-child(3){transition-delay:2.1s}.gst16track.play .gst16steps li:nth-child(4){transition-delay:3.05s}
+.gst16track.play .gst16steps .sic{background:#2e6b73;color:#fff}
+.gst16track.play .gst16steps li:nth-child(1) .sic{transition-delay:.35s}.gst16track.play .gst16steps li:nth-child(2) .sic{transition-delay:1.25s}.gst16track.play .gst16steps li:nth-child(3) .sic{transition-delay:2.2s}.gst16track.play .gst16steps li:nth-child(4) .sic{transition-delay:3.15s}
+@media(max-width:860px){.gst16grid{grid-template-columns:1fr}}
+@media(max-width:520px){#gst{padding-top:34px}.gst16title{gap:12px}.gst16title .gdoc{width:46px;height:46px}.gst16sub{font-size:15.5px}.gst16price b{font-size:24px}.gst16track{padding:16px}}
+@media(prefers-reduced-motion:reduce){.gst16track .fgc{stroke-dashoffset:0!important;transition:none!important}.gst16steps li{opacity:1!important;transition:none!important}.gst16bar i{width:100%!important;transition:none!important}}
+
 </style></style>
 
 <style id="pro-clean">
@@ -659,7 +718,7 @@ footer{padding:40px 0 26px}
 <button class="iconbtn" id="drawerClose" style="margin-left:auto"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
 <a class="mlink" href="#top">Home <span>›</span></a>
 <a class="mlink" href="#management">Management <span>›</span></a>
-<a class="mlink" href="#gst">Get GST <span>›</span></a>
+<a class="mlink" href="gst.html">Get GST <span>›</span></a>
 <a class="mlink" href="#pricing">Pricing <span>›</span></a>
 <a class="mlink" href="#about">About <span>›</span></a>
 <a class="mlink" href="#contact">Contact <span>›</span></a>
@@ -775,32 +834,29 @@ footer{padding:40px 0 26px}
 </a>
 </div></div></section>
 
-<section id="gst"><div class="wrap" id="gst15">
-<div class="gsthead reveal">
-<div class="gsticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></div>
-<div style="margin-top:16px"><span class="gstbadge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8zM19 15l.9 3.1L23 19l-3.1.9L19 23l-.9-3.1L15 19l3.1-.9z"/></svg> GET GST</span></div>
-<h2>Get GST number in <span class="hl">48 hours.</span></h2>
-<p>Tax registration and monthly returns, handled by e-commerce specialists who know exactly what Amazon, Flipkart and Meesho need.</p>
+<section id="gst"><div class="wrap" id="gst16">
+<div class="gst16head reveal">
+<span class="gst16badge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8zM19 15l.9 3.1L23 19l-3.1.9L19 23l-.9-3.1L15 19l3.1-.9z"/></svg> GET GST</span>
+<div class="gst16title"><span class="gdoc"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M14 4h26l12 12v44H14z" fill="#fff" stroke="#013C48" stroke-width="3" stroke-linejoin="round"/><path d="M40 4v12h12" fill="#dff1f5" stroke="#013C48" stroke-width="3" stroke-linejoin="round"/><text x="20" y="24" font-family="Inter,sans-serif" font-size="11" font-weight="800" fill="#013C48">GST</text><path d="M20 34h16M20 43h16M20 52h10" stroke="#8fb6c2" stroke-width="3" stroke-linecap="round"/><circle cx="46" cy="48" r="11" fill="#008A9E" stroke="#fff" stroke-width="3"/><text x="46" y="53" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#fff">&#8377;</text></svg></span><h2>Get GST<br>number in <span class="hl">48 hours.</span></h2></div>
+<p class="gst16sub">Tax registration and monthly returns done for you by e-commerce tax specialists, so you can focus on selling.</p>
 </div>
-<div class="gstcard reveal"><div class="gstgrid">
-<div class="gstleft">
-<span class="gstturn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Guaranteed 48-hour turnaround</span>
+<div class="gst16card reveal"><div class="gst16grid">
+<div class="gst16left">
+<span class="gst16turn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Guaranteed 48-hour turnaround</span>
 <h3>Get your GST number, without the paperwork stress.</h3>
-<p>Documents bhejo, baaki hum sambhalte hain — application, verification aur GSTIN tak, har step par update ke saath.</p>
-<div class="gstprices">
-<div class="gstprice"><small>Registration</small><b>&#8377;999</b><s>&#8377;2,500</s><span>one time</span></div>
-<div class="gstprice"><small>Return filing</small><b>&#8377;399</b><s>&#8377;1,000</s><span>per month</span></div>
+<p>Our e-commerce tax specialists file your GST application and monthly returns, so you can start selling on Amazon, Flipkart and Meesho sooner.</p>
+<div class="gst16prices">
+<div class="gst16price"><small>Registration</small><b>&#8377;999</b><s>&#8377;2,500</s><span>one time</span></div>
+<div class="gst16price"><small>Return filing</small><b>&#8377;399</b><s>&#8377;1,000</s><span>per month</span></div>
 </div>
-<ul class="gstcheck"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-opacity=".35"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>100% online, paperless process</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-opacity=".35"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>Aadhaar OTP verification</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-opacity=".35"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>Right HSN / SAC codes</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-opacity=".35"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>Nil returns filed on time</li></ul>
-<a class="btn" href="https://wa.me/919977077027?text=Namaste%2C%20mujhe%20GST%20number%20chahiye.%20Registration%20%E2%82%B9999%20wali%20details%20bhejiye" target="_blank" rel="noopener">Get GST now &rarr;</a>
+<ul class="gst16check"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-opacity=".4"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>100% online, paperless</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-opacity=".4"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>Aadhaar OTP verification</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-opacity=".4"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>Right HSN / SAC codes</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-opacity=".4"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>Nil returns filed on time</li></ul>
+<a class="btn" href="gst.html">Get GST now &rarr;</a>
 </div>
-<div class="gsttrack" id="gstTrack" aria-label="GST application tracker demo">
-<div class="gstthead">
-<div class="gstring"><svg viewBox="0 0 78 78"><defs><linearGradient id="gstGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00AEEF"/><stop offset="1" stop-color="#0e8a5f"/></linearGradient></defs><circle class="bgc" cx="39" cy="39" r="34"/><circle class="fgc" cx="39" cy="39" r="34"/></svg><b>48h</b></div>
-<div><h4>GST Application</h4><p>Filed by Growth By Click</p></div>
-</div>
-<ol class="gststeps"><span class="fill"></span><li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><b>Documents checked</b><span>0h</span></li><li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><b>Aadhaar OTP verified</b><span>2h</span></li><li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><b>ARN generated</b><span>18h</span></li><li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><b>GSTIN issued</b><span>48h</span></li></ol>
-<div class="gstinbar"><div><small>YOUR GSTIN</small><b>19XXXXX0000X1ZX</b></div><span class="gststamp">APPROVED</span></div>
+<div class="gst16track" id="gstTrack" aria-label="GST application tracker demo">
+<div class="gst16thead"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></span><div><h4>GST Application</h4><p>Filed by Growth By Click</p></div>
+<div class="gst16ring"><svg viewBox="0 0 58 58"><circle class="bgc" cx="29" cy="29" r="24"/><circle class="fgc" cx="29" cy="29" r="24"/></svg><b>48h</b></div></div>
+<ol class="gst16steps"><li><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><b>Documents checked</b><span>0 h</span></li><li><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11a3 3 0 0 1 3 3c0 2.5-.5 5-1 7M9 14c0 3-.3 5.5-1 8M5.5 10.5A8 8 0 0 1 12 4a8 8 0 0 1 8 8c0 3-.4 6-1 8M3.2 13.5c.2 3-.1 5.5-.7 8"/></svg></span><b>Aadhaar OTP verified</b><span>2 h</span></li><li><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3 7 21M17 3l-2 18M4 8h17M3 16h17"/></svg></span><b>ARN generated</b><span>18 h</span></li><li><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="6"/><path d="m9 10 2 2 4-4M8.5 15.5 7 22l5-2.6L17 22l-1.5-6.5"/></svg></span><b>GSTIN issued</b><span>48 h</span></li></ol>
+<div class="gst16prog"><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="gstProgTxt">In progress &middot; Documents checked</span></p><div class="gst16bar"><i></i></div></div>
 </div>
 </div></div>
 </div></section>
@@ -956,8 +1012,8 @@ footer{padding:40px 0 26px}
 <footer><div class="wrap">
 <div class="footgrid">
 <div><div class="glogo footlogo-img" role="img" aria-label="Growth By Click logo"></div><h4>GBC SellerHub</h4><p>Growth By Click ka seller platform — free label tools, marketplace account management aur GST help, ek hi jagah.</p><p style="margin-top:12px"><i>Click. Grow. Repeat.</i></p></div>
-<div><h4>Navigation</h4><a href="#top">Home</a><a href="#management">Management</a><a href="#gst">Get GST</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#contact">Contact</a></div>
-<div><h4>Services</h4><a href="label.html">Label Crop (FREE)</a><a href="#tools">Seller Tools</a><a href="#management">Account Management</a><a href="#gst">GST Services</a><a href="#sh-pricing">SellerHub Pricing</a><a href="app.html">Seller Login</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms</a><a href="#refund">Refund Policy</a></div>
+<div><h4>Navigation</h4><a href="#top">Home</a><a href="#management">Management</a><a href="gst.html">Get GST</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+<div><h4>Services</h4><a href="label.html">Label Crop (FREE)</a><a href="#tools">Seller Tools</a><a href="#management">Account Management</a><a href="gst.html">GST Services</a><a href="#sh-pricing">SellerHub Pricing</a><a href="app.html">Seller Login</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms</a><a href="#refund">Refund Policy</a></div>
 <div><h4>Marketplaces</h4><a href="label.html">Meesho</a><a href="label.html">Flipkart</a><a href="label.html">Amazon</a><a href="label.html">Snapdeal</a><a href="https://www.instagram.com/growthbyclick.co" target="_blank">Instagram @growthbyclick.co</a></div>
 </div>
 <div class="copy">© 2026 Growth By Click • Indore, Madhya Pradesh • 9977077027 • growthbyclick@gmail.com</div>
@@ -1066,7 +1122,7 @@ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){t.
 var timer=null;
 function play(){t.classList.remove('play');void t.offsetWidth;t.classList.add('play');}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){
-if(e.isIntersecting){play();clearInterval(timer);timer=setInterval(play,8000);}
+if(e.isIntersecting){play();clearInterval(timer);timer=setInterval(play,8000);var pt=document.getElementById('gstProgTxt');if(pt){var msgs=['In progress \u00b7 Documents checked','In progress \u00b7 Aadhaar OTP verified','In progress \u00b7 ARN generated','GSTIN issued \u00b7 Approved'];msgs.forEach(function(m,i){setTimeout(function(){pt.textContent=m;},[300,1300,2300,3300][i]);});}}
 else{clearInterval(timer);}});},{threshold:.35});
 io.observe(t);})();
 </script>
