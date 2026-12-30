@@ -494,6 +494,45 @@ footer p{font-size:14.5px}
 @media(max-width:520px){.mg18card{padding:21px 18px}.mg18check li{font-size:15px}.mg18seg{display:flex;width:100%}.mg18seg button{flex:1;padding:10px 6px;font-size:13.5px}.mg18stats{gap:8px}.mg18stat{padding:11px}.mg18stat b{font-size:18px}.mg18float b{font-size:13px}.mg18pbody{padding:16px}.mg18pricegrid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.mg18line{stroke-dashoffset:0!important;transition:none!important}.mg18area{opacity:1!important;transition:none!important}}
 
+
+/* greviews19 google reviews */
+#greviews{background:#f7fafb;border-top:1px solid var(--line)}
+.gr19badge{display:inline-flex;align-items:center;gap:9px;background:#e3eff2;border:1px solid #c9dde2;color:#17525e;font-weight:800;letter-spacing:2.2px;font-size:12px;padding:8px 16px;border-radius:999px;text-transform:uppercase}
+.gr19badge svg{width:17px;height:17px}
+.gr19head h2{font-size:clamp(28px,5vw,40px);line-height:1.15;letter-spacing:-.8px;margin:18px 0 12px;color:var(--deep2);text-align:left}
+.gr19head h2 .hl{color:#2e6b73}
+.gr19sub{color:var(--mut);font-size:16px;line-height:1.65;max-width:620px;margin:0 0 24px}
+.gr19rate{display:inline-flex;align-items:center;gap:18px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 24px 16px 16px;box-shadow:0 14px 36px rgba(1,60,72,.08);text-decoration:none}
+.gr19gtile{width:64px;height:64px;border:1px solid var(--line);border-radius:16px;display:flex;align-items:center;justify-content:center;background:#fff;flex:none}
+.gr19gtile svg{width:38px;height:38px}
+.gr19rnum{display:flex;align-items:center;gap:12px}
+.gr19rnum b{font-size:38px;color:var(--deep2);letter-spacing:-1px;line-height:1}
+.gr19stars{display:inline-flex;gap:2px}
+.gr19stars svg{width:21px;height:21px}
+.gr19rsub{color:var(--mut);font-size:14px;margin-top:6px;display:flex;align-items:center;gap:5px}
+.gr19rsub svg{width:14px;height:14px}
+.gr19marquee{overflow:hidden;margin:30px -20px 0;padding:6px 0 18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.gr19track{display:flex;gap:18px;width:max-content;animation:gr19slide 55s linear infinite;will-change:transform}
+.gr19marquee:hover .gr19track,.gr19marquee.paused .gr19track{animation-play-state:paused}
+@keyframes gr19slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.gr19card{width:330px;flex:none;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 12px 30px rgba(1,60,72,.07);position:relative;display:flex;flex-direction:column}
+.gr19card .gr19stars svg{width:18px;height:18px}
+.gr19quote{position:absolute;top:14px;right:18px;font-size:52px;line-height:1;color:#d8e6ea;font-weight:900;font-family:Georgia,serif}
+.gr19text{color:#41586a;font-size:15px;line-height:1.65;margin:14px 0 18px;flex:1;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.gr19who{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:16px}
+.gr19ava{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#2e6b73,#013C48);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px;flex:none;overflow:hidden}
+.gr19ava img{width:100%;height:100%;object-fit:cover}
+.gr19who b{display:block;color:var(--deep2);font-size:15px}
+.gr19who small{display:flex;align-items:center;gap:5px;color:var(--mut);font-size:12.5px;margin-top:2px}
+.gr19who small svg{width:14px;height:14px}
+.gr19note{text-align:center;color:var(--mut);font-size:13.5px;margin:4px 0 0}
+.gr19empty{margin-top:28px;background:#fff;border:1.5px dashed #b9d2d9;border-radius:20px;padding:30px 24px;text-align:center}
+.gr19empty svg{width:44px;height:44px;margin-bottom:10px}
+.gr19empty h3{margin:0 0 8px;color:var(--deep2);font-size:18px}
+.gr19empty p{color:var(--mut);margin:0 auto 16px;max-width:460px;line-height:1.65;font-size:14.5px}
+@media(max-width:520px){.gr19card{width:292px;padding:19px}.gr19rate{gap:14px;padding:14px 18px 14px 14px}.gr19gtile{width:56px;height:56px}.gr19rnum b{font-size:32px}}
+@media(prefers-reduced-motion:reduce){.gr19track{animation:none}.gr19marquee{overflow-x:auto}}
+
 </style></style>
 
 <style id="pro-clean">
@@ -989,6 +1028,16 @@ footer{padding:40px 0 26px}
 </div>
 </div></section>
 
+<section id="greviews"><div class="wrap">
+<div class="gr19head reveal">
+<span class="gr19badge"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.2-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.2-2.6-.4-3.9z"/></svg> Google Reviews</span>
+<h2>Sellers love<br><span class="hl">working with us.</span></h2>
+<p class="gr19sub">Real words from sellers we manage on Meesho, Flipkart, Amazon and more.</p>
+</div>
+<div id="grRate"></div>
+<div id="grBody"><p class="lead" style="margin-top:24px">Reviews load ho rahe hain&hellip;</p></div>
+</div></section>
+
 <section id="alltools" style="padding-top:6px"><div class="wrap">
 <div class="kicker">All Tools</div><h2>Ek dashboard, saare seller tools</h2>
 <p class="lead">Free account banao aur dashboard se saare tools use karo. Files browser me process hoti hain — server par upload nahi.</p>
@@ -1231,6 +1280,46 @@ if(panel&&'IntersectionObserver' in window){
  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){panel.classList.add('play');io.disconnect();}});},{threshold:.25});
  io.observe(panel);
 }else if(panel){panel.classList.add('play');}
+})();
+</script>
+
+<script>
+(function(){
+var body=document.getElementById('grBody'),rate=document.getElementById('grRate');
+if(!body)return;
+var G='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.2-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.2-2.6-.4-3.9z"/></svg>';
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function stars(n){var h='';for(var i=1;i<=5;i++){var fill=i<=Math.round(n)?'#f5a623':'#dfe8ef';h+='<svg viewBox="0 0 24 24" fill="'+fill+'" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 17.4l-5.8 3-1.1-6.4L.4 9.4l6.5-.9z"/></svg>';}return '<span class="gr19stars" aria-label="'+n+' star">'+h+'</span>';}
+function initials(name){return name.trim().split(/\s+/).slice(0,2).map(function(w){return w[0].toUpperCase();}).join('')||'G';}
+function card(r){
+ var ava=r.photoUrl?'<span class="gr19ava"><img src="'+esc(r.photoUrl)+'" alt="" loading="lazy"></span>':'<span class="gr19ava">'+esc(initials(r.name||'Google user'))+'</span>';
+ return '<article class="gr19card">'+stars(r.rating||5)+'<span class="gr19quote">&rdquo;</span>'+
+ '<p class="gr19text">'+esc(r.text)+'</p>'+
+ '<div class="gr19who">'+ava+'<div><b>'+esc(r.name||'Google user')+'</b><small>'+G+' Google review'+(r.relativeTime?' &middot; '+esc(r.relativeTime):'')+'</small></div></div></article>';
+}
+function emptyState(url){
+ body.innerHTML='<div class="gr19empty">'+G+'<h3>Reviews Google se connect ho rahe hain</h3>'+
+ '<p>Hamare Google reviews jald yahan live dikhenge. Tab tak aap Google par hamari profile dekh sakte hain.</p>'+
+ '<a class="btn" href="'+esc(url||'https://www.google.com/maps/search/Growth+By+Click+Indore')+'" target="_blank" rel="noopener">Google par dekho</a></div>';
+}
+fetch(API+'/sellerhub/google-reviews').then(function(r){return r.json();}).then(function(j){
+ var reviews=(j&&j.reviews)||[];
+ if(j&&j.rating!=null){
+  var inner='<span class="gr19gtile">'+G+'</span><span><span class="gr19rnum"><b>'+Number(j.rating).toFixed(1)+'</b>'+stars(j.rating)+'</span>'+
+   '<span class="gr19rsub">Based on '+(j.count!=null?Number(j.count).toLocaleString('en-IN')+' ':'')+'Google reviews'+
+   (j.url?' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>':'')+'</span></span>';
+  rate.innerHTML=j.url?'<a class="gr19rate" href="'+esc(j.url)+'" target="_blank" rel="noopener">'+inner+'</a>':'<div class="gr19rate">'+inner+'</div>';
+ }
+ if(!reviews.length){emptyState(j&&j.url);return;}
+ var cards=reviews.map(card).join('');
+ /* duplicate set for seamless infinite loop; duration scales with count */
+ var dur=Math.max(24,reviews.length*11);
+ body.innerHTML='<div class="gr19marquee" id="grMarquee"><div class="gr19track" style="animation-duration:'+dur+'s">'+cards+cards+'</div></div>'+
+ '<p class="gr19note">Hover or touch a review to pause it.</p>';
+ var mq=document.getElementById('grMarquee');
+ ['touchstart','pointerdown'].forEach(function(ev){mq.addEventListener(ev,function(){mq.classList.add('paused');},{passive:true});});
+ ['touchend','touchcancel','pointerup','pointerleave','pointercancel'].forEach(function(ev){mq.addEventListener(ev,function(){mq.classList.remove('paused');},{passive:true});});
+}).catch(function(){emptyState('');});
 })();
 </script>
 </body>

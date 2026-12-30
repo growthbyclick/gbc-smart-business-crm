@@ -168,7 +168,7 @@ async function adminLogin(){
 function logout(){token='';localStorage.removeItem('gbcAdminToken');location.reload();}
 const PAGES=[['dashboard','<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-6 4 3 5-8"/></svg> Dashboard'],['sellers','<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5"/><path d="M16 4.7a3.5 3.5 0 0 1 0 6.6M17.8 14.8c2 .7 3.4 2.4 3.7 5.2"/></svg> Seller Database'],['leads','<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Marketing Leads'],['labelusers','<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg> Label Tool Users'],
 ['activity','<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-6 4 3 5-8"/></svg> User Activity'],['tools','<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13h20"/></svg> Tools Management'],['plans','<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21 8 9l2.5-6M12 21l4-12-2.5-6"/></svg> Subscriptions & Plans'],['coupons','<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg> Coupons'],
-['contact','<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg> Contact Leads'],['tickets','<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg> Support Tickets'],['settings','<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1.5 14h5M9.5 8h5M17.5 16h5"/></svg> Settings'],['audit','<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg> Audit Logs']];
+['contact','<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg> Contact Leads'],['tickets','<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg> Support Tickets'],['settings','<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1.5 14h5M9.5 8h5M17.5 16h5"/></svg> Settings'],['greviews','<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 17.4l-5.8 3-1.1-6.4L.4 9.4l6.5-.9z"/></svg> Google Reviews'],['audit','<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg> Audit Logs']];
 let page='dashboard';
 function enter(){
   $('authView').classList.add('hidden');$('dashView').classList.remove('hidden');
@@ -180,7 +180,7 @@ function render(){
   document.querySelectorAll('#sideNav button').forEach(b=>b.classList.toggle('on',b.dataset.p===page));
   $('pageTitle').textContent=(PAGES.find(p=>p[0]===page)||[])[1].replace(/^\S+\s/,'');
   ({dashboard:pgDash,sellers:()=>pgSellers(false),leads:()=>pgSellers(true),labelusers:pgLabel,activity:pgActivity,
-    tools:pgTools,plans:pgPlans,coupons:pgCoupons,contact:pgContact,tickets:pgTickets,settings:pgSettings,audit:pgAudit}[page]||pgDash)();
+    tools:pgTools,plans:pgPlans,coupons:pgCoupons,contact:pgContact,tickets:pgTickets,settings:pgSettings,greviews:pgGReviews,audit:pgAudit}[page]||pgDash)();
 }
 function bars(obj){const entries=Object.entries(obj||{}).sort((a,b)=>b[1]-a[1]);const max=Math.max(...entries.map(e=>e[1]),1);
   return entries.length?entries.map(([k,v])=>'<div class="bar-row"><span>'+esc(k)+'</span><div class="bar"><i style="width:'+(v/max*100)+'%"></i></div><b>'+v+'</b></div>').join(''):'<p class="mut">Data nahi hai.</p>';}
@@ -366,5 +366,37 @@ async function pgAudit(){
   (d.audit.length?'<table><tr><th>Action</th><th>Entity</th><th>Samay</th></tr>'+
   d.audit.map(a=>'<tr><td><b>'+esc(a.action)+'</b></td><td>'+esc(a.entity||'-')+'</td><td>'+new Date(a.created_at).toLocaleString('en-IN')+'</td></tr>').join('')+'</table>':'<p class="mut">Abhi audit log khaali hai.</p>')+'</div>';
 }
+
+async function pgGReviews(){
+  $('pageBody').innerHTML='<p class="mut">Load ho raha hai…</p>';
+  try{
+    const d=await api(SA+'/google-reviews');
+    const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+    $('pageBody').innerHTML=
+    '<div class="card"><h3 style="color:var(--navy);margin-bottom:8px">Google Reviews — Website Section</h3>'+
+    (d.googleConnected
+      ?'<p class="mut">Direct Google connect <b style="color:var(--ok)">ON</b> hai — rating aur reviews Google Places API se live aa rahe hain. Neeche wale manual reviews tab use hote hain jab API band ho.</p>'
+      :'<p class="mut">Direct Google connect abhi <b>OFF</b> hai. Live connect ke liye Vercel par <b>GOOGLE_PLACES_API_KEY</b> aur <b>GOOGLE_PLACE_ID</b> set karna hoga. Tab tak yahan asli Google reviews manually add karo — wahi website par dikhenge. Koi fake review mat dalna.</p>')+
+    '<div style="display:grid;gap:10px;margin-top:14px;max-width:560px">'+
+    '<label>Overall rating (jaise 4.9)<input id="grRating" type="number" step="0.1" min="0" max="5" value="'+esc(d.rating??'')+'" style="width:100%"></label>'+
+    '<label>Total reviews count<input id="grCount" type="number" min="0" value="'+esc(d.count??'')+'" style="width:100%"></label>'+
+    '<label>Google reviews link (Maps profile URL)<input id="grUrl" placeholder="https://maps.app.goo.gl/…" value="'+esc(d.url||'')+'" style="width:100%"></label>'+
+    '<button class="btn" onclick="saveGRating()">Rating Save Karo</button></div></div>'+
+    '<div class="card" style="margin-top:16px"><h3 style="color:var(--navy);margin-bottom:12px">Review Add Karo (asli Google review copy karo)</h3>'+
+    '<div style="display:grid;gap:10px;max-width:560px">'+
+    '<label>Reviewer naam<input id="grName" style="width:100%"></label>'+
+    '<label>Stars (1-5)<input id="grStars" type="number" min="1" max="5" value="5" style="width:100%"></label>'+
+    '<label>Review text<textarea id="grText" rows="3" style="width:100%"></textarea></label>'+
+    '<label>Time (jaise: 2 weeks ago)<input id="grTime" style="width:100%"></label>'+
+    '<button class="btn" onclick="addGReview()">Review Add Karo</button></div></div>'+
+    '<div class="card" style="margin-top:16px;overflow:auto"><h3 style="color:var(--navy);margin-bottom:12px">Website par dikhne wale reviews ('+d.reviews.length+')</h3>'+
+    (d.reviews.length?d.reviews.map(r=>'<div style="border-top:1px solid var(--line);padding:12px 0"><b>'+esc(r.author_name)+'</b> <span style="color:#f5a623">'+stars(r.rating||5)+'</span> <span class="mut">'+esc(r.relative_time||'')+'</span><p style="margin:6px 0">'+esc(r.review_text)+'</p><button class="btn ghost small" onclick="delGReview(\''+r.id+'\')">Delete</button></div>').join('')
+      :'<p class="mut">Abhi koi review nahi hai — website par honest empty state dikh raha hai.</p>')+'</div>';
+  }catch(e){$('pageBody').innerHTML='<p class="mut">'+esc(e.message)+'</p>';}
+}
+window.saveGRating=async()=>{await api(SA+'/settings',{method:'PATCH',body:JSON.stringify({googleRating:$('grRating').value===''?null:Number($('grRating').value),googleReviewCount:$('grCount').value===''?null:Number($('grCount').value),googleReviewsUrl:$('grUrl').value.trim()})});alert('Rating save ho gaya');render();};
+window.addGReview=async()=>{try{await api(SA+'/google-reviews',{method:'POST',body:JSON.stringify({name:$('grName').value.trim(),rating:Number($('grStars').value),text:$('grText').value.trim(),relativeTime:$('grTime').value.trim()})});alert('Review add ho gaya — website par dikhega');render();}catch(e){alert(e.message);}};
+window.delGReview=async id=>{if(!confirm('Ye review website se hat jayega. Pakka?'))return;await api(SA+'/google-reviews/'+id,{method:'DELETE'});render();};
+
 if(token){api('/auth/me').then(j=>{if(j.user.role==='admin')enter();else logout();}).catch(()=>{});}
 </script></body></html>
