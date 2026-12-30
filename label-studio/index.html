@@ -221,6 +221,46 @@ footer p{font-size:14.5px}
 @media(max-width:920px){.grid3,.pricegrid{grid-template-columns:1fr}.bigcard{grid-template-columns:1fr;padding:28px}.stats{grid-template-columns:1fr 1fr}.footgrid{grid-template-columns:1fr 1fr}.navlinks{display:none}.burger{display:flex}h1{font-size:38px}h2{font-size:29px}section{padding:48px 0}.toolbody{padding:22px 18px 26px}.soon{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}}
 @media(max-width:560px){.fmtgrid{grid-template-columns:1fr}.stampprev{flex-direction:column}.qrbox{margin:0 auto}.tab{min-width:44%}.toolbanner{padding:22px}.fmtbadge{display:none}h1{font-size:33px}.hero{padding:48px 0 40px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* change5: reference service cards + stats */
+.svcstack{display:flex;flex-direction:column;gap:18px;max-width:860px;margin:0 auto}
+.svccard{display:flex;align-items:center;gap:22px;background:#fff;border:1px solid var(--line);border-radius:26px;padding:30px 32px;box-shadow:0 10px 30px rgba(1,60,72,.06);color:var(--ink);transition:transform .22s ease,box-shadow .22s ease}
+.svccard:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(1,60,72,.12)}
+.svccard:active{transform:scale(.99)}
+.svcic{width:84px;height:84px;border-radius:22px;display:flex;align-items:center;justify-content:center;flex:none}
+.svcic svg{width:38px;height:38px}
+.svcic.blue{background:#e1f0fd;color:#1c6fb8}
+.svcic.yellow{background:#fdf0cd;color:#b45309}
+.svcic.tealbg{background:#dceeed;color:#0f5e63}
+.svctxt{flex:1;min-width:0}
+.svctxt h3{font-size:25px;color:var(--deep2);letter-spacing:-.4px;margin-bottom:6px}
+.svctxt p{color:var(--mut);font-size:17px;line-height:1.5}
+.svcarrow{flex:none;color:#7d8b96;display:flex}
+.svcarrow svg{width:28px;height:28px}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:860px;margin:26px auto 0}
+.statcard{background:#fff;border:1px solid var(--line);border-radius:26px;padding:30px;box-shadow:0 10px 30px rgba(1,60,72,.05)}
+.static{width:64px;height:64px;border-radius:18px;background:#dceeed;color:#0f5e63;display:flex;align-items:center;justify-content:center;margin-bottom:26px}
+.static svg{width:30px;height:30px}
+.statnum{font-size:52px;font-weight:900;color:var(--deep2);letter-spacing:-1.5px;line-height:1}
+.statlab{font-size:20px;font-weight:800;color:var(--deep2);margin-top:14px}
+.statsub{color:var(--mut);font-size:15.5px;line-height:1.55;margin-top:6px}
+@media(max-width:640px){
+ .svcstack{gap:14px}
+ .svccard{gap:18px;padding:24px 20px;border-radius:24px}
+ .svcic{width:72px;height:72px;border-radius:20px}
+ .svcic svg{width:33px;height:33px}
+ .svctxt h3{font-size:21px}
+ .svctxt p{font-size:15.5px}
+ .svcarrow svg{width:24px;height:24px}
+ .statgrid{gap:14px;margin-top:20px}
+ .statcard{padding:22px 20px;border-radius:24px}
+ .static{width:56px;height:56px;border-radius:16px;margin-bottom:20px}
+ .static svg{width:27px;height:27px}
+ .statnum{font-size:38px}
+ .statlab{font-size:17px;margin-top:10px}
+ .statsub{font-size:14px}
+}
+@media(min-width:641px){.statgrid{grid-template-columns:repeat(4,1fr);max-width:1160px}}
 </style>
 
 <style id="pro-clean">
@@ -418,16 +458,16 @@ header .wrap.nav{padding-left:20px!important;padding-right:20px!important;margin
 </div>
 
 <section style="padding-top:14px"><div class="wrap">
-<div class="grid3">
-<div class="card reveal"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13h20"/></svg></div><h3>Seller Tools</h3><p>Label cropper, store stamp, QR greeting aur merge PDF — roz ke packing kaam ke liye free tools, bina install kiye.</p><p style="margin-top:14px"><a href="#tool"><b>Tools dekho →</b></a></p></div>
-<div class="card reveal"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></div><h3>GST Services</h3><p>Marketplace selling ke liye GST registration aur filing me guidance — sahi process, sahi documents, koi confusion nahi.</p><p style="margin-top:14px"><a href="#gst"><b>Details dekho →</b></a></p></div>
-<div class="card reveal"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-6 4 3 5-8"/></svg></div><h3>Account Management</h3><p>Amazon, Flipkart aur Meesho account ki complete handling — listing, SEO, A+ content, ads aur orders, dedicated manager ke saath.</p><p style="margin-top:14px"><a href="#management"><b>Packages dekho →</b></a></p></div>
+<div class="svcstack">
+<a class="svccard reveal" href="#tool"><span class="svcic blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></span><span class="svctxt"><h3>Seller Tools</h3><p>Label Crop, PDF Tools and more</p></span><span class="svcarrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+<a class="svccard reveal" href="#gst"><span class="svcic yellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="svctxt"><h3>GST Services</h3><p>Registration support and monthly returns</p></span><span class="svcarrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+<a class="svccard reveal" href="#management"><span class="svcic tealbg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span><span class="svctxt"><h3>Account Management</h3><p>Listings, orders, payments handled for you</p></span><span class="svcarrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
 </div>
-<div class="stats reveal">
-<div class="stat"><b>3</b><span>Marketplaces — Meesho, Flipkart, Amazon</span></div>
-<div class="stat"><b>20+</b><span>Seller tools ek dashboard me</span></div>
-<div class="stat"><b>100</b><span>Rotating buyer greeting messages</span></div>
-<div class="stat"><b>₹0</b><span>Free plan se shuruaat</span></div>
+<div class="statgrid">
+<div class="statcard reveal"><span class="static"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 5.9M18.5 15.4c1.6.7 2.7 2.2 3 4.6"/></svg></span><div class="statnum"><span class="countup" data-target="500">0</span>+</div><div class="statlab">Happy Sellers</div><p class="statsub">Active stores powered across India</p></div>
+<div class="statcard reveal"><span class="static"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h14v20l-2.3-1.5L14.4 22l-2.4-1.5L9.6 22l-2.3-1.5L5 22z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></span><div class="statnum"><span class="countup" data-target="200">0</span>+</div><div class="statlab">Brands Grown</div><p class="statsub">Marketplace brands scaled with GBC</p></div>
+<div class="statcard reveal"><span class="static"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span><div class="statnum"><span class="countup" data-target="7">0</span>+</div><div class="statlab">Marketplaces</div><p class="statsub">Amazon, Flipkart, Meesho and more</p></div>
+<div class="statcard reveal"><span class="static"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></span><div class="statnum"><span class="countup" data-target="15">0</span>+</div><div class="statlab">Seller Tools</div><p class="statsub">Free tools for daily packing work</p></div>
 </div>
 </div></section>
 
@@ -759,7 +799,8 @@ $('burgerBtn').onclick=()=>{drawer.classList.add('open');document.body.style.ove
 $('drawerScrim').onclick=closeDrawer;$('drawerClose').onclick=closeDrawer;
 drawer.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeDrawer));
 $('loginBtn').onclick=()=>{location.href='app.html';};
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w+'%');io.unobserve(e.target);}}),{threshold:.12});
+function countUp(el){const t=+el.dataset.target;if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=t;return;}const d=1400,st=performance.now();function f(n){const p=Math.min((n-st)/d,1),e=1-Math.pow(1-p,3);el.textContent=Math.round(t*e);if(p<1)requestAnimationFrame(f);}requestAnimationFrame(f);}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w+'%');e.target.querySelectorAll('.countup').forEach(countUp);io.unobserve(e.target);}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 /* registration */
 function isRegistered(){return !!localStorage.getItem('gbcLabelUserKey')||!!localStorage.getItem('gbcSellerToken');}
