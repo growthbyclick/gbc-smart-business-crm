@@ -576,6 +576,69 @@ footer{padding:40px 0 26px}
  .drawer .sheet{padding:18px}
 }
 </style>
+<style>
+/* gst15 */
+#gst{padding:54px 0 10px}
+.gsthead{text-align:center;max-width:760px;margin:0 auto 30px}
+.gstbadge{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1.5px solid var(--line);color:var(--deep);font-size:12px;font-weight:800;letter-spacing:2.2px;padding:8px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(1,60,72,.08)}
+.gstbadge svg{width:15px;height:15px;color:var(--gold)}
+.gsthead h2{margin:18px 0 0;font-size:clamp(29px,5.4vw,42px)}
+.gsthead h2 .hl{color:#008A9E}
+.gsthead .gsticon{width:54px;height:54px;margin:0 auto;border-radius:16px;background:linear-gradient(145deg,#fff7e8,#ffedb8);border:1px solid #f3ddab;display:flex;align-items:center;justify-content:center;color:#b97a12;box-shadow:0 10px 24px rgba(232,163,61,.22)}
+.gsthead .gsticon svg{width:27px;height:27px}
+.gsthead p{color:var(--mut);font-size:16px;margin:14px auto 0;max-width:620px}
+.gstcard{background:linear-gradient(160deg,#ffffff 55%,#eef7f8);border:1px solid var(--line);border-radius:28px;box-shadow:0 24px 54px rgba(1,60,72,.12);padding:clamp(22px,4vw,40px)}
+.gstgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,44px);align-items:center}
+.gstturn{display:inline-flex;align-items:center;gap:7px;background:#e7f6ec;color:#0e8a5f;font-size:12.5px;font-weight:800;padding:7px 14px;border-radius:999px}
+.gstturn svg{width:15px;height:15px}
+.gstleft h3{font-size:clamp(23px,3.6vw,31px);line-height:1.18;color:var(--deep);letter-spacing:-.5px;margin:16px 0 10px}
+.gstleft>p{color:var(--mut);font-size:15.5px;margin:0}
+.gstprices{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+.gstprice{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px 18px}
+.gstprice small{display:block;color:var(--mut);font-weight:700;font-size:12.5px;letter-spacing:.6px;text-transform:uppercase}
+.gstprice b{font-size:29px;color:var(--deep);letter-spacing:-.5px}
+.gstprice s{color:#9db2c0;font-weight:600;margin-left:6px;font-size:15px}
+.gstprice span{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.gstcheck{list-style:none;margin:0 0 24px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:11px 18px}
+.gstcheck li{display:flex;gap:9px;align-items:flex-start;font-weight:600;font-size:14.5px;color:var(--ink)}
+.gstcheck svg{width:19px;height:19px;flex:none;color:#0e8a5f;margin-top:1px}
+.gsttrack{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 16px 38px rgba(1,60,72,.10);position:relative;overflow:hidden}
+.gsttrack:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--teal),#008A9E,var(--deep))}
+.gstthead{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.gstring{position:relative;width:78px;height:78px;flex:none}
+.gstring svg{width:78px;height:78px;transform:rotate(-90deg)}
+.gstring .bgc{fill:none;stroke:#e3edf2;stroke-width:8}
+.gstring .fgc{fill:none;stroke:url(#gstGrad);stroke-width:8;stroke-linecap:round;stroke-dasharray:213.6;stroke-dashoffset:213.6}
+.gstring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:19px;color:var(--deep)}
+.gstthead h4{font-size:18px;color:var(--deep);margin:0}
+.gstthead p{color:var(--mut);font-size:13.5px;margin:3px 0 0}
+.gststeps{list-style:none;margin:0;padding:0;position:relative}
+.gststeps:before{content:"";position:absolute;left:13px;top:14px;bottom:14px;width:2px;background:#e3edf2;border-radius:2px}
+.gststeps .fill{position:absolute;left:13px;top:14px;width:2px;height:0;background:#0e8a5f;border-radius:2px;transition:height 3.4s ease .2s}
+.gststeps li{position:relative;display:flex;align-items:center;gap:13px;padding:9px 0;opacity:.38;transform:translateY(4px);transition:opacity .45s ease,transform .45s ease}
+.gststeps .tick{width:28px;height:28px;border-radius:50%;background:#eef3f6;border:2px solid #d7e4ec;display:flex;align-items:center;justify-content:center;flex:none;z-index:1;transition:background .35s,border-color .35s,transform .35s}
+.gststeps .tick svg{width:15px;height:15px;color:#fff;opacity:0;transform:scale(.4);transition:opacity .3s,transform .35s cubic-bezier(.34,1.56,.64,1)}
+.gststeps li b{font-size:15px;color:var(--ink)}
+.gststeps li span{margin-left:auto;color:var(--mut);font-weight:700;font-size:13px;background:#f2f7f9;padding:3px 10px;border-radius:999px}
+.gstinbar{margin-top:16px;background:linear-gradient(120deg,var(--deep),#00697a);color:#fff;border-radius:16px;padding:15px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+.gstinbar small{display:block;font-size:10.5px;letter-spacing:2px;font-weight:800;color:#9fd8e2}
+.gstinbar b{font-size:17px;letter-spacing:1.2px}
+.gststamp{margin-left:auto;border:2.5px solid #37d99a;color:#37d99a;font-weight:900;letter-spacing:2px;font-size:13px;padding:5px 12px;border-radius:8px;transform:rotate(-8deg) scale(2.2);opacity:0}
+.gsttrack.play .fgc{transition:stroke-dashoffset 3.6s ease .15s;stroke-dashoffset:0}
+.gsttrack.play .gststeps .fill{height:calc(100% - 28px)}
+.gsttrack.play .gststeps li{opacity:1;transform:none}
+.gsttrack.play .gststeps li:nth-child(2){transition-delay:.25s}.gsttrack.play .gststeps li:nth-child(3){transition-delay:1.15s}.gsttrack.play .gststeps li:nth-child(4){transition-delay:2.1s}.gsttrack.play .gststeps li:nth-child(5){transition-delay:3.05s}
+.gsttrack.play .gststeps .tick{background:#0e8a5f;border-color:#0e8a5f}
+.gsttrack.play .gststeps li:nth-child(2) .tick{transition-delay:.35s}.gsttrack.play .gststeps li:nth-child(3) .tick{transition-delay:1.25s}.gsttrack.play .gststeps li:nth-child(4) .tick{transition-delay:2.2s}.gsttrack.play .gststeps li:nth-child(5) .tick{transition-delay:3.15s}
+.gsttrack.play .gststeps .tick svg{opacity:1;transform:scale(1)}
+.gsttrack.play .gststeps li:nth-child(2) .tick svg{transition-delay:.45s}.gsttrack.play .gststeps li:nth-child(3) .tick svg{transition-delay:1.35s}.gsttrack.play .gststeps li:nth-child(4) .tick svg{transition-delay:2.3s}.gsttrack.play .gststeps li:nth-child(5) .tick svg{transition-delay:3.25s}
+.gsttrack.play .gstinbar{opacity:1;transform:none;transition-delay:3.7s}
+.gsttrack.play .gststamp{animation:gstStamp .45s cubic-bezier(.34,1.4,.64,1) 4.25s forwards}
+@keyframes gstStamp{to{opacity:1;transform:rotate(-8deg) scale(1)}}
+@media(max-width:860px){.gstgrid{grid-template-columns:1fr}.gstcheck{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){#gst{padding-top:40px}.gstcheck{grid-template-columns:1fr}.gstprice b{font-size:25px}.gsttrack{padding:18px}.gstring{width:66px;height:66px}.gstring svg{width:66px;height:66px}}
+@media(prefers-reduced-motion:reduce){.gsttrack .fgc{stroke-dashoffset:0!important;transition:none!important}.gststeps li,.gstinbar{opacity:1!important;transform:none!important;transition:none!important}.gststeps .fill{height:calc(100% - 28px)!important;transition:none!important}.gststeps .tick{background:#0e8a5f!important;border-color:#0e8a5f!important}.gststeps .tick svg{opacity:1!important;transform:none!important}.gststamp{opacity:1!important;transform:rotate(-8deg)!important;animation:none!important}}
+</style>
 </head>
 <body>
 <div class="trialbar"><b>FREE TRIAL LIVE</b> — Label Cropper abhi sab sellers ke liye bilkul free hai</div>
@@ -712,58 +775,33 @@ footer{padding:40px 0 26px}
 </a>
 </div></div></section>
 
-
-
-
-<section id="alltools" style="padding-top:6px"><div class="wrap">
-<div class="kicker">All Tools</div><h2>Ek dashboard, saare seller tools</h2>
-<p class="lead">Free account banao aur dashboard se saare tools use karo. Files browser me process hoti hain — server par upload nahi.</p>
-<div class="grid3">
-<div class="card reveal"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></div><h3>Shipping Tools</h3><p>Meesho / Flipkart / Amazon label cropper, store stamp, QR greeting, serial number, SKU sort.</p><p style="margin-top:14px"><a href="label.html"><b>Label crop karo →</b></a></p></div>
-<div class="card reveal"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div><h3>PDF Tools</h3><p>Merge, split, rotate, extract, delete, rearrange aur compress — print-ready output.</p><p style="margin-top:14px"><a href="app.html"><b>Dashboard kholo →</b></a></p></div>
-<div class="card reveal"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div><h3>Store Branding</h3><p>Thank-you card, store QR, packing insert — PNG/PDF download ke saath.</p><p style="margin-top:14px"><a href="app.html"><b>Card banao →</b></a></p></div>
-<div class="card reveal"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.6 2.6 21.4 11.4a2 2 0 0 1 0 2.8l-7.2 7.2a2 2 0 0 1-2.8 0L2.6 12.6A2 2 0 0 1 2 11.2V4a2 2 0 0 1 2-2h7.2a2 2 0 0 1 1.4.6z"/><circle cx="7.5" cy="7.5" r="1"/></svg></div><h3>Product Tools</h3><p>SKU generator, barcode, MRP tag, packing list, CSV cleaner, duplicate SKU finder.</p><p style="margin-top:14px"><a href="app.html"><b>Tools dekho →</b></a></p></div>
-<div class="card reveal"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-6 4 3 5-8"/></svg></div><h3>Analytics</h3><p>Sales report (CSV/Excel) upload karo — orders, returns, RTO, SKU performance.</p><p style="margin-top:14px"><a href="app.html"><b>Report dekho →</b></a></p></div>
-<div class="card reveal"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 8h12"/><path d="m6 13 8.5 8.5"/><path d="M6 13h3.5c4.5 0 4.5-5 0-5H6"/></svg></div><h3>Finance Calculators</h3><p>GST, profit, margin, break-even, selling price aur shipping estimator.</p><p style="margin-top:14px"><a href="app.html"><b>Calculate karo →</b></a></p></div>
+<section id="gst"><div class="wrap" id="gst15">
+<div class="gsthead reveal">
+<div class="gsticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></div>
+<div style="margin-top:16px"><span class="gstbadge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8zM19 15l.9 3.1L23 19l-3.1.9L19 23l-.9-3.1L15 19l3.1-.9z"/></svg> GET GST</span></div>
+<h2>Get GST number in <span class="hl">48 hours.</span></h2>
+<p>Tax registration and monthly returns, handled by e-commerce specialists who know exactly what Amazon, Flipkart and Meesho need.</p>
 </div>
-<div class="bigcard reveal" style="margin-top:26px"><div><h3>Kaise kaam karta hai?</h3>
-<ul class="checklist"><li>Free account banao (1 minute)</li><li>Apna marketplace aur store jodo</li><li>Label PDF upload karo — crop, stamp, QR auto</li><li>4×6 ya A4 download karke print karo</li></ul>
-<a class="btn" href="app.html#register"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9-.8-.8-2.1-.8-2.9-.1z"/><path d="m12 15-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.5-3.8 2-6c1.6-2.4 5-3 5-3"/><path d="M12 15v5s3.8-.5 6-2c2.4-1.6 3-5 3-5"/></svg> Start Free</a></div>
-<div class="dashmock"><h4>SELLERHUB DASHBOARD</h4>
-<div class="row"><span>Label cropper</span><b>Free</b></div><div class="bar"><i data-w="100"></i></div>
-<div class="row"><span>PDF + product tools</span><b>Free</b></div><div class="bar"><i data-w="100"></i></div>
-<div class="row"><span>Analytics + finance</span><b>Free</b></div><div class="bar"><i data-w="100"></i></div>
-<div class="row" style="border:0"><span>AI tools</span><b>Coming Soon</b></div><div class="bar"><i data-w="40"></i></div>
-</div></div>
-</div></section>
-
-<section id="sh-pricing" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
-<div class="kicker">SellerHub Pricing</div><h2>Free se shuru karo, jab chaho upgrade karo</h2>
-<p class="lead">Abhi Free plan live hai. Paid plans ke liye online payment (Razorpay) jald aa raha hai — tab tak core tools free use karo.</p>
-<div style="text-align:center;margin-bottom:22px"><div class="seg" id="billSeg" style="display:inline-flex">
-<button data-v="Monthly" class="on">Monthly</button><button data-v="Quarterly">Quarterly</button><button data-v="Annual">Annual</button></div></div>
-<div class="pricegrid" id="shPlans" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"><p class="lead">Plans load ho rahe hain…</p></div>
-</div></section>
-
-<section id="gst"><div class="wrap">
-<div class="kicker">GST Services</div>
-<h2>Marketplace selling ke liye GST, bina confusion</h2>
-<p class="lead">Amazon, Flipkart, Meesho par bechne ke liye GST registration zaroori hai. Hum process ko simple banate hain — documents se lekar filing guidance tak.</p>
-<div class="bigcard reveal">
-<div><h3>GST registration &amp; filing help</h3>
-<p>Pehli baar seller ban rahe ho ya filing me atak rahe ho — Growth By Click ki team step-by-step guide karegi taaki account setup me deri na ho.</p>
-<ul class="checklist">
-<li>Documents checklist pehle din se clear</li>
-<li>Marketplace ke hisaab se sahi registration type</li>
-<li>Monthly/quarterly filing reminders aur guidance</li>
-<li>Seller account setup ke saath complete support</li>
-</ul>
-<a class="btn" href="https://wa.me/919977077027?text=Namaste%2C%20mujhe%20GST%20registration%20ki%20details%20aur%20price%20confirm%20karna%20hai" target="_blank"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> WhatsApp Par Price Confirm Karein</a></div>
-<div class="dashmock"><h4>GST READINESS CHECK</h4>
-<div class="row"><span>Documents ready</span><b>Step 1</b></div><div class="bar"><i data-w="90"></i></div>
-<div class="row"><span>Registration apply</span><b>Step 2</b></div><div class="bar"><i data-w="70"></i></div>
-<div class="row"><span>Marketplace link</span><b>Step 3</b></div><div class="bar"><i data-w="55"></i></div>
-<div class="row" style="border:0"><span>Filing guidance</span><b>Ongoing</b></div><div class="bar"><i data-w="100"></i></div>
+<div class="gstcard reveal"><div class="gstgrid">
+<div class="gstleft">
+<span class="gstturn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Guaranteed 48-hour turnaround</span>
+<h3>Get your GST number, without the paperwork stress.</h3>
+<p>Documents bhejo, baaki hum sambhalte hain — application, verification aur GSTIN tak, har step par update ke saath.</p>
+<div class="gstprices">
+<div class="gstprice"><small>Registration</small><b>&#8377;999</b><s>&#8377;2,500</s><span>one time</span></div>
+<div class="gstprice"><small>Return filing</small><b>&#8377;399</b><s>&#8377;1,000</s><span>per month</span></div>
+</div>
+<ul class="gstcheck"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-opacity=".35"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>100% online, paperless process</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-opacity=".35"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>Aadhaar OTP verification</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-opacity=".35"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>Right HSN / SAC codes</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-opacity=".35"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>Nil returns filed on time</li></ul>
+<a class="btn" href="https://wa.me/919977077027?text=Namaste%2C%20mujhe%20GST%20number%20chahiye.%20Registration%20%E2%82%B9999%20wali%20details%20bhejiye" target="_blank" rel="noopener">Get GST now &rarr;</a>
+</div>
+<div class="gsttrack" id="gstTrack" aria-label="GST application tracker demo">
+<div class="gstthead">
+<div class="gstring"><svg viewBox="0 0 78 78"><defs><linearGradient id="gstGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00AEEF"/><stop offset="1" stop-color="#0e8a5f"/></linearGradient></defs><circle class="bgc" cx="39" cy="39" r="34"/><circle class="fgc" cx="39" cy="39" r="34"/></svg><b>48h</b></div>
+<div><h4>GST Application</h4><p>Filed by Growth By Click</p></div>
+</div>
+<ol class="gststeps"><span class="fill"></span><li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><b>Documents checked</b><span>0h</span></li><li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><b>Aadhaar OTP verified</b><span>2h</span></li><li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><b>ARN generated</b><span>18h</span></li><li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><b>GSTIN issued</b><span>48h</span></li></ol>
+<div class="gstinbar"><div><small>YOUR GSTIN</small><b>19XXXXX0000X1ZX</b></div><span class="gststamp">APPROVED</span></div>
+</div>
 </div></div>
 </div></section>
 
@@ -805,6 +843,41 @@ footer{padding:40px 0 26px}
 </div>
 <p style="text-align:center;color:var(--mut);margin-top:24px;font-size:14.5px">Quarterly aur Gold plans bhi available hain. Free consultation ke liye <a href="https://wa.me/919977077027" target="_blank"><b>9977077027</b></a> par message karein.</p>
 </div>
+</div></section>
+
+
+
+
+
+
+<section id="alltools" style="padding-top:6px"><div class="wrap">
+<div class="kicker">All Tools</div><h2>Ek dashboard, saare seller tools</h2>
+<p class="lead">Free account banao aur dashboard se saare tools use karo. Files browser me process hoti hain — server par upload nahi.</p>
+<div class="grid3">
+<div class="card reveal"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></div><h3>Shipping Tools</h3><p>Meesho / Flipkart / Amazon label cropper, store stamp, QR greeting, serial number, SKU sort.</p><p style="margin-top:14px"><a href="label.html"><b>Label crop karo →</b></a></p></div>
+<div class="card reveal"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div><h3>PDF Tools</h3><p>Merge, split, rotate, extract, delete, rearrange aur compress — print-ready output.</p><p style="margin-top:14px"><a href="app.html"><b>Dashboard kholo →</b></a></p></div>
+<div class="card reveal"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div><h3>Store Branding</h3><p>Thank-you card, store QR, packing insert — PNG/PDF download ke saath.</p><p style="margin-top:14px"><a href="app.html"><b>Card banao →</b></a></p></div>
+<div class="card reveal"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.6 2.6 21.4 11.4a2 2 0 0 1 0 2.8l-7.2 7.2a2 2 0 0 1-2.8 0L2.6 12.6A2 2 0 0 1 2 11.2V4a2 2 0 0 1 2-2h7.2a2 2 0 0 1 1.4.6z"/><circle cx="7.5" cy="7.5" r="1"/></svg></div><h3>Product Tools</h3><p>SKU generator, barcode, MRP tag, packing list, CSV cleaner, duplicate SKU finder.</p><p style="margin-top:14px"><a href="app.html"><b>Tools dekho →</b></a></p></div>
+<div class="card reveal"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-6 4 3 5-8"/></svg></div><h3>Analytics</h3><p>Sales report (CSV/Excel) upload karo — orders, returns, RTO, SKU performance.</p><p style="margin-top:14px"><a href="app.html"><b>Report dekho →</b></a></p></div>
+<div class="card reveal"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 8h12"/><path d="m6 13 8.5 8.5"/><path d="M6 13h3.5c4.5 0 4.5-5 0-5H6"/></svg></div><h3>Finance Calculators</h3><p>GST, profit, margin, break-even, selling price aur shipping estimator.</p><p style="margin-top:14px"><a href="app.html"><b>Calculate karo →</b></a></p></div>
+</div>
+<div class="bigcard reveal" style="margin-top:26px"><div><h3>Kaise kaam karta hai?</h3>
+<ul class="checklist"><li>Free account banao (1 minute)</li><li>Apna marketplace aur store jodo</li><li>Label PDF upload karo — crop, stamp, QR auto</li><li>4×6 ya A4 download karke print karo</li></ul>
+<a class="btn" href="app.html#register"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9-.8-.8-2.1-.8-2.9-.1z"/><path d="m12 15-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.5-3.8 2-6c1.6-2.4 5-3 5-3"/><path d="M12 15v5s3.8-.5 6-2c2.4-1.6 3-5 3-5"/></svg> Start Free</a></div>
+<div class="dashmock"><h4>SELLERHUB DASHBOARD</h4>
+<div class="row"><span>Label cropper</span><b>Free</b></div><div class="bar"><i data-w="100"></i></div>
+<div class="row"><span>PDF + product tools</span><b>Free</b></div><div class="bar"><i data-w="100"></i></div>
+<div class="row"><span>Analytics + finance</span><b>Free</b></div><div class="bar"><i data-w="100"></i></div>
+<div class="row" style="border:0"><span>AI tools</span><b>Coming Soon</b></div><div class="bar"><i data-w="40"></i></div>
+</div></div>
+</div></section>
+
+<section id="sh-pricing" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+<div class="kicker">SellerHub Pricing</div><h2>Free se shuru karo, jab chaho upgrade karo</h2>
+<p class="lead">Abhi Free plan live hai. Paid plans ke liye online payment (Razorpay) jald aa raha hai — tab tak core tools free use karo.</p>
+<div style="text-align:center;margin-bottom:22px"><div class="seg" id="billSeg" style="display:inline-flex">
+<button data-v="Monthly" class="on">Monthly</button><button data-v="Quarterly">Quarterly</button><button data-v="Annual">Annual</button></div></div>
+<div class="pricegrid" id="shPlans" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"><p class="lead">Plans load ho rahe hain…</p></div>
 </div></section>
 
 <section id="about"><div class="wrap">
@@ -985,6 +1058,17 @@ fetch('https://gbc-account-panel-api.vercel.app/api/v1/sellerhub/public').then(r
 </script>
 <script>
 document.querySelectorAll('#featSteps .step').forEach(function(st){st.addEventListener('click',function(){document.querySelectorAll('#featSteps .step').forEach(function(x){x.classList.remove('open')});st.classList.add('open')})});
+</script>
+
+<script>
+(function(){var t=document.getElementById('gstTrack');if(!t)return;
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){t.classList.add('play');return;}
+var timer=null;
+function play(){t.classList.remove('play');void t.offsetWidth;t.classList.add('play');}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){
+if(e.isIntersecting){play();clearInterval(timer);timer=setInterval(play,8000);}
+else{clearInterval(timer);}});},{threshold:.35});
+io.observe(t);})();
 </script>
 </body>
 </html>
