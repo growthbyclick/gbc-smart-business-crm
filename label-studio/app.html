@@ -139,10 +139,19 @@ header.scrolled .wrap.nav,header.scrolled .nav{padding-top:0!important;padding-b
 @media(max-width:640px){.wrap.nav,.nav{height:64px}.gbc-logo-img{width:42px;height:42px}html{scroll-padding-top:78px}section,[id]{scroll-margin-top:78px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
+<style id="logo-fix-v4">
+html,body{overflow-x:clip}
+*{box-sizing:border-box}
+.glogo{display:block;flex:none;background-size:contain;background-position:center;background-repeat:no-repeat}
+.gbc-logo-img{width:46px;height:46px}
+.footlogo-img{width:56px;height:56px}
+header .wrap.nav{padding-left:20px!important;padding-right:20px!important;margin-left:auto!important;margin-right:auto!important}
+@media(max-width:640px){.gbc-logo-img{width:42px;height:42px}header .wrap.nav{padding-left:20px!important;padding-right:20px!important}}
+</style>
 </head><body>
 
 <div id="authView" class="authwrap"><div class="authcard">
-<div class="logo"><img class="gbc-logo-img" src="gbc-logo-v3.png?v=3" alt="Growth By Click logo" width="46" height="46"><div><b>GBC SellerHub</b><span>BY GROWTH BY CLICK</span></div></div>
+<div class="logo"><div class="glogo gbc-logo-img" role="img" aria-label="Growth By Click logo"></div><div><b>GBC SellerHub</b><span>BY GROWTH BY CLICK</span></div></div>
 <p class="mut" style="margin-top:12px">Meesho, Flipkart aur Amazon sellers ke liye ek hi platform — label cropper, PDF tools, analytics aur calculators. Abhi <b>free</b> shuru karo.</p>
 <div class="tabs"><button id="tabLogin" class="on">Login</button><button id="tabReg">Register Free</button></div>
 
@@ -179,7 +188,7 @@ header.scrolled .wrap.nav,header.scrolled .nav{padding-top:0!important;padding-b
 
 <div id="dashView" class="layout hidden">
 <aside class="side" id="side">
-<div class="logo"><img class="gbc-logo-img" src="gbc-logo-v3.png?v=3" alt="Growth By Click logo" width="46" height="46"><div><b>GBC SellerHub</b><span style="color:#9fc6d8">SELLER DASHBOARD</span></div></div>
+<div class="logo"><div class="glogo gbc-logo-img" role="img" aria-label="Growth By Click logo"></div><div><b>GBC SellerHub</b><span style="color:#9fc6d8">SELLER DASHBOARD</span></div></div>
 <nav id="sideNav"></nav>
 <div style="margin-top:26px;padding:14px;background:rgba(255,255,255,.09);border-radius:14px;font-size:13px">
 <b id="sideName" style="color:#fff"></b><div id="sidePlan" style="color:#9fc6d8;margin-top:3px"></div>

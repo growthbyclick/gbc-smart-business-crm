@@ -361,11 +361,20 @@ header.scrolled .wrap.nav,header.scrolled .nav{padding-top:0!important;padding-b
 @media(max-width:640px){.wrap.nav,.nav{height:64px}.gbc-logo-img{width:42px;height:42px}html{scroll-padding-top:78px}section,[id]{scroll-margin-top:78px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
+<style id="logo-fix-v4">
+html,body{overflow-x:clip}
+*{box-sizing:border-box}
+.glogo{display:block;flex:none;background-size:contain;background-position:center;background-repeat:no-repeat}
+.gbc-logo-img{width:46px;height:46px}
+.footlogo-img{width:56px;height:56px}
+header .wrap.nav{padding-left:20px!important;padding-right:20px!important;margin-left:auto!important;margin-right:auto!important}
+@media(max-width:640px){.gbc-logo-img{width:42px;height:42px}header .wrap.nav{padding-left:20px!important;padding-right:20px!important}}
+</style>
 </head>
 <body>
 <div class="trialbar"><b>FREE TRIAL LIVE</b> — Label Cropper abhi sab sellers ke liye bilkul free hai</div>
 <header id="hdr"><div class="wrap nav">
-<img class="gbc-logo-img" src="gbc-logo-v3.png?v=3" alt="Growth By Click logo" width="46" height="46">
+<div class="glogo gbc-logo-img" role="img" aria-label="Growth By Click logo"></div>
 <div class="brand"><b>GBC <span class="teal">SellerHub</span></b><span>E-COMMERCE SOLUTIONS</span></div>
 <nav class="navlinks">
 <a href="#alltools">All Tools</a><a href="#tool">Label Crop</a><a href="#sh-pricing">Pricing</a><a href="#management">Management</a><a href="#contact">Contact</a>
@@ -377,7 +386,7 @@ header.scrolled .wrap.nav,header.scrolled .nav{padding-top:0!important;padding-b
 </div></header>
 
 <div class="drawer" id="drawer"><div class="scrim" id="drawerScrim"></div><div class="sheet">
-<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px"><img class="gbc-logo-img" src="gbc-logo-v3.png?v=3" alt="Growth By Click logo" width="46" height="46"><div class="brand"><b>GBC <span class="teal">SellerHub</span></b><span>E-COMMERCE SOLUTIONS</span></div>
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px"><div class="glogo gbc-logo-img" role="img" aria-label="Growth By Click logo"></div><div class="brand"><b>GBC <span class="teal">SellerHub</span></b><span>E-COMMERCE SOLUTIONS</span></div>
 <button class="iconbtn" id="drawerClose" style="margin-left:auto"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
 <a class="mlink" href="#top">Home <span>›</span></a>
 <a class="mlink" href="#management">Management <span>›</span></a>
@@ -406,8 +415,6 @@ header.scrolled .wrap.nav,header.scrolled .nav{padding-top:0!important;padding-b
 <span class="mpchip"><span class="mpmark snapdeal"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 21 7.5v9L12 21.5 3 16.5v-9z"/><path d="M3 7.5 12 12l9-4.5M12 12v9.5"/></svg></span>Snapdeal</span>
 <span class="mpchip"><span class="mpmark more"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>Myntra &bull; Ajio &bull; Etsy</span>
 </div>
-</div>
-<div class="mpchips"><span class="mpchip"><span class="cdot" style="background:#9F2089"></span> Meesho</span><span class="mpchip"><span class="cdot" style="background:#F2B705"></span> Flipkart</span><span class="mpchip"><span class="cdot" style="background:#FF9900"></span> Amazon</span><span class="mpchip"><span class="cdot" style="background:#E40046"></span> Snapdeal</span><span class="mpchip"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> Myntra • Ajio • Etsy</span></div>
 </div>
 
 <section style="padding-top:14px"><div class="wrap">
@@ -715,7 +722,7 @@ header.scrolled .wrap.nav,header.scrolled .nav{padding-top:0!important;padding-b
 
 <footer><div class="wrap">
 <div class="footgrid">
-<div><img class="footlogo-img" src="gbc-logo-v3.png?v=3" alt="Growth By Click logo" width="56" height="56"><h4>GBC SellerHub</h4><p>Growth By Click ka seller platform — free label tools, marketplace account management aur GST help, ek hi jagah.</p><p style="margin-top:12px"><i>Click. Grow. Repeat.</i></p></div>
+<div><div class="glogo footlogo-img" role="img" aria-label="Growth By Click logo"></div><h4>GBC SellerHub</h4><p>Growth By Click ka seller platform — free label tools, marketplace account management aur GST help, ek hi jagah.</p><p style="margin-top:12px"><i>Click. Grow. Repeat.</i></p></div>
 <div><h4>Navigation</h4><a href="#top">Home</a><a href="#management">Management</a><a href="#gst">Get GST</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#contact">Contact</a></div>
 <div><h4>Services</h4><a href="#tool">Label Crop (FREE)</a><a href="#tools">Seller Tools</a><a href="#management">Account Management</a><a href="#gst">GST Services</a><a href="#sh-pricing">SellerHub Pricing</a><a href="app.html">Seller Login</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms</a><a href="#refund">Refund Policy</a></div>
 <div><h4>Marketplaces</h4><a href="#tool">Meesho</a><a href="#tool">Flipkart</a><a href="#tool">Amazon</a><a href="#tool">Snapdeal</a><a href="https://www.instagram.com/growthbyclick.co" target="_blank">Instagram @growthbyclick.co</a></div>
