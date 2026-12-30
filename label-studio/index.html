@@ -200,7 +200,7 @@ footer a{color:#9fd8e2}
 <div class="panel">
 <h3>1️⃣ Label PDF Upload</h3>
 <div class="drop" id="drop"><label class="droplabel" for="fileIn" aria-label="Label PDF chuno"></label><div class="big">📥</div><b>PDF yahan drag-drop karo</b><p>ya tap/click karke file chuno • Multi-page PDF chalega</p></div>
-<input type="file" id="fileIn" accept=".pdf,application/pdf" class="srfile">
+<input type="file" id="fileIn" accept="application/pdf,.pdf" class="srfile">
 <div class="fileinfo" id="fileInfo"></div>
 
 <h3 style="margin-top:26px">2️⃣ Store Stamp Settings</h3>
@@ -257,7 +257,7 @@ footer a{color:#9fd8e2}
 <div id="mergeTool" class="panel hidden" style="max-width:760px;margin:0 auto">
 <h3>📄 Merge PDF — Kai PDFs ko ek banao</h3>
 <div class="drop" id="mergeDrop"><label class="droplabel" for="mergeIn" aria-label="PDF files chuno"></label><div class="big">📥</div><b>PDF files yahan drag-drop karo</b><p>ya tap/click karke chuno • Ek se zyada files ek saath</p></div>
-<input type="file" id="mergeIn" accept=".pdf,application/pdf" multiple class="srfile">
+<input type="file" id="mergeIn" accept="application/pdf,.pdf" multiple class="srfile">
 <div id="mergeList"></div>
 <button class="btn big" id="mergeBtn" style="width:100%;margin-top:22px" disabled>⬇️ Merged PDF Download Karo</button>
 <div class="status" id="mergeStatus"></div>
@@ -360,14 +360,34 @@ function syncCropLabels(){const c=cropVals();$('vL').textContent=c.l+'%';$('vR')
 function positionCropBox(){const cv=$('prevCanvas');if(cv.classList.contains('hidden'))return;const wrap=$('prevWrap'),box=$('cropBox'),c=cropVals();const wr=wrap.getBoundingClientRect(),cr=cv.getBoundingClientRect();box.classList.remove('hidden');box.style.left=(cr.left-wr.left+cr.width*c.l/100)+'px';box.style.top=(cr.top-wr.top+cr.height*c.t/100)+'px';box.style.width=(cr.width*(c.r-c.l)/100)+'px';box.style.height=(cr.height*(c.b-c.t)/100)+'px';}
 window.addEventListener('resize',positionCropBox);
 /* stamp preview + QR */
-async function refreshStampPreview(){const name=$('storeName').value.trim()||'YOUR STORE';$('spName').textContent='🏪 '+name.toUpperCase();$('spMsg').innerHTML='<i>"'+msgFor(0,window._firstName||null)+'"</i>';$('spStars').style.display=$('optStars').checked?'':'none';$('spRate').style.display=$('optStars').checked?'':'none';$('stampPrev').style.opacity=$('optStamp').checked?'1':'.35';const link=$('storeLink').value.trim();try{$('spQr').src=await QRCode.toDataURL(link||'https://www.instagram.com/growthbyclick.co',{width:220,margin:1});}catch(e){}$('spQr').style.display=$('optQr').checked?'':'none';}
+async function refreshStampPreview(){const name=$('storeName').value.trim()||'YOUR STORE';$('spName').textContent='🏪 '+name.toUpperCase();$('spMsg').innerHTML='<i>"'+msgFor(0,window._firstName||null)+'"</i>';$('spStars').style.display=$('optStars').checked?'':'none';$('spRate').style.display=$('optStars').checked?'':'none';$('stampPrev').style.opacity=$('optStamp').checked?'1':'.35';const link=$('storeLink').value.trim();try{if(!window.QRCode)throw 0;$('spQr').src=await QRCode.toDataURL(link||'https://www.instagram.com/growthbyclick.co',{width:220,margin:1});}catch(e){}$('spQr').style.display=$('optQr').checked?'':'none';}
 ['storeName','storeLink'].forEach(id=>$(id).addEventListener('input',()=>{saveSettings();refreshStampPreview();}));
 ['optStamp','optQr','optGreet','optRotate','optStars'].forEach(id=>$(id).addEventListener('change',()=>{saveSettings();refreshStampPreview();}));
-QRCode.toCanvas($('heroQr'),'https://www.instagram.com/growthbyclick.co',{width:172,margin:1}).catch(()=>{});
+if(window.QRCode)QRCode.toCanvas($('heroQr'),'https://www.instagram.com/growthbyclick.co',{width:172,margin:1}).catch(()=>{});
 /* file handling */
 function setupDrop(dropId,inputId,handler){const d=$(dropId),inp=$(inputId);if(!d.querySelector('label'))d.onclick=()=>inp.click();inp.onchange=()=>{if(inp.files.length)handler([...inp.files]);inp.value='';};['dragover','dragenter'].forEach(e=>d.addEventListener(e,ev=>{ev.preventDefault();d.classList.add('over');}));['dragleave','drop'].forEach(e=>d.addEventListener(e,ev=>{ev.preventDefault();d.classList.remove('over');}));d.addEventListener('drop',ev=>{const f=[...ev.dataTransfer.files].filter(x=>x.type==='application/pdf'||x.name.toLowerCase().endsWith('.pdf'));if(f.length)handler(f);});}
-setupDrop('drop','fileIn',async files=>{const f=files[0];pdfName=f.name;pdfBytes=new Uint8Array(await f.arrayBuffer());setStatus('PDF load ho raha hai…','');try{const doc=await pdfjsLib.getDocument({data:pdfBytes.slice()}).promise;pageCount=doc.numPages;$('fileInfo').textContent='✅ '+pdfName+' — '+pageCount+' page(s) / label(s)';const page=await doc.getPage(1);const vp=page.getViewport({scale:1.6});const cv=$('prevCanvas');cv.width=vp.width;cv.height=vp.height;await page.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;$('prevEmpty').classList.add('hidden');cv.classList.remove('hidden');positionCropBox();pageMeta=[];for(let i=1;i<=doc.numPages;i++)pageMeta.push(parseMeta(await pageText(await doc.getPage(i))));
-window._firstName=pageMeta[0]&&pageMeta[0].name;refreshStampPreview();$('processBtn').disabled=false;$('pickBtn').disabled=false;setStatus(pageCount+' label(s) ready hain. Settings check karke download karo.','ok');}catch(e){setStatus('PDF padh nahi paye: '+e.message,'err');}});
+function readBytes(f){if(f.arrayBuffer)return f.arrayBuffer().then(b=>new Uint8Array(b));return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(new Uint8Array(r.result));r.onerror=()=>rej(new Error('File padh nahi paye'));r.readAsArrayBuffer(f);});}
+setupDrop('drop','fileIn',async files=>{
+const f=files[0];pdfName=f.name;
+$('fileInfo').textContent='📄 '+pdfName+' select ho gaya — load ho raha hai…';
+$('fileInfo').scrollIntoView({behavior:'smooth',block:'center'});
+setStatus('PDF load ho raha hai…','');
+try{
+if(!/\.pdf$/i.test(f.name)&&f.type!=='application/pdf')throw new Error('Ye PDF file nahi lagti. Seller panel se download kiya hua label PDF chuno.');
+pdfBytes=await readBytes(f);
+if(pdfBytes.length<5||String.fromCharCode.apply(null,[...pdfBytes.slice(0,4)])!=='%PDF')throw new Error('File PDF format me nahi hai ya kharab hai. Dobara download karke try karo.');
+if(!window.pdfjsLib)throw new Error('PDF reader load nahi hua (internet slow/blocked). Page refresh karke dobara try karo.');
+const doc=await pdfjsLib.getDocument({data:pdfBytes.slice()}).promise;pageCount=doc.numPages;
+$('fileInfo').textContent='✅ '+pdfName+' — '+pageCount+' page(s) / label(s) select ho gaye';
+const page=await doc.getPage(1);const vp=page.getViewport({scale:1.6});const cv=$('prevCanvas');cv.width=vp.width;cv.height=vp.height;
+await page.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
+$('prevEmpty').classList.add('hidden');cv.classList.remove('hidden');positionCropBox();
+pageMeta=[];for(let i=1;i<=doc.numPages;i++)pageMeta.push(parseMeta(await pageText(await doc.getPage(i))));
+window._firstName=pageMeta[0]&&pageMeta[0].name;refreshStampPreview();
+$('processBtn').disabled=false;$('pickBtn').disabled=false;
+setStatus('✅ '+pageCount+' label(s) ready hain. Neeche settings check karke download karo.','ok');
+}catch(e){pdfBytes=null;$('fileInfo').textContent='❌ '+pdfName+' load nahi hua';setStatus('PDF load nahi hua: '+e.message,'err');}
+});
 async function pageText(page){const tc=await page.getTextContent();let lines={},out=[];tc.items.forEach(it=>{const y=Math.round(it.transform[5]);(lines[y]=lines[y]||[]).push(it.str);});Object.keys(lines).sort((a,b)=>b-a).forEach(y=>out.push(lines[y].join(' ')));return out.join('\n');}
 function cleanName(s){if(!s)return null;s=s.replace(/[^A-Za-z .'-]/g,' ').replace(/\s+/g,' ').trim();const bad=/^(address|phone|mobile|pin|order|invoice|ship|deliver|customer|name|india|state|city)$/i;const words=s.split(' ').filter(w=>w.length>1&&!bad.test(w));if(!words.length)return null;return words.slice(0,2).map(w=>w[0].toUpperCase()+w.slice(1).toLowerCase()).join(' ');}
 function extractName(text){if(!text)return null;const pats=[/Customer Name\s*[:\-]?\s*([A-Za-z][A-Za-z .'-]{2,40})/i,/Ship To\s*[:\-]?\s*([A-Za-z][A-Za-z .'-]{2,40})/i,/Deliver To\s*[:\-]?\s*([A-Za-z][A-Za-z .'-]{2,40})/i,/Delivery Address\s*[:\-]?\s*([A-Za-z][A-Za-z .'-]{2,40})/i,/Name\s*[:\-]\s*([A-Za-z][A-Za-z .'-]{2,40})/i];for(const p of pats){const m=text.match(p);if(m){const n=cleanName(m[1].split(/\d/)[0]);if(n)return n;}}return null;}
@@ -392,7 +412,7 @@ async function processLabels(){if(!pdfBytes)return;const btn=$('processBtn');btn
 try{const{PDFDocument,StandardFonts}=PDFLib;const src=await PDFDocument.load(pdfBytes.slice(),{ignoreEncryption:true});
 const names=pageMeta.map(m=>m.name);
 let order=src.getPageIndices().filter(i=>payFilter==='all'||(payFilter==='cod'?pageMeta[i]&&pageMeta[i].cod:!(pageMeta[i]&&pageMeta[i].cod)));
-if($('optSortSku').checked)order.sort((a,b)=>String(pageMeta[a]?.sku||'').localeCompare(String(pageMeta[b]?.sku||'')));
+if($('optSortSku').checked)order.sort((a,b)=>String((pageMeta[a]&&pageMeta[a].sku)||'').localeCompare(String((pageMeta[b]&&pageMeta[b].sku)||'')));
 if(!order.length)throw new Error('Is filter me koi label nahi mila (COD/Prepaid check karo)');
 const out=await PDFDocument.create();const bold=await out.embedFont(StandardFonts.HelveticaBold),italic=await out.embedFont(StandardFonts.HelveticaOblique);
 let qrImg=null;const link=$('storeLink').value.trim();if($('optStamp').checked&&$('optQr').checked&&link){const url=await QRCode.toDataURL(link,{width:300,margin:1});qrImg=await out.embedPng(url);}
@@ -427,12 +447,12 @@ const csv='SKU,Total Qty\n'+rows.map(r=>'"'+r[0]+'",'+r[1]).join('\n');
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));
 a.download='GBC-Label-Studio-Pick-List.csv';a.click();setStatus('📋 Pick list download ho gayi — '+rows.length+' SKU.','ok');});
 /* merge */
-setupDrop('mergeDrop','mergeIn',files=>{files.forEach(f=>mergeFiles.push(f));renderMerge();});
+setupDrop('mergeDrop','mergeIn',files=>{const ok=files.filter(f=>/\.pdf$/i.test(f.name)||f.type==='application/pdf');if(!ok.length){$('mergeStatus').textContent='❌ PDF file chuno — ye file PDF nahi hai.';$('mergeStatus').className='status err';return;}ok.forEach(f=>mergeFiles.push(f));renderMerge();$('mergeStatus').textContent='✅ '+ok.length+' PDF select ho gayi — total '+mergeFiles.length+' file(s).';$('mergeStatus').className='status ok';});
 function renderMerge(){const box=$('mergeList');box.innerHTML='';mergeFiles.forEach((f,i)=>{const d=document.createElement('div');d.className='mergeitem';d.innerHTML='<b>'+(i+1)+'. '+f.name+'</b>';[['↑',()=>{if(i>0){[mergeFiles[i-1],mergeFiles[i]]=[mergeFiles[i],mergeFiles[i-1]];renderMerge();}}],['↓',()=>{if(i<mergeFiles.length-1){[mergeFiles[i+1],mergeFiles[i]]=[mergeFiles[i],mergeFiles[i+1]];renderMerge();}}],['✕',()=>{mergeFiles.splice(i,1);renderMerge();}]].forEach(([t,fn])=>{const b=document.createElement('button');b.textContent=t;b.onclick=fn;d.appendChild(b);});box.appendChild(d);});$('mergeBtn').disabled=mergeFiles.length<1;}
 $('mergeBtn').onclick=()=>requireRegistration(mergePdfs);
 async function mergePdfs(){const btn=$('mergeBtn');btn.disabled=true;$('mergeStatus').textContent='Merge ho raha hai…';
 try{const{PDFDocument}=PDFLib;const out=await PDFDocument.create();let pages=0;
-for(const f of mergeFiles){const doc=await PDFDocument.load(new Uint8Array(await f.arrayBuffer()),{ignoreEncryption:true});(await out.copyPages(doc,doc.getPageIndices())).forEach(p=>{out.addPage(p);pages++;});}
+for(const f of mergeFiles){const doc=await PDFDocument.load(new Uint8Array(await readBytes(f)),{ignoreEncryption:true});(await out.copyPages(doc,doc.getPageIndices())).forEach(p=>{out.addPage(p);pages++;});}
 download(await out.save(),'GBC-Label-Studio-Merged.pdf');reportUsage(pages,'merge');$('mergeStatus').textContent='✅ '+mergeFiles.length+' file(s), '+pages+' page(s) merge hokar download ho gaye.';$('mergeStatus').className='status ok';
 }catch(e){$('mergeStatus').textContent='Error: '+e.message;$('mergeStatus').className='status err';}btn.disabled=false;};
 /* init */
