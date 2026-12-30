@@ -1,0 +1,304 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seller Tools — GBC SellerHub | Growth By Click</title>
+<meta name="description" content="Free seller tools for Meesho, Flipkart and Amazon: revenue and pricing calculators, listing generator, keyword research, HSN finder, GST calculator, invoice, image resizer and more.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#F7F9FC;color:#172B3A}
+a{color:#008A9E;text-decoration:none;font-weight:600}.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+header{background:#0A1A2F;color:#fff;padding:14px 0;position:sticky;top:0;z-index:50}
+.hrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.logo{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#013C48;font-weight:900;font-size:20px}
+.hrow b{font-size:17px}.hrow small{display:block;color:#9fc6d4;font-weight:500}
+nav{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap}nav a{color:#d7ecf2;font-size:14px}
+.hero{padding:44px 0 10px;text-align:center}.kicker{color:#008A9E;font-weight:800;letter-spacing:2px;font-size:12px;text-transform:uppercase}
+h1{font-size:clamp(28px,5vw,44px);margin:10px 0;color:#0A1A2F}.hero p{color:#5a7182;max-width:720px;margin:0 auto}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:28px 0 18px}
+.tab{border:1px solid #d8e4ea;background:#fff;padding:9px 15px;border-radius:999px;cursor:pointer;font-weight:700;font-size:13.5px;color:#33505f}
+.tab.on{background:#013C48;color:#fff;border-color:#013C48}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:10px 0 40px}
+.tcard{background:#fff;border:1px solid #e2ebf0;border-radius:16px;padding:18px;cursor:pointer;transition:.15s}
+.tcard:hover{border-color:#00AEEF;transform:translateY(-2px)}.tcard h3{margin:8px 0 6px;font-size:16px;color:#0A1A2F}
+.tcard p{margin:0;color:#5a7182;font-size:13.5px;line-height:1.5}.badge{display:inline-block;background:#e6f6fb;color:#00708a;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px}
+.badge.soon{background:#fff3e0;color:#9a6200}
+.panel{display:none;background:#fff;border:1px solid #e2ebf0;border-radius:18px;padding:24px;margin:0 0 40px}
+.panel.on{display:block}.panel h2{margin:0 0 6px;color:#0A1A2F;font-size:24px}.panel .sub{color:#5a7182;margin:0 0 18px;font-size:14px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+label{font-size:13px;font-weight:700;color:#33505f;display:block;margin-bottom:6px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cfdee6;border-radius:10px;font:inherit;font-size:14.5px;background:#fbfdff}
+.btn{background:#013C48;color:#fff;border:0;padding:12px 22px;border-radius:11px;font-weight:800;cursor:pointer;font-size:14.5px;margin-top:16px}
+.btn.alt{background:#00AEEF}.btn.ghost{background:#fff;color:#013C48;border:1px solid #cfdee6}
+.out{margin-top:18px;background:#F2F8FA;border:1px solid #dcebf1;border-radius:14px;padding:18px;display:none}
+.out.on{display:block}.out h4{margin:0 0 10px;color:#013C48}
+.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #d5e5ec;font-size:14.5px}
+.row:last-child{border:0}.row b{color:#0A1A2F}.big{font-size:22px;color:#00708a!important}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:#fff;border:1px solid #cfdee6;padding:7px 12px;border-radius:999px;font-size:13px;cursor:pointer}
+textarea{resize:vertical}.copy{font-size:12.5px;padding:7px 13px;margin:8px 8px 0 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px;border-bottom:1px solid #e2ebf0;text-align:left}
+footer{background:#0A1A2F;color:#c9dde6;padding:34px 0;margin-top:20px;font-size:14px}
+.note{font-size:12.5px;color:#7a93a3;margin-top:12px;line-height:1.6}
+@media(max-width:640px){.panel{padding:18px}nav{gap:10px}}
+</style></head><body>
+<header><div class="wrap hrow"><div class="logo">G</div><div><b>GBC SellerHub</b><small>by Growth By Click</small></div>
+<nav><a href="index.html">Home</a><a href="label.html">Label Crop</a><a href="tools.html">All Tools</a><a href="extension.html">Chrome Extension</a><a href="app.html">Seller Login</a></nav></div></header>
+<div class="wrap">
+<div class="hero"><div class="kicker">Free Seller Tools</div><h1>Ek jagah, saare seller tools</h1>
+<p>Meesho, Flipkart aur Amazon sellers ke liye pricing, listing, keywords, GST, images aur profit tools. Sab browser me chalta hai — data server par nahi jata.</p></div>
+<div class="tabs" id="tabs"></div>
+<div class="grid" id="toolGrid"></div>
+<div id="panels"></div>
+</div>
+<footer><div class="wrap">GBC SellerHub by Growth By Click, Indore · WhatsApp <a href="https://wa.me/919977077027" style="color:#7fd8f7">9977077027</a> · growthbyclick@gmail.com<br>
+<span style="font-size:12.5px">Calculators estimates hain — marketplace fees category ke hisaab se badalti hain, final settlement seller panel me check karein. GBC SellerHub kisi marketplace se affiliated nahi hai.</span></div></footer>
+<script>
+const $=id=>document.getElementById(id), fmt=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+const num=id=>parseFloat($(id).value)||0;
+function copyTxt(t,btn){navigator.clipboard.writeText(t).then(()=>{btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy',1400)})}
+const CATS=['All','Pricing & Profit','Listing & Keywords','GST & Billing','Images','Operations'];
+const TOOLS=[
+{id:'revenue',cat:'Pricing & Profit',name:'Revenue Calculator',desc:'Selling price se commission, shipping, GST aur returns ke baad net payout aur profit.'},
+{id:'pricing',cat:'Pricing & Profit',name:'Pricing Calculator',desc:'Cost aur target margin se har marketplace ke liye sahi selling price.'},
+{id:'compare',cat:'Pricing & Profit',name:'Marketplace Compare',desc:'Ek hi product ka profit Meesho vs Flipkart vs Amazon me compare karo.'},
+{id:'rto',cat:'Pricing & Profit',name:'RTO & Return Loss',desc:'Return/RTO rate se per-order aur monthly loss estimate.'},
+{id:'acos',cat:'Pricing & Profit',name:'ACoS & ROAS Calculator',desc:'Ad spend se ACoS, ROAS aur break-even ACoS.'},
+{id:'breakeven',cat:'Pricing & Profit',name:'Break-Even Calculator',desc:'Fixed cost cover karne ke liye kitne orders chahiye.'},
+{id:'mrp',cat:'Pricing & Profit',name:'Discount & MRP Calculator',desc:'MRP, discount % aur final price teeno taraf se calculate karo.'},
+{id:'listing',cat:'Listing & Keywords',name:'Listing Generator',desc:'Product details se marketplace-format title, bullets, description aur keywords.'},
+{id:'keyword',cat:'Listing & Keywords',name:'Keyword Research',desc:'Seed keyword se related keywords, intent groups aur title suggestions.'},
+{id:'titlecheck',cat:'Listing & Keywords',name:'Title Checker',desc:'Title length, keyword coverage aur readability score.'},
+{id:'hsn',cat:'GST & Billing',name:'HSN Finder',desc:'Common products ke HSN code aur GST rate search karo.'},
+{id:'gstcalc',cat:'GST & Billing',name:'GST Calculator',desc:'GST add/remove, CGST/SGST/IGST split ke saath.'},
+{id:'tcstds',cat:'GST & Billing',name:'TCS & TDS Calculator',desc:'Marketplace TCS/TDS deduction estimate.'},
+{id:'invoice',cat:'GST & Billing',name:'GST Invoice Generator',desc:'Print-ready tax invoice browser me banao.'},
+{id:'pl',cat:'GST & Billing',name:'P&L Analyser (CSV)',desc:'Payment/sales CSV upload karke profit summary dekho.'},
+{id:'gstr',cat:'GST & Billing',name:'GSTR Helper (CSV)',desc:'Sales CSV se GSTR-1/3B ke liye state-wise taxable summary.'},
+{id:'imgresize',cat:'Images',name:'Product Image Resizer',desc:'Photo ko 1000×1000 white background marketplace size me badlo.'},
+{id:'imgcheck',cat:'Images',name:'Product Image Checker',desc:'Size, dimensions aur square check upload se pehle.'},
+{id:'volweight',cat:'Operations',name:'Volumetric Weight',desc:'Package dimensions se chargeable weight calculate karo.'},
+{id:'sku',cat:'Operations',name:'SKU Generator',desc:'Category, colour, size se systematic SKU codes.'},
+{id:'sizechart',cat:'Operations',name:'Size Chart Maker',desc:'Garment size chart table banao aur copy karo.'},
+{id:'walink',cat:'Operations',name:'WhatsApp Link Generator',desc:'wa.me chat link ready message ke saath.'},
+{id:'claim',cat:'Operations',name:'Claim Assistant',desc:'Return/damage claim ke liye evidence checklist aur draft.',soon:1},
+{id:'review',cat:'Operations',name:'Review Assistant',desc:'Compliant review request system.',soon:1},
+];
+let curCat='All';
+function renderTabs(){$('tabs').innerHTML=CATS.map(c=>`<button class="tab ${c===curCat?'on':''}" onclick="curCat='${c}';renderTabs();renderGrid()">${c}</button>`).join('')}
+function renderGrid(){$('toolGrid').innerHTML=TOOLS.filter(t=>curCat==='All'||t.cat===curCat).map(t=>`<div class="tcard" onclick="openTool('${t.id}')"><span class="badge ${t.soon?'soon':''}">${t.soon?'Coming Soon':t.cat}</span><h3>${t.name}</h3><p>${t.desc}</p></div>`).join('')}
+function openTool(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));const p=$('p-'+id);if(p){p.classList.add('on');p.scrollIntoView({behavior:'smooth',block:'start'})}}
+function field(id,label,val,type='number',ph=''){return `<div><label>${label}</label><input id="${id}" type="${type}" value="${val}" placeholder="${ph}"></div>`}
+function sel(id,label,opts){return `<div><label>${label}</label><select id="${id}">${opts.map(o=>`<option>${o}</option>`).join('')}</select></div>`}
+function panel(id,title,sub,body){return `<section class="panel" id="p-${id}"><h2>${title}</h2><p class="sub">${sub}</p>${body}<div class="out" id="o-${id}"></div></section>`}
+function show(id,html){const o=$('o-'+id);o.innerHTML=html;o.classList.add('on')}
+function rows(arr){return arr.map(r=>`<div class="row"><span>${r[0]}</span><b class="${r[2]?'big':''}">${r[1]}</b></div>`).join('')}
+
+let H='';
+/* Revenue */
+H+=panel('revenue','Revenue Calculator','Marketplace fees ke baad asli payout aur profit per order.',
+`<div class="fgrid">${sel('rv-mp','Marketplace',['Meesho','Flipkart','Amazon'])}${field('rv-price','Selling Price (₹)',499)}${field('rv-cost','Product Cost (₹)',220)}${field('rv-comm','Commission %',15)}${field('rv-ship','Shipping Charge (₹)',60)}${field('rv-gst','GST Rate %',5)}${field('rv-ret','Return Rate %',15)}${field('rv-pack','Packaging Cost (₹)',10)}</div>
+<button class="btn" onclick="calcRevenue()">Calculate</button><p class="note">Commission par 18% GST alag se lagta hai. Return rate se expected loss adjust hota hai. Estimate hai, final settlement panel me dekhein.</p>`);
+/* Pricing */
+H+=panel('pricing','Pricing Calculator','Cost + margin se recommended selling price, har marketplace ke liye.',
+`<div class="fgrid">${field('pr-cost','Product Cost (₹)',220)}${field('pr-pack','Packaging (₹)',10)}${field('pr-ship','Shipping (₹)',60)}${field('pr-margin','Target Margin % (cost par)',40)}${field('pr-comm','Commission %',15)}${field('pr-ret','Return Rate %',15)}</div>
+<button class="btn" onclick="calcPricing()">Price Nikalo</button>`);
+/* Compare */
+H+=panel('compare','Marketplace Compare','Same price par teeno marketplace ka net profit.',
+`<div class="fgrid">${field('cp-price','Selling Price (₹)',499)}${field('cp-cost','Product Cost (₹)',220)}${field('cp-ship','Shipping (₹)',60)}</div>
+<button class="btn" onclick="calcCompare()">Compare Karo</button><p class="note">Default commission: Meesho 0% (category-wise badalta hai), Flipkart 15%, Amazon 15% — estimate ke liye.</p>`);
+/* RTO */
+H+=panel('rto','RTO & Return Loss Calculator','Returns se kitna nuksaan ho raha hai.',
+`<div class="fgrid">${field('rt-orders','Monthly Orders',500)}${field('rt-rate','Return/RTO Rate %',20)}${field('rt-ship','Shipping per Order (₹)',60)}${field('rt-pack','Packaging per Order (₹)',10)}${field('rt-damage','Damage Loss per Return (₹)',30)}</div>
+<button class="btn" onclick="calcRto()">Calculate</button>`);
+/* ACoS */
+H+=panel('acos','ACoS & ROAS Calculator','Ads profitable hain ya nahi.',
+`<div class="fgrid">${field('ac-spend','Ad Spend (₹)',5000)}${field('ac-sales','Ad Sales (₹)',25000)}${field('ac-margin','Product Margin %',35)}</div>
+<button class="btn" onclick="calcAcos()">Calculate</button>`);
+/* Break-even */
+H+=panel('breakeven','Break-Even Calculator','Mahine ka kharcha nikalne ke liye kitne orders.',
+`<div class="fgrid">${field('be-fixed','Monthly Fixed Cost (₹)',30000)}${field('be-profit','Profit per Order (₹)',80)}</div>
+<button class="btn" onclick="calcBE()">Calculate</button>`);
+/* MRP */
+H+=panel('mrp','Discount & MRP Calculator','MRP aur discount se final price, ya ulta.',
+`<div class="fgrid">${field('mr-mrp','MRP (₹)',999)}${field('mr-disc','Discount %',50)}</div>
+<button class="btn" onclick="calcMrp()">Calculate</button>`);
+/* Listing */
+H+=panel('listing','Listing Generator','Smart template engine se marketplace-ready listing. Server AI key configure hone par AI mode auto enable hoga — abhi template mode hai, koi fake AI claim nahi.',
+`<div class="fgrid">${sel('li-mp','Marketplace',['Meesho','Flipkart','Amazon'])}${field('li-name','Product Name','','text','e.g. Cotton Anarkali Kurta')}${field('li-brand','Brand / Store','','text','e.g. StyleNest')}${field('li-cat','Category','','text','e.g. Women Kurta')}${field('li-color','Colour','','text','Maroon')}${field('li-size','Sizes','','text','S, M, L, XL')}${field('li-mat','Material / Fabric','','text','Cotton')}</div>
+<div style="margin-top:14px"><label>Key Features (comma se alag)</label><textarea id="li-feat" rows="2" placeholder="Breathable fabric, Festive wear, Easy wash"></textarea></div>
+<button class="btn" onclick="genListing()">Listing Banao</button> <button class="btn ghost" onclick="saveListing()">Save Listing</button>
+<p class="note">Save ki hui listings is device par rehti hain aur Chrome Extension me auto-fill ke liye use hoti hain.</p><div id="savedList"></div>`);
+/* Keyword */
+H+=panel('keyword','Keyword Research','Generated keyword suggestions — search volume ka fake data nahi dikhate.',
+`<div class="fgrid">${field('kw-seed','Seed Keyword','','text','e.g. cotton kurta')}${sel('kw-mp','Marketplace',['Meesho','Flipkart','Amazon'])}</div>
+<button class="btn" onclick="genKeywords()">Keywords Nikalo</button>`);
+/* Title check */
+H+=panel('titlecheck','Title Checker','Listing title ki quality check karo.',
+`<div><label>Product Title</label><textarea id="tc-title" rows="2" placeholder="Apna title paste karo"></textarea></div>
+<div class="fgrid" style="margin-top:12px">${field('tc-kw','Main Keyword','','text','cotton kurta')}</div>
+<button class="btn" onclick="checkTitle()">Check Karo</button>`);
+/* HSN */
+H+=panel('hsn','HSN Finder','Common seller products ke HSN code. Final code apne CA se confirm karein.',
+`<div class="fgrid">${field('hs-q','Product Search','','text','kurta, saree, shoes...')}</div>
+<button class="btn" onclick="findHsn()">Search</button>`);
+/* GST calc */
+H+=panel('gstcalc','GST Calculator','GST add ya remove karo, split ke saath.',
+`<div class="fgrid">${field('gs-amt','Amount (₹)',1000)}${sel('gs-rate','GST Rate %',['5','12','18','28','0'])}${sel('gs-mode','Mode',['Add GST','Remove GST (inclusive)'])}${sel('gs-type','Supply Type',['Intra-state (CGST+SGST)','Inter-state (IGST)'])}</div>
+<button class="btn" onclick="calcGst()">Calculate</button>`);
+/* TCS TDS */
+H+=panel('tcstds','TCS & TDS Calculator','Marketplace deduction estimate (TCS 1% GST law, TDS 0.1% 194-O — rates badal sakte hain).',
+`<div class="fgrid">${field('tt-sale','Taxable Sale Value (₹)',100000)}${field('tt-tcs','TCS %',1)}${field('tt-tds','TDS %',0.1)}</div>
+<button class="btn" onclick="calcTcs()">Calculate</button>`);
+/* Invoice */
+H+=panel('invoice','GST Invoice Generator','Details bharo, print-ready invoice banao.',
+`<div class="fgrid">${field('iv-seller','Seller Name','','text','')}${field('iv-gstin','Seller GSTIN','','text','')}${field('iv-buyer','Buyer Name','','text','')}${field('iv-item','Item','','text','')}${field('iv-hsn','HSN','','text','')}${field('iv-qty','Qty',1)}${field('iv-rate','Rate (₹)',499)}${sel('iv-gst','GST %',['5','12','18','28','0'])}</div>
+<button class="btn" onclick="genInvoice()">Invoice Banao</button>`);
+/* P&L */
+H+=panel('pl','P&L Analyser (CSV)','Payment/sales CSV upload karo. Amount/payout/profit column auto-detect hoga. File browser me hi rehti hai.',
+`<input type="file" id="pl-file" accept=".csv"><button class="btn" onclick="analyseCsv('pl')">Analyse</button>`);
+/* GSTR */
+H+=panel('gstr','GSTR Helper (CSV)','Sales CSV se state-wise taxable value summary — GSTR-1/3B bharne me madad ke liye. Final filing CA se verify karein.',
+`<input type="file" id="gs-file" accept=".csv"><button class="btn" onclick="analyseCsv('gstr')">Summary Banao</button>`);
+/* Image resize */
+H+=panel('imgresize','Product Image Resizer','Photo ko 1000×1000 white background par marketplace-ready banao.',
+`<input type="file" id="im-file" accept="image/*"><div class="fgrid" style="margin-top:12px">${sel('im-size','Output Size',['1000x1000','1500x1500','2000x2000'])}</div>
+<button class="btn" onclick="resizeImg()">Resize + Download</button><div id="im-prev" style="margin-top:14px"></div>`);
+/* Image check */
+H+=panel('imgcheck','Product Image Checker','Upload se pehle image requirements check karo.',
+`<input type="file" id="ic-file" accept="image/*"><button class="btn" onclick="checkImg()">Check Karo</button>`);
+/* Vol weight */
+H+=panel('volweight','Volumetric Weight Calculator','Courier chargeable weight = max(actual, volumetric).',
+`<div class="fgrid">${field('vw-l','Length (cm)',30)}${field('vw-w','Width (cm)',20)}${field('vw-h','Height (cm)',10)}${field('vw-act','Actual Weight (kg)',0.4)}${field('vw-div','Divisor',5000)}</div>
+<button class="btn" onclick="calcVol()">Calculate</button>`);
+/* SKU */
+H+=panel('sku','SKU Generator','Systematic SKU codes variants ke liye.',
+`<div class="fgrid">${field('sk-cat','Category Code','','text','KUR')}${field('sk-name','Product Short Name','','text','ANARKALI')}${field('sk-colors','Colours (comma)','','text','Maroon, Green')}${field('sk-sizes','Sizes (comma)','','text','S, M, L')}</div>
+<button class="btn" onclick="genSku()">SKU Banao</button>`);
+/* Size chart */
+H+=panel('sizechart','Size Chart Maker','Standard garment size chart, copy-ready.',
+`<div class="fgrid">${sel('sc-type','Type',['Women Kurta/Top','Men Shirt/T-Shirt'])}</div>
+<button class="btn" onclick="genSize()">Chart Banao</button>`);
+/* WA link */
+H+=panel('walink','WhatsApp Link Generator','Customer ke liye ready chat link.',
+`<div class="fgrid">${field('wa-num','WhatsApp Number','','text','9977077027')}${field('wa-msg','Ready Message','','text','Hi, mujhe product ki details chahiye')}</div>
+<button class="btn" onclick="genWa()">Link Banao</button>`);
+/* Coming soon */
+H+=panel('claim','Claim Assistant','Coming Soon — return/damage claim evidence checklist aur draft generator ban raha hai. Abhi help ke liye WhatsApp karein: <a href="https://wa.me/919977077027">9977077027</a>','');
+H+=panel('review','Review Assistant','Coming Soon — sirf compliant official review-request route se. Customer account se fake review kabhi nahi.','');
+
+$('panels').innerHTML=H;renderTabs();renderGrid();
+
+function calcRevenue(){const price=num('rv-price'),cost=num('rv-cost'),comm=price*num('rv-comm')/100,commGst=comm*0.18,ship=num('rv-ship'),pack=num('rv-pack'),ret=num('rv-ret')/100;
+const payout=price-comm-commGst-ship;const profit=payout-cost-pack;const expProfit=profit*(1-ret)-(ship+pack)*ret;
+show('revenue','<h4>'+$('rv-mp').value+' — Per Order</h4>'+rows([['Selling Price',fmt(price)],['Commission',fmt(-comm)],['GST on Commission (18%)',fmt(-commGst)],['Shipping',fmt(-ship)],['Net Payout',fmt(payout)],['Product + Packaging Cost',fmt(-cost-pack)],['Profit per Delivered Order',fmt(profit)],['Expected Profit (returns adjust)',fmt(expProfit),1],['Margin %',price?(expProfit/price*100).toFixed(1)+'%':'-']]))}
+function calcPricing(){const base=num('pr-cost')+num('pr-pack'),ship=num('pr-ship'),margin=num('pr-margin')/100,comm=num('pr-comm')/100,ret=num('pr-ret')/100;
+const target=base*(1+margin);const price=(target+ship+ (ship+num('pr-pack'))*ret/(1-ret||1))/(1-comm*1.18);
+const mps=[['Meesho',0],['Flipkart',comm],['Amazon',comm]];
+show('pricing','<h4>Recommended Selling Price</h4>'+rows(mps.map(m=>{const p=(target+ship)/(1-m[1]*1.18);return[m[0]+' (commission '+(m[1]*100)+'%)',fmt(Math.ceil(p))]}).concat([['Target Profit per Order',fmt(base*margin),1]]))+'<p class="note">Price ko 99/49 ending par round karna conversion me madad karta hai.</p>')}
+function calcCompare(){const price=num('cp-price'),cost=num('cp-cost'),ship=num('cp-ship');
+const mps=[['Meesho',0],['Flipkart',15],['Amazon',15]];
+show('compare','<h4>Net Profit Compare — '+fmt(price)+'</h4>'+rows(mps.map(m=>{const c=price*m[1]/100;return[m[0],fmt(price-c-c*0.18-ship-cost)]})))}
+function calcRto(){const o=num('rt-orders'),r=num('rt-rate')/100,loss=num('rt-ship')+num('rt-pack')+num('rt-damage');
+show('rto','<h4>Return Loss Estimate</h4>'+rows([['Monthly Returns',Math.round(o*r)],['Loss per Return',fmt(loss)],['Monthly Loss',fmt(o*r*loss),1],['Loss per Order (average)',fmt(r*loss)]]))}
+function calcAcos(){const s=num('ac-spend'),sales=num('ac-sales'),m=num('ac-margin');
+show('acos','<h4>Ad Performance</h4>'+rows([['ACoS',sales?(s/sales*100).toFixed(1)+'%':'-'],['ROAS',s?(sales/s).toFixed(2)+'x':'-',1],['Break-even ACoS',m+'%'],['Status',sales&&s/sales*100<m?'Profitable':'Loss / Break-even ke upar']]))}
+function calcBE(){const f=num('be-fixed'),p=num('be-profit');
+show('breakeven','<h4>Break-Even</h4>'+rows([['Orders per Month',p?Math.ceil(f/p):'-',1],['Orders per Day',p?Math.ceil(f/p/30):'-']]))}
+function calcMrp(){const mrp=num('mr-mrp'),d=num('mr-disc');
+show('mrp','<h4>Price</h4>'+rows([['MRP',fmt(mrp)],['Discount',d+'%'],['Selling Price',fmt(mrp*(1-d/100)),1],['Customer Saving',fmt(mrp*d/100)]]))}
+
+let lastListing=null;
+function genListing(){const mp=$('li-mp').value,name=$('li-name').value.trim(),brand=$('li-brand').value.trim(),cat=$('li-cat').value.trim(),color=$('li-color').value.trim(),size=$('li-size').value.trim(),mat=$('li-mat').value.trim();
+const feats=$('li-feat').value.split(',').map(s=>s.trim()).filter(Boolean);
+if(!name){alert('Product name bharo');return}
+const title=[brand,name,color?'- '+color:'',mat?'| '+mat:'',size?'| Size '+size:'',cat?'| '+cat:''].filter(Boolean).join(' ').replace(/\s+/g,' ');
+const bullets=[...feats,mat?'Premium '+mat+' material':'',color?'Colour: '+color:'',size?'Available sizes: '+size:'','Quality checked before dispatch','Easy to wash and maintain'].filter(Boolean).slice(0,5);
+const desc=`${name}${brand?' by '+brand:''} — ${cat||'quality product'} jo daily use aur special occasions dono ke liye perfect hai. ${feats.join('. ')}${feats.length?'. ':''}${mat?mat+' fabric comfort aur durability deta hai. ':''}Order karne se pehle size chart zaroor check karein.`;
+const kws=[name,cat,(color+' '+name).trim(),(mat+' '+cat).trim(),name+' online',name+' for women',name+' latest design',cat+' online shopping'].filter(Boolean);
+lastListing={mp,title,bullets,desc,kws,ts:Date.now()};
+show('listing',`<h4>${mp} Listing Ready</h4><label>Title (${title.length} chars)</label><textarea rows="2" id="li-out-title">${title}</textarea>
+<label style="margin-top:12px">Bullet Points</label><textarea rows="5" id="li-out-bul">${bullets.map(b=>'• '+b).join('\n')}</textarea>
+<label style="margin-top:12px">Description</label><textarea rows="4" id="li-out-desc">${desc}</textarea>
+<label style="margin-top:12px">Keywords</label><textarea rows="2" id="li-out-kw">${kws.join(', ')}</textarea>
+<button class="btn alt copy" onclick="copyTxt(document.getElementById('li-out-title').value,this)">Copy Title</button>
+<button class="btn alt copy" onclick="copyTxt(document.getElementById('li-out-bul').value,this)">Copy Bullets</button>
+<button class="btn alt copy" onclick="copyTxt(document.getElementById('li-out-desc').value,this)">Copy Description</button>
+<button class="btn alt copy" onclick="copyTxt(document.getElementById('li-out-kw').value,this)">Copy Keywords</button>`)}
+function saveListing(){if(!lastListing){alert('Pehle listing banao');return}
+const arr=JSON.parse(localStorage.getItem('gbc_listings')||'[]');arr.unshift(lastListing);localStorage.setItem('gbc_listings',JSON.stringify(arr.slice(0,50)));renderSaved();alert('Listing save ho gayi is device par')}
+function renderSaved(){const arr=JSON.parse(localStorage.getItem('gbc_listings')||'[]');
+$('savedList').innerHTML=arr.length?'<h4 style="margin:18px 0 8px">Saved Listings ('+arr.length+')</h4>'+arr.map((l,i)=>`<div class="row"><span>${l.mp} — ${l.title.slice(0,60)}...</span><button class="chip" onclick="copyTxt(JSON.parse(localStorage.getItem('gbc_listings'))[${i}].title,this)">Copy Title</button></div>`).join(''):''}
+renderSaved();
+
+function genKeywords(){const seed=$('kw-seed').value.trim().toLowerCase();if(!seed){alert('Seed keyword bharo');return}
+const mods={Transactional:['buy '+seed+' online',seed+' price',seed+' under 499',seed+' under 999',seed+' offer',seed+' combo'],
+Descriptive:[seed+' latest design',seed+' new collection',seed+' premium quality',seed+' for women',seed+' for men',seed+' daily wear'],
+Occasion:[seed+' for festival',seed+' for party',seed+' for wedding',seed+' summer collection',seed+' winter collection'],
+Longtail:['best '+seed+' online india',seed+' with free delivery',seed+' set of 2',seed+' plus size',seed+' cotton fabric']};
+let html='<h4>Keyword Suggestions — '+seed+'</h4>';
+for(const g in mods){html+=`<label style="margin-top:14px">${g} Intent</label><div class="chips">${mods[g].map(k=>`<span class="chip" onclick="copyTxt('${k}',this)">${k}</span>`).join('')}</div>`}
+html+=`<label style="margin-top:16px">Title Suggestions</label>`+[seed.replace(/\b\w/g,c=>c.toUpperCase())+' Latest Design Premium Quality',seed.replace(/\b\w/g,c=>c.toUpperCase())+' Combo Offer Daily Wear Collection'].map(t=>`<div class="row"><span>${t}</span><button class="chip" onclick="copyTxt('${t}',this)">Copy</button></div>`).join('');
+html+='<p class="note">Chip par click = copy. Ye generated suggestions hain, real search volume data nahi hai.</p>';
+show('keyword',html)}
+function checkTitle(){const t=$('tc-title').value.trim(),kw=$('tc-kw').value.trim().toLowerCase();
+let score=100,issues=[];
+if(t.length<40){score-=25;issues.push('Title bahut chhota hai (40+ chars rakho)')}
+if(t.length>200){score-=15;issues.push('Title bahut lamba hai (200 chars ke andar rakho)')}
+if(kw&&!t.toLowerCase().includes(kw)){score-=30;issues.push('Main keyword title me nahi hai')}
+if(t===t.toUpperCase()&&t.length>10){score-=15;issues.push('Poora title CAPITAL me hai — normal case rakho')}
+if(/[!@#$%^&*]{2,}/.test(t)){score-=10;issues.push('Zyada special characters hain')}
+show('titlecheck','<h4>Title Score: '+Math.max(score,0)+'/100</h4>'+rows([['Length',t.length+' chars'],['Words',t.split(/\s+/).filter(Boolean).length]])+(issues.length?'<ul>'+issues.map(i=>'<li>'+i+'</li>').join('')+'</ul>':'<p>Title theek lag raha hai.</p>'))}
+
+const HSN=[['Kurta / Ethnic Wear','6211','5%'],['Saree','5208/5407','5%'],['T-Shirt','6109','5%'],['Shirt','6205','5%'],['Jeans / Trousers','6203','5%'],['Dress','6204','5%'],['Footwear / Shoes','6404','12%'],['Handbag','4202','18%'],['Wallet','4202','18%'],['Watch','9102','18%'],['Sunglasses','9004','18%'],['Jewellery (imitation)','7117','3%'],['Cosmetics / Makeup','3304','18%'],['Perfume','3303','18%'],['Hair Oil','3305','18%'],['Soap','3401','18%'],['Kitchen Utensils (steel)','7323','12%'],['Plastic Household','3924','18%'],['Bedsheet','6302','5%'],['Towel','6302','5%'],['Curtain','6303','5%'],['Toys','9503','12%'],['Mobile Cover','3926','18%'],['Earphones','8518','18%'],['Charger','8504','18%'],['LED Bulb','8539','12%'],['Bottle / Flask','9617','18%'],['Backpack','4202','18%'],['Cap / Hat','6505','12%'],['Innerwear','6108','5%']];
+function findHsn(){const q=$('hs-q').value.trim().toLowerCase();
+const res=HSN.filter(h=>!q||h[0].toLowerCase().includes(q));
+show('hsn','<h4>HSN Results</h4><table><tr><th>Product</th><th>HSN</th><th>GST</th></tr>'+res.map(h=>`<tr><td>${h[0]}</td><td><b>${h[1]}</b></td><td>${h[2]}</td></tr>`).join('')+'</table><p class="note">Common codes hain, final classification CA/GST portal se confirm karein.</p>')}
+function calcGst(){const amt=num('gs-amt'),rate=parseFloat($('gs-rate').value),add=$('gs-mode').value.startsWith('Add');
+const base=add?amt:amt/(1+rate/100),gst=add?amt*rate/100:amt-base,total=add?amt+gst:amt;
+const intra=$('gs-type').value.startsWith('Intra');
+show('gstcalc','<h4>GST Calculation</h4>'+rows([['Taxable Value',fmt(base)],intra?['CGST ('+(rate/2)+'%)',fmt(gst/2)]:['IGST ('+rate+'%)',fmt(gst)],intra?['SGST ('+(rate/2)+'%)',fmt(gst/2)]:['Total GST',fmt(gst)],['Total Amount',fmt(total),1]]))}
+function calcTcs(){const s=num('tt-sale'),tcs=s*num('tt-tcs')/100,tds=s*num('tt-tds')/100;
+show('tcstds','<h4>Deduction Estimate</h4>'+rows([['Taxable Sale',fmt(s)],['TCS',fmt(tcs)],['TDS',fmt(tds)],['Total Deduction',fmt(tcs+tds),1]])+'<p class="note">TCS GST credit me aur TDS income-tax credit me adjust hota hai.</p>')}
+function genInvoice(){const qty=num('iv-qty'),rate=num('iv-rate'),gst=parseFloat($('iv-gst').value),amt=qty*rate,tax=amt*gst/100;
+show('invoice',`<div id="invPrint" style="background:#fff;padding:22px;border:1px solid #d8e4ea;border-radius:12px">
+<h3 style="margin:0">TAX INVOICE</h3><p>${$('iv-seller').value||'Seller'}<br>GSTIN: ${$('iv-gstin').value||'-'}<br>Date: ${new Date().toLocaleDateString('en-IN')}</p>
+<p><b>Buyer:</b> ${$('iv-buyer').value||'-'}</p>
+<table><tr><th>Item</th><th>HSN</th><th>Qty</th><th>Rate</th><th>Amount</th></tr>
+<tr><td>${$('iv-item').value||'-'}</td><td>${$('iv-hsn').value||'-'}</td><td>${qty}</td><td>${fmt(rate)}</td><td>${fmt(amt)}</td></tr></table>
+${rows([['Taxable Value',fmt(amt)],['GST ('+gst+'%)',fmt(tax)],['Grand Total',fmt(amt+tax),1]])}
+</div><button class="btn" onclick="window.print()">Print / PDF Save</button>`)}
+function parseCsv(text){const lines=text.trim().split(/\r?\n/);const head=lines[0].split(',').map(h=>h.trim().toLowerCase().replace(/"/g,''));
+return{head,rows:lines.slice(1).map(l=>l.split(',').map(c=>c.trim().replace(/"/g,'')))}}
+function analyseCsv(kind){const f=$(kind==='pl'?'pl-file':'gs-file').files[0];if(!f){alert('CSV file select karo');return}
+f.text().then(text=>{const{head,rows:rs}=parseCsv(text);
+const amtIdx=head.findIndex(h=>/amount|payout|settlement|total|sale|value|profit/.test(h));
+const stateIdx=head.findIndex(h=>/state|place/.test(h));
+if(kind==='pl'){let total=0,count=0;rs.forEach(r=>{const v=parseFloat((r[amtIdx]||'').replace(/[^0-9.\-]/g,''));if(!isNaN(v)){total+=v;count++}});
+show('pl','<h4>P&L Summary</h4>'+rows([['Rows',rs.length],['Amount Column',head[amtIdx]||'not found'],['Total Amount',fmt(total),1],['Average per Row',count?fmt(total/count):'-']])+'<p class="note">Columns: '+head.join(', ')+'</p>')}
+else{const byState={};rs.forEach(r=>{const st=stateIdx>=0?r[stateIdx]:'Unknown';const v=parseFloat((r[amtIdx]||'').replace(/[^0-9.\-]/g,''))||0;byState[st]=(byState[st]||0)+v});
+show('gstr','<h4>State-wise Taxable Summary</h4><table><tr><th>State</th><th>Taxable Value</th></tr>'+Object.entries(byState).sort((a,b)=>b[1]-a[1]).map(e=>`<tr><td>${e[0]}</td><td>${fmt(e[1])}</td></tr>`).join('')+'</table><p class="note">GSTR helper estimate hai — filing se pehle CA se verify karein.</p>')}})}
+function resizeImg(){const f=$('im-file').files[0];if(!f){alert('Image select karo');return}
+const size=parseInt($('im-size').value);const img=new Image();
+img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=size;const x=c.getContext('2d');
+x.fillStyle='#fff';x.fillRect(0,0,size,size);const s=Math.min(size/img.width,size/img.height)*0.92;
+x.drawImage(img,(size-img.width*s)/2,(size-img.height*s)/2,img.width*s,img.height*s);
+$('im-prev').innerHTML=`<img src="${c.toDataURL('image/jpeg',0.92)}" style="max-width:280px;border:1px solid #d8e4ea;border-radius:12px">`;
+const a=document.createElement('a');a.href=c.toDataURL('image/jpeg',0.92);a.download='gbc-product-'+size+'.jpg';a.click()};
+img.src=URL.createObjectURL(f)}
+function checkImg(){const f=$('ic-file').files[0];if(!f){alert('Image select karo');return}
+const img=new Image();img.onload=()=>{const issues=[];
+if(img.width<1000)issues.push('Width 1000px se kam hai — zoom quality kharab hogi');
+if(img.width!==img.height)issues.push('Image square nahi hai — marketplace square prefer karta hai');
+if(f.size>5*1024*1024)issues.push('File 5MB se badi hai — compress karo');
+show('imgcheck','<h4>Image Check</h4>'+rows([['Dimensions',img.width+' × '+img.height],['File Size',(f.size/1024).toFixed(0)+' KB'],['Square',img.width===img.height?'Yes':'No']])+(issues.length?'<ul>'+issues.map(i=>'<li>'+i+'</li>').join('')+'</ul>':'<p>Image marketplace-ready lag rahi hai.</p>'))};
+img.src=URL.createObjectURL(f)}
+function calcVol(){const vol=num('vw-l')*num('vw-w')*num('vw-h')/(num('vw-div')||5000),act=num('vw-act');
+show('volweight','<h4>Chargeable Weight</h4>'+rows([['Volumetric Weight',vol.toFixed(2)+' kg'],['Actual Weight',act+' kg'],['Chargeable',Math.max(vol,act).toFixed(2)+' kg',1]]))}
+function genSku(){const cat=$('sk-cat').value.trim().toUpperCase()||'SKU',name=$('sk-name').value.trim().toUpperCase().replace(/\s+/g,'')||'ITEM';
+const colors=$('sk-colors').value.split(',').map(s=>s.trim()).filter(Boolean),sizes=$('sk-sizes').value.split(',').map(s=>s.trim()).filter(Boolean);
+let skus=[];(colors.length?colors:['']).forEach(c=>{(sizes.length?sizes:['']).forEach(s=>skus.push([cat,name,c.slice(0,3).toUpperCase(),s.toUpperCase()].filter(Boolean).join('-')))});
+show('sku','<h4>SKU Codes ('+skus.length+')</h4><div class="chips">'+skus.map(s=>`<span class="chip" onclick="copyTxt('${s}',this)">${s}</span>`).join('')+'</div>')}
+function genSize(){const women=$('sc-type').value.startsWith('Women');
+const data=women?[['S','36','28','38'],['M','38','30','40'],['L','40','32','42'],['XL','42','34','44'],['XXL','44','36','46']]:[['S','38','17',''],['M','40','17.5',''],['L','42','18',''],['XL','44','18.5',''],['XXL','46','19','']];
+const head=women?['Size','Bust (in)','Waist (in)','Hip (in)']:['Size','Chest (in)','Shoulder (in)',''];
+show('sizechart','<h4>Size Chart — '+$('sc-type').value+'</h4><table><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+data.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table><p class="note">Apne product ke actual measurements se verify karke listing me lagayein.</p>')}
+function genWa(){const n=$('wa-num').value.replace(/\D/g,'').slice(-10),m=encodeURIComponent($('wa-msg').value);
+const link='https://wa.me/91'+n+(m?'?text='+m:'');
+show('walink','<h4>WhatsApp Link</h4><div class="row"><span style="word-break:break-all">'+link+'</span><button class="chip" onclick="copyTxt(\''+link+'\',this)">Copy</button></div>')}
+if(location.hash){openTool(location.hash.slice(1))}
+</script></body></html>
