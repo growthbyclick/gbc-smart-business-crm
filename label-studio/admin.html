@@ -27,10 +27,53 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{text-align:left
 .bar-row{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:13.5px}.bar-row span{width:130px;font-weight:700}
 .bar{flex:1;height:13px;background:#edf3f7;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--deep));border-radius:99px}
 @media(max-width:860px){.side{position:fixed;left:-250px;z-index:90;transition:.25s}.side.open{left:0}}
-</style></head><body>
+</style>
+<style id="pro-clean">
+.ic-svg{width:1.15em;height:1.15em;vertical-align:-.24em;flex:none}
+.staric{color:#F5B301}
+.cdot{display:inline-block;width:.62em;height:.62em;border-radius:50%;vertical-align:.02em;margin-right:.15em}
+.card .ic svg,.ic>svg{width:27px;height:27px;color:#00697a}
+.sooncard>div>svg{width:30px;height:30px;color:#00697a}
+button .ic-svg,a .ic-svg{pointer-events:none}
+body{background:#F7F9FC}
+header{background:rgba(255,255,255,.94)}
+.logo{background:linear-gradient(145deg,#013C48,#00798c);border-radius:14px}
+.brand b{font-size:20px;letter-spacing:-.3px;color:#0A1A2F}
+.brand b .teal{color:#00879e}
+.brand span{letter-spacing:3.2px;font-size:10px;color:#5b7183}
+.iconbtn{border-radius:50%;width:48px;height:48px;box-shadow:0 6px 18px rgba(10,26,47,.08);border-color:#e3ebf1}
+.iconbtn svg{width:21px;height:21px}
+#burgerBtn{border-radius:15px}
+.hero{padding:56px 0 60px}
+.hero:before{background:none}
+.trustpill{display:inline-flex;align-items:center;gap:12px;background:#fff;border:1px solid #e6edf2;border-radius:999px;padding:7px 22px 7px 7px;box-shadow:0 10px 28px rgba(10,26,47,.08);font-size:15px;color:#43586a;font-weight:600;flex-wrap:wrap;justify-content:center}
+.trustdark{display:inline-flex;align-items:center;gap:6px;background:#0A1A2F;color:#fff;font-weight:800;border-radius:999px;padding:8px 16px;font-size:15px}
+.trustdark .staric{width:17px;height:17px}
+.trustpill b{color:#0A1A2F}
+h1{font-size:64px;font-weight:900;letter-spacing:-2px;color:#0A1A2F;line-height:1.06;max-width:900px}
+h1 .hl2{color:#2e7d8c}
+.sub{font-size:20px;line-height:1.6;color:#4c6070;max-width:720px}
+.hero-cta{flex-direction:column;align-items:center;gap:14px;max-width:640px;margin:0 auto}
+.hero-primary,.hero-secondary{width:100%;padding:21px 34px!important;font-size:19px!important;border-radius:20px!important}
+.hero-primary{background:linear-gradient(100deg,#2e7d8c,#1d6473 55%,#155263)!important;box-shadow:0 18px 38px rgba(29,100,115,.32)!important}
+.hero-secondary{background:#fff!important;color:#0A1A2F!important;border:1px solid #e6edf2!important;box-shadow:0 12px 30px rgba(10,26,47,.07)!important}
+.mpchips{margin-top:40px}
+.mpchip{display:inline-flex;align-items:center;gap:9px;padding:8px 20px 8px 9px;border-color:#e6edf2;font-size:15.5px;color:#24384a;box-shadow:0 8px 20px rgba(10,26,47,.06)}
+.mpmark{width:29px;height:29px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:17px;flex:none;line-height:1}
+.mpmark.meesho{background:#9F2089}.mpmark.flipkart{background:#2874F0;font-style:italic;color:#FFE500}
+.mpmark.amazon{background:#fff;border:1px solid #e6edf2;color:#131921;flex-direction:column;gap:0;font-size:16px}
+.mpmark.amazon svg{width:19px;height:7px;margin-top:-3px}
+.mpmark.snapdeal{background:#E40046}.mpmark.snapdeal svg{width:18px;height:18px}
+.mpmark.more{background:#eef4f7;color:#00697a}.mpmark.more svg{width:17px;height:17px}
+.card{border-color:#e6edf2;box-shadow:0 10px 30px rgba(10,26,47,.05)}
+.trialbar{background:#0A1A2F}
+@media(max-width:920px){h1{font-size:44px}.hero{padding:40px 0 48px}}
+@media(max-width:560px){h1{font-size:40px;letter-spacing:-1.4px}.sub{font-size:17.5px}.trustpill{font-size:13.5px;gap:8px;padding-right:16px}.brand b{font-size:17.5px}.brand span{letter-spacing:2.2px;font-size:8.5px}.logo{width:42px;height:42px}.iconbtn{width:44px;height:44px}}
+</style>
+</head><body>
 
 <div id="authView" class="authwrap"><div class="authcard">
-<h2 style="color:var(--navy)">🔐 GBC SellerHub<br>Super Admin</h2>
+<h2 style="color:var(--navy)"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> GBC SellerHub<br>Super Admin</h2>
 <p class="mut" style="margin-top:8px">Sirf Growth By Click admin ke liye. Wahi admin ID/password jo Account Panel ke liye set kiya tha.</p>
 <label class="f">Admin ID</label><input id="aUser" placeholder="Admin ID">
 <label class="f">Password</label><input id="aPass" type="password" placeholder="••••••••">
@@ -47,9 +90,9 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{text-align:left
 </aside>
 <main class="main">
 <div style="display:flex;gap:12px;align-items:center;margin-bottom:20px;flex-wrap:wrap">
-<button class="btn ghost small" onclick="document.getElementById('side').classList.toggle('open')">☰ Menu</button>
+<button class="btn ghost small" onclick="document.getElementById('side').classList.toggle('open')"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg> Menu</button>
 <h1 id="pageTitle" style="font-size:25px;color:var(--navy)">Dashboard</h1>
-<a href="index.html" class="btn ghost small" style="margin-left:auto;text-decoration:none">🏠 Website</a></div>
+<a href="index.html" class="btn ghost small" style="margin-left:auto;text-decoration:none"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg> Website</a></div>
 <div id="pageBody"></div>
 </main></div>
 
@@ -69,9 +112,9 @@ async function adminLogin(){
   }catch(e){$('aErr').textContent=e.message;}
 }
 function logout(){token='';localStorage.removeItem('gbcAdminToken');location.reload();}
-const PAGES=[['dashboard','📊 Dashboard'],['sellers','👥 Seller Database'],['leads','🎯 Marketing Leads'],['labelusers','✂️ Label Tool Users'],
-['activity','📈 User Activity'],['tools','🧰 Tools Management'],['plans','💎 Subscriptions & Plans'],['coupons','🎟️ Coupons'],
-['contact','📩 Contact Leads'],['tickets','🆘 Support Tickets'],['settings','⚙️ Settings'],['audit','🧾 Audit Logs']];
+const PAGES=[['dashboard','<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-6 4 3 5-8"/></svg> Dashboard'],['sellers','<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5"/><path d="M16 4.7a3.5 3.5 0 0 1 0 6.6M17.8 14.8c2 .7 3.4 2.4 3.7 5.2"/></svg> Seller Database'],['leads','<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Marketing Leads'],['labelusers','<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg> Label Tool Users'],
+['activity','<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-6 4 3 5-8"/></svg> User Activity'],['tools','<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13h20"/></svg> Tools Management'],['plans','<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21 8 9l2.5-6M12 21l4-12-2.5-6"/></svg> Subscriptions & Plans'],['coupons','<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg> Coupons'],
+['contact','<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg> Contact Leads'],['tickets','<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg> Support Tickets'],['settings','<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1.5 14h5M9.5 8h5M17.5 16h5"/></svg> Settings'],['audit','<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg> Audit Logs']];
 let page='dashboard';
 function enter(){
   $('authView').classList.add('hidden');$('dashView').classList.remove('hidden');
@@ -112,13 +155,13 @@ async function pgDash(){
 let sellerCache=[];
 async function pgSellers(leadsOnly){
   $('pageBody').innerHTML='<div class="card"><div class="grid" style="grid-template-columns:2fr 1fr 1fr 1fr">'+
-  '<input id="q" placeholder="🔍 Naam / WhatsApp / email / store dhundo">'+
+  '<input id="q" placeholder="<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> Naam / WhatsApp / email / store dhundo">'+
   '<select id="fMp"><option value="">Sab Marketplace</option><option>Meesho</option><option>Flipkart</option><option>Amazon</option></select>'+
   '<select id="fLead"><option value="">Sab Lead Status</option>'+['New','Contacted','Interested','Follow-up','Converted','Not Interested'].map(s=>'<option>'+s+'</option>').join('')+'</select>'+
   '<select id="fConsent"><option value="">Consent: Sab</option><option value="yes">Opt-in</option><option value="no">Opt-out</option></select></div>'+
   '<div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn small" onclick="loadSellers('+leadsOnly+')">Search Karo</button>'+
-  '<button class="btn ghost small" onclick="exportSellers()">⬇️ CSV Export</button>'+
-  '<button class="btn ghost small" onclick="copyWa()">📋 WhatsApp List Copy (opt-in)</button></div>'+
+  '<button class="btn ghost small" onclick="exportSellers()"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg> CSV Export</button>'+
+  '<button class="btn ghost small" onclick="copyWa()"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></svg> WhatsApp List Copy (opt-in)</button></div>'+
   '<div id="sellerList" style="margin-top:16px;overflow:auto"><p class="mut">Load ho raha hai…</p></div></div>';
   loadSellers(leadsOnly);
 }
@@ -133,7 +176,7 @@ window.loadSellers=async leadsOnly=>{
     $('sellerList').innerHTML='<p class="mut" style="margin-bottom:10px">Total <b>'+j.total+'</b> sellers'+(leadsOnly?' (sirf marketing opt-in)':'')+'</p>'+
     (j.sellers.length?'<table><tr><th>Seller</th><th>Contact</th><th>City/State</th><th>Marketplace / Store</th><th>Plan / Usage</th><th>Lead Status</th><th>Status</th><th>Action</th></tr>'+
     j.sellers.map(s=>'<tr><td><b>'+esc(s.name)+'</b><br><span class="mut">'+esc(s.sellerCode)+' · '+esc(s.businessName||'')+'</span></td>'+
-    '<td><a href="https://wa.me/91'+esc(s.whatsapp)+'" target="_blank">💬 '+esc(s.whatsapp)+'</a><br><span class="mut">'+esc(s.email)+'</span></td>'+
+    '<td><a href="https://wa.me/91'+esc(s.whatsapp)+'" target="_blank"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> '+esc(s.whatsapp)+'</a><br><span class="mut">'+esc(s.email)+'</span></td>'+
     '<td>'+esc(s.city||'-')+'<br><span class="mut">'+esc(s.state||'')+'</span></td>'+
     '<td>'+esc((s.marketplaces||[]).join(', '))+'<br><span class="mut">'+esc(s.storeName||'')+'</span></td>'+
     '<td><span class="badge">'+esc(s.plan)+'</span><br><span class="mut">'+s.toolUnits+' units</span></td>'+
@@ -152,7 +195,7 @@ window.grantPlan=async id=>{
   const plan=prompt('Plan code likho: free / starter / growth / professional / business','growth');if(!plan)return;
   const days=prompt('Kitne din ke liye?','30');if(!days)return;
   try{await api(SA+'/sellers/'+id+'/subscription',{method:'POST',body:JSON.stringify({planCode:plan.trim(),days:Number(days)})});
-  alert('✅ Plan active ho gaya.');render();}catch(e){alert(e.message);}
+  alert('Plan active ho gaya.');render();}catch(e){alert(e.message);}
 };
 window.exportSellers=()=>{
   const head='Seller ID,Name,Business,WhatsApp,Email,City,State,Marketplaces,Store,Plan,Lead Status,Marketing Consent,Registered';
@@ -165,7 +208,7 @@ window.exportSellers=()=>{
 window.copyWa=async()=>{
   const list=sellerCache.filter(s=>s.marketingConsent).map(s=>s.whatsapp).join('\n');
   if(!list){alert('Opt-in sellers nahi hain.');return;}
-  await navigator.clipboard.writeText(list);alert('✅ '+list.split('\n').length+' WhatsApp numbers copy ho gaye (sirf opt-in).');
+  await navigator.clipboard.writeText(list);alert(''+list.split('\n').length+' WhatsApp numbers copy ho gaye (sirf opt-in).');
 };
 async function pgLabel(){
   $('pageBody').innerHTML='<p class="mut">Load ho raha hai…</p>';
@@ -176,7 +219,7 @@ async function pgLabel(){
     '<div class="grid g2" style="margin-top:16px"><div class="card"><h3 style="color:var(--navy);margin-bottom:10px">City-wise</h3>'+bars(d.byCity)+'</div>'+
     '<div class="card"><h3 style="color:var(--navy);margin-bottom:10px">Platform-wise</h3>'+bars(d.byPlatform)+'</div></div>'+
     '<div class="card" style="margin-top:16px;overflow:auto"><table><tr><th>Naam</th><th>City</th><th>WhatsApp</th><th>Email</th><th>Platform</th><th>Store</th><th>Labels</th><th>Last Active</th></tr>'+
-    d.users.map(u=>'<tr><td><b>'+esc(u.name)+'</b></td><td>'+esc(u.city)+'</td><td><a href="https://wa.me/91'+esc(u.whatsapp)+'" target="_blank">💬 '+esc(u.whatsapp)+'</a></td><td>'+esc(u.email||'-')+'</td><td>'+esc(u.platform||'-')+'</td><td>'+esc(u.storeName||'-')+'</td><td>'+u.labelsProcessed+'</td><td>'+new Date(u.lastActiveAt).toLocaleDateString('en-IN')+'</td></tr>').join('')+'</table></div>';
+    d.users.map(u=>'<tr><td><b>'+esc(u.name)+'</b></td><td>'+esc(u.city)+'</td><td><a href="https://wa.me/91'+esc(u.whatsapp)+'" target="_blank"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> '+esc(u.whatsapp)+'</a></td><td>'+esc(u.email||'-')+'</td><td>'+esc(u.platform||'-')+'</td><td>'+esc(u.storeName||'-')+'</td><td>'+u.labelsProcessed+'</td><td>'+new Date(u.lastActiveAt).toLocaleDateString('en-IN')+'</td></tr>').join('')+'</table></div>';
   }catch(e){$('pageBody').innerHTML='<p class="err">'+esc(e.message)+'</p>';}
 }
 async function pgActivity(){
@@ -194,7 +237,7 @@ async function pgTools(){
   '<td><input type="checkbox" id="en-'+t.id+'" '+(t.is_enabled?'checked':'')+' style="width:auto"></td>'+
   '<td><button class="btn ghost small" onclick="saveTool(\''+t.id+'\')">Save</button></td></tr>').join('')+'</table></div>';
 }
-window.saveTool=async id=>{await api(SA+'/tools/'+id,{method:'PATCH',body:JSON.stringify({isEnabled:$('en-'+id).checked,freeLimit:Number($('lim-'+id).value)})});alert('✅ Save ho gaya');};
+window.saveTool=async id=>{await api(SA+'/tools/'+id,{method:'PATCH',body:JSON.stringify({isEnabled:$('en-'+id).checked,freeLimit:Number($('lim-'+id).value)})});alert('Save ho gaya');};
 async function pgPlans(){
   const d=await api(SA+'/plans');
   $('pageBody').innerHTML='<p class="mut" style="margin-bottom:14px">Prices yahan se badlo — website aur seller dashboard par auto update hoga. Payment (Razorpay) abhi coming soon hai.</p>'+
@@ -209,17 +252,17 @@ async function pgPlans(){
 window.savePlan=async id=>{
   await api(SA+'/plans/'+id,{method:'PATCH',body:JSON.stringify({priceMonthly:Number($('pm-'+id).value),priceQuarterly:Number($('pq-'+id).value),
   priceAnnual:Number($('pa-'+id).value),features:$('pf-'+id).value.split('\n').map(s=>s.trim()).filter(Boolean),isActive:$('pact-'+id).checked})});
-  alert('✅ Plan update ho gaya');
+  alert('Plan update ho gaya');
 };
 async function pgCoupons(){
   const d=await api(SA+'/coupons');
-  $('pageBody').innerHTML='<div class="card"><h3 style="color:var(--navy)">🎟️ Coupons</h3>'+
+  $('pageBody').innerHTML='<div class="card"><h3 style="color:var(--navy)"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg> Coupons</h3>'+
   '<div class="grid" style="grid-template-columns:1fr 1fr 1fr auto;align-items:end"><div><label class="f">Code</label><input id="cpCode" placeholder="LAUNCH50"></div>'+
   '<div><label class="f">Discount %</label><input id="cpDisc" type="number" placeholder="50"></div>'+
   '<div><label class="f">Max Uses (0=unlimited)</label><input id="cpMax" type="number" placeholder="100"></div>'+
   '<button class="btn" onclick="addCoupon()">+ Banao</button></div>'+
   '<table style="margin-top:18px"><tr><th>Code</th><th>Discount</th><th>Used</th><th>Active</th><th></th></tr>'+
-  d.coupons.map(c=>'<tr><td><b>'+esc(c.code)+'</b></td><td>'+c.discount_percent+'%</td><td>'+c.used_count+' / '+(c.max_uses||'∞')+'</td><td>'+(c.is_active?'✅':'❌')+'</td>'+
+  d.coupons.map(c=>'<tr><td><b>'+esc(c.code)+'</b></td><td>'+c.discount_percent+'%</td><td>'+c.used_count+' / '+(c.max_uses||'∞')+'</td><td>'+(c.is_active?'<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>':'<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>')+'</td>'+
   '<td><button class="btn ghost small" onclick="toggleCoupon(\''+c.id+'\','+(!c.is_active)+')">'+(c.is_active?'Band Karo':'Chalu Karo')+'</button></td></tr>').join('')+'</table></div>';
 }
 window.addCoupon=async()=>{await api(SA+'/coupons',{method:'POST',body:JSON.stringify({code:$('cpCode').value,discountPercent:Number($('cpDisc').value),maxUses:Number($('cpMax').value)})});render();};
@@ -227,29 +270,29 @@ window.toggleCoupon=async(id,v)=>{await api(SA+'/coupons/'+id,{method:'PATCH',bo
 async function pgContact(){
   const d=await api('/label-studio/admin/users');
   const leads=d.contactLeads||[];
-  $('pageBody').innerHTML='<div class="card" style="overflow:auto"><h3 style="color:var(--navy);margin-bottom:12px">📩 Contact Form Leads ('+leads.length+')</h3>'+
+  $('pageBody').innerHTML='<div class="card" style="overflow:auto"><h3 style="color:var(--navy);margin-bottom:12px"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg> Contact Form Leads ('+leads.length+')</h3>'+
   (leads.length?'<table><tr><th>Naam</th><th>Topic</th><th>WhatsApp</th><th>City</th><th>Store</th><th>Message</th><th>Date</th></tr>'+
-  leads.map(l=>'<tr><td><b>'+esc(l.name)+'</b></td><td>'+esc(l.topic||'-')+'</td><td><a href="https://wa.me/91'+esc(l.whatsapp)+'" target="_blank">💬 '+esc(l.whatsapp)+'</a></td><td>'+esc(l.city||'-')+'</td><td>'+esc(l.storeName||'-')+'</td><td>'+esc(l.message||'-')+'</td><td>'+new Date(l.createdAt).toLocaleDateString('en-IN')+'</td></tr>').join('')+'</table>':'<p class="mut">Abhi koi contact lead nahi hai.</p>')+'</div>';
+  leads.map(l=>'<tr><td><b>'+esc(l.name)+'</b></td><td>'+esc(l.topic||'-')+'</td><td><a href="https://wa.me/91'+esc(l.whatsapp)+'" target="_blank"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> '+esc(l.whatsapp)+'</a></td><td>'+esc(l.city||'-')+'</td><td>'+esc(l.storeName||'-')+'</td><td>'+esc(l.message||'-')+'</td><td>'+new Date(l.createdAt).toLocaleDateString('en-IN')+'</td></tr>').join('')+'</table>':'<p class="mut">Abhi koi contact lead nahi hai.</p>')+'</div>';
 }
 async function pgTickets(){
   const d=await api(SA+'/tickets');
-  $('pageBody').innerHTML='<div class="card"><h3 style="color:var(--navy);margin-bottom:12px">🆘 Support Tickets</h3>'+
+  $('pageBody').innerHTML='<div class="card"><h3 style="color:var(--navy);margin-bottom:12px"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg> Support Tickets</h3>'+
   (d.tickets.length?d.tickets.map(t=>'<div style="padding:14px 0;border-bottom:1px solid var(--line)"><b>'+esc(t.subject)+'</b> <span class="badge">'+esc(t.status)+'</span>'+
   '<p class="mut">'+esc(t.name||'')+' · '+esc(t.whatsapp||'')+' · '+new Date(t.created_at).toLocaleString('en-IN')+'</p><p>'+esc(t.message||'')+'</p>'+
   '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><input id="rep-'+t.id+'" placeholder="Reply likho…" value="'+esc(t.admin_reply||'')+'" style="flex:1;min-width:200px">'+
   '<select id="st-'+t.id+'" style="width:auto">'+['open','in-progress','resolved','closed'].map(s=>'<option '+(s===t.status?'selected':'')+'>'+s+'</option>').join('')+'</select>'+
   '<button class="btn small" onclick="replyTicket(\''+t.id+'\')">Save</button></div></div>').join(''):'<p class="mut">Abhi koi ticket nahi hai.</p>')+'</div>';
 }
-window.replyTicket=async id=>{await api(SA+'/tickets/'+id,{method:'PATCH',body:JSON.stringify({status:$('st-'+id).value,adminReply:$('rep-'+id).value})});alert('✅ Ticket update ho gaya');render();};
+window.replyTicket=async id=>{await api(SA+'/tickets/'+id,{method:'PATCH',body:JSON.stringify({status:$('st-'+id).value,adminReply:$('rep-'+id).value})});alert('Ticket update ho gaya');render();};
 async function pgSettings(){
   const d=await api(SA+'/settings');const s=d.settings;
-  $('pageBody').innerHTML='<div class="grid g2"><div class="card"><h3 style="color:var(--navy)">⚙️ Platform Settings</h3>'+
+  $('pageBody').innerHTML='<div class="grid g2"><div class="card"><h3 style="color:var(--navy)"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1.5 14h5M9.5 8h5M17.5 16h5"/></svg> Platform Settings</h3>'+
   '<label class="f">Announcement Banner (seller dashboard par dikhega)</label><input id="setAnn" value="'+esc(s.announcement||'')+'" placeholder="e.g. Naya tool launch ho gaya!">'+
   '<label class="f">Support WhatsApp</label><input id="setWa" value="'+esc(s.supportWhatsapp||'9977077027')+'">'+
   '<div style="display:flex;gap:8px;margin-top:16px"><input type="checkbox" id="setReg" '+(s.registrationOpen?'checked':'')+' style="width:auto"><span>Registration open hai</span></div>'+
   '<div style="display:flex;gap:8px;margin-top:10px"><input type="checkbox" id="setMaint" '+(s.maintenance?'checked':'')+' style="width:auto"><span>Maintenance mode</span></div>'+
   '<button class="btn" style="margin-top:18px" onclick="saveSettings()">Save Karo</button><div class="okmsg" id="setOk"></div></div>'+
-  '<div class="card"><h3 style="color:var(--navy)">📢 Sab Sellers Ko Notification Bhejo</h3>'+
+  '<div class="card"><h3 style="color:var(--navy)"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg> Sab Sellers Ko Notification Bhejo</h3>'+
   '<label class="f">Title</label><input id="annTitle" placeholder="Naya feature aa gaya!">'+
   '<label class="f">Message</label><textarea id="annBody" rows="3"></textarea>'+
   '<button class="btn" style="margin-top:14px" onclick="announce()">Bhejo</button><div class="okmsg" id="annOk"></div></div></div>';
@@ -257,15 +300,15 @@ async function pgSettings(){
 window.saveSettings=async()=>{
   await api(SA+'/settings',{method:'PATCH',body:JSON.stringify({announcement:$('setAnn').value,supportWhatsapp:$('setWa').value,
   registrationOpen:$('setReg').checked,maintenance:$('setMaint').checked})});
-  $('setOk').textContent='✅ Settings save ho gayi.';
+  $('setOk').innerHTML='<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg> Settings save ho gayi.';
 };
 window.announce=async()=>{
   const j=await api(SA+'/announce',{method:'POST',body:JSON.stringify({title:$('annTitle').value,body:$('annBody').value})});
-  $('annOk').textContent='✅ '+j.sentTo+' sellers ko notification gaya.';
+  $('annOk').innerHTML='<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg> '+j.sentTo+' sellers ko notification gaya.';
 };
 async function pgAudit(){
   const d=await api(SA+'/activity');
-  $('pageBody').innerHTML='<div class="card" style="overflow:auto"><h3 style="color:var(--navy);margin-bottom:12px">🧾 Audit Logs</h3>'+
+  $('pageBody').innerHTML='<div class="card" style="overflow:auto"><h3 style="color:var(--navy);margin-bottom:12px"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg> Audit Logs</h3>'+
   (d.audit.length?'<table><tr><th>Action</th><th>Entity</th><th>Samay</th></tr>'+
   d.audit.map(a=>'<tr><td><b>'+esc(a.action)+'</b></td><td>'+esc(a.entity||'-')+'</td><td>'+new Date(a.created_at).toLocaleString('en-IN')+'</td></tr>').join('')+'</table>':'<p class="mut">Abhi audit log khaali hai.</p>')+'</div>';
 }

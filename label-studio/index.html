@@ -222,24 +222,67 @@ footer p{font-size:14.5px}
 @media(max-width:560px){.fmtgrid{grid-template-columns:1fr}.stampprev{flex-direction:column}.qrbox{margin:0 auto}.tab{min-width:44%}.toolbanner{padding:22px}.fmtbadge{display:none}h1{font-size:33px}.hero{padding:48px 0 40px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
+
+<style id="pro-clean">
+.ic-svg{width:1.15em;height:1.15em;vertical-align:-.24em;flex:none}
+.staric{color:#F5B301}
+.cdot{display:inline-block;width:.62em;height:.62em;border-radius:50%;vertical-align:.02em;margin-right:.15em}
+.card .ic svg,.ic>svg{width:27px;height:27px;color:#00697a}
+.sooncard>div>svg{width:30px;height:30px;color:#00697a}
+button .ic-svg,a .ic-svg{pointer-events:none}
+body{background:#F7F9FC}
+header{background:rgba(255,255,255,.94)}
+.logo{background:linear-gradient(145deg,#013C48,#00798c);border-radius:14px}
+.brand b{font-size:20px;letter-spacing:-.3px;color:#0A1A2F}
+.brand b .teal{color:#00879e}
+.brand span{letter-spacing:3.2px;font-size:10px;color:#5b7183}
+.iconbtn{border-radius:50%;width:48px;height:48px;box-shadow:0 6px 18px rgba(10,26,47,.08);border-color:#e3ebf1}
+.iconbtn svg{width:21px;height:21px}
+#burgerBtn{border-radius:15px}
+.hero{padding:56px 0 60px}
+.hero:before{background:none}
+.trustpill{display:inline-flex;align-items:center;gap:12px;background:#fff;border:1px solid #e6edf2;border-radius:999px;padding:7px 22px 7px 7px;box-shadow:0 10px 28px rgba(10,26,47,.08);font-size:15px;color:#43586a;font-weight:600;flex-wrap:wrap;justify-content:center}
+.trustdark{display:inline-flex;align-items:center;gap:6px;background:#0A1A2F;color:#fff;font-weight:800;border-radius:999px;padding:8px 16px;font-size:15px}
+.trustdark .staric{width:17px;height:17px}
+.trustpill b{color:#0A1A2F}
+h1{font-size:64px;font-weight:900;letter-spacing:-2px;color:#0A1A2F;line-height:1.06;max-width:900px}
+h1 .hl2{color:#2e7d8c}
+.sub{font-size:20px;line-height:1.6;color:#4c6070;max-width:720px}
+.hero-cta{flex-direction:column;align-items:center;gap:14px;max-width:640px;margin:0 auto}
+.hero-primary,.hero-secondary{width:100%;padding:21px 34px!important;font-size:19px!important;border-radius:20px!important}
+.hero-primary{background:linear-gradient(100deg,#2e7d8c,#1d6473 55%,#155263)!important;box-shadow:0 18px 38px rgba(29,100,115,.32)!important}
+.hero-secondary{background:#fff!important;color:#0A1A2F!important;border:1px solid #e6edf2!important;box-shadow:0 12px 30px rgba(10,26,47,.07)!important}
+.mpchips{margin-top:40px}
+.mpchip{display:inline-flex;align-items:center;gap:9px;padding:8px 20px 8px 9px;border-color:#e6edf2;font-size:15.5px;color:#24384a;box-shadow:0 8px 20px rgba(10,26,47,.06)}
+.mpmark{width:29px;height:29px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:17px;flex:none;line-height:1}
+.mpmark.meesho{background:#9F2089}.mpmark.flipkart{background:#2874F0;font-style:italic;color:#FFE500}
+.mpmark.amazon{background:#fff;border:1px solid #e6edf2;color:#131921;flex-direction:column;gap:0;font-size:16px}
+.mpmark.amazon svg{width:19px;height:7px;margin-top:-3px}
+.mpmark.snapdeal{background:#E40046}.mpmark.snapdeal svg{width:18px;height:18px}
+.mpmark.more{background:#eef4f7;color:#00697a}.mpmark.more svg{width:17px;height:17px}
+.card{border-color:#e6edf2;box-shadow:0 10px 30px rgba(10,26,47,.05)}
+.trialbar{background:#0A1A2F}
+@media(max-width:920px){h1{font-size:44px}.hero{padding:40px 0 48px}}
+@media(max-width:560px){h1{font-size:40px;letter-spacing:-1.4px}.sub{font-size:17.5px}.trustpill{font-size:13.5px;gap:8px;padding-right:16px}.brand b{font-size:17.5px}.brand span{letter-spacing:2.2px;font-size:8.5px}.logo{width:42px;height:42px}.iconbtn{width:44px;height:44px}}
+</style>
 </head>
 <body>
-<div class="trialbar">🎉 <b>FREE TRIAL LIVE</b> — Label Cropper abhi sab sellers ke liye bilkul free hai</div>
+<div class="trialbar"><b>FREE TRIAL LIVE</b> — Label Cropper abhi sab sellers ke liye bilkul free hai</div>
 <header id="hdr"><div class="wrap nav">
 <div class="logo">G</div>
-<div class="brand"><b>GBC SellerHub</b><span>BY GROWTH BY CLICK</span></div>
+<div class="brand"><b>GBC <span class="teal">SellerHub</span></b><span>E-COMMERCE SOLUTIONS</span></div>
 <nav class="navlinks">
 <a href="#alltools">All Tools</a><a href="#tool">Label Crop</a><a href="#sh-pricing">Pricing</a><a href="#management">Management</a><a href="#contact">Contact</a>
 <a class="btn ghost" href="app.html" style="padding:11px 20px">Login</a>
 <a class="btn" href="app.html#register" style="padding:11px 22px">Start Free</a>
 </nav>
-<button class="iconbtn" id="loginBtn" aria-label="Login" style="margin-left:auto">👤</button>
-<button class="iconbtn burger" id="burgerBtn" aria-label="Menu">☰</button>
+<button class="iconbtn" id="loginBtn" aria-label="Login" style="margin-left:auto"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5M15 12H3"/></svg></button>
+<button class="iconbtn burger" id="burgerBtn" aria-label="Menu"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 </div></header>
 
 <div class="drawer" id="drawer"><div class="scrim" id="drawerScrim"></div><div class="sheet">
-<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px"><div class="logo">G</div><div class="brand"><b>GBC SellerHub</b><span>BY GROWTH BY CLICK</span></div>
-<button class="iconbtn" id="drawerClose" style="margin-left:auto">✕</button></div>
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px"><div class="logo">G</div><div class="brand"><b>GBC <span class="teal">SellerHub</span></b><span>E-COMMERCE SOLUTIONS</span></div>
+<button class="iconbtn" id="drawerClose" style="margin-left:auto"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
 <a class="mlink" href="#top">Home <span>›</span></a>
 <a class="mlink" href="#management">Management <span>›</span></a>
 <a class="mlink" href="#gst">Get GST <span>›</span></a>
@@ -247,27 +290,35 @@ footer p{font-size:14.5px}
 <a class="mlink" href="#about">About <span>›</span></a>
 <a class="mlink" href="#contact">Contact <span>›</span></a>
 <a class="mlink" href="#tool">Label Crop <span class="freebadge">FREE</span></a>
-<div class="toolcard-mini"><b>🧰 Seller Tools</b><p>Label cropper, store stamp, QR greeting — sab free trial me.</p><a class="btn" href="#tool" style="background:#fff;color:var(--deep)!important;box-shadow:none">Tool Kholo →</a></div>
-<a class="btn big" href="#contact" style="width:100%">🚀 Grow With Us</a>
-<a class="btn big" href="https://wa.me/919977077027?text=Namaste%2C%20mujhe%20Growth%20By%20Click%20ki%20services%20ki%20details%20chahiye" target="_blank" style="width:100%;margin-top:12px;background:#25D366;box-shadow:0 10px 24px rgba(37,211,102,.35)">💬 WhatsApp Chat</a>
+<div class="toolcard-mini"><b><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13h20"/></svg> Seller Tools</b><p>Label cropper, store stamp, QR greeting — sab free trial me.</p><a class="btn" href="#tool" style="background:#fff;color:var(--deep)!important;box-shadow:none">Tool Kholo →</a></div>
+<a class="btn big" href="#contact" style="width:100%"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9-.8-.8-2.1-.8-2.9-.1z"/><path d="m12 15-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.5-3.8 2-6c1.6-2.4 5-3 5-3"/><path d="M12 15v5s3.8-.5 6-2c2.4-1.6 3-5 3-5"/></svg> Grow With Us</a>
+<a class="btn big" href="https://wa.me/919977077027?text=Namaste%2C%20mujhe%20Growth%20By%20Click%20ki%20services%20ki%20details%20chahiye" target="_blank" style="width:100%;margin-top:12px;background:#25D366;box-shadow:0 10px 24px rgba(37,211,102,.35)"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> WhatsApp Chat</a>
 </div></div>
 
 <div class="wrap hero" id="top">
-<span class="pill"><span class="dot"></span> Trusted seller tools • Indore se pure India ke sellers ke liye</span>
-<h1>Everything Sellers Need.<br><span class="hl">One Powerful Platform.</span></h1>
-<p class="sub">Meesho, Flipkart aur Amazon sellers ke liye label cropper, PDF tools, store branding, product tools, analytics aur finance calculators — ek hi dashboard me. Abhi free shuru karo.</p>
+<span class="trustpill"><span class="trustdark"><svg class="ic-svg staric" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/></svg> 500+</span><span>Sellers across India trust</span><b>Growth By Click</b></span>
+<h1>Everything a seller needs. <span class="hl2">In one place.</span></h1>
+<p class="sub">Smart seller tools, GST registration and filing, and full marketplace account management for Amazon, Flipkart, Meesho and more.</p>
 <div class="hero-cta">
-<a class="btn big" href="app.html#register">🚀 Start Free</a>
-<a class="btn big ghost" href="#alltools">🧰 Explore Tools</a>
+<a class="btn big hero-primary" href="https://wa.me/919977077027?text=Namaste%2C%20mujhe%20Growth%20By%20Click%20ki%20services%20ki%20details%20chahiye" target="_blank">Talk to Growth By Click <svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="btn big hero-secondary" href="#alltools">Explore services</a>
 </div>
-<div class="mpchips"><span class="mpchip">🟣 Meesho</span><span class="mpchip">🟡 Flipkart</span><span class="mpchip">🟠 Amazon</span><span class="mpchip">🔴 Snapdeal</span><span class="mpchip">🛍️ Myntra • Ajio • Etsy</span></div>
+<div class="mpchips">
+<span class="mpchip"><span class="mpmark meesho">m</span>Meesho</span>
+<span class="mpchip"><span class="mpmark flipkart">f</span>Flipkart</span>
+<span class="mpchip"><span class="mpmark amazon">a<svg viewBox="0 0 24 8" fill="none" aria-hidden="true"><path d="M2 2c6 4 14 4 19 0" stroke="#FF9900" stroke-width="2.4" stroke-linecap="round"/><path d="m18.5.8 3 1-1.6 2.6" stroke="#FF9900" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Amazon</span>
+<span class="mpchip"><span class="mpmark snapdeal"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 21 7.5v9L12 21.5 3 16.5v-9z"/><path d="M3 7.5 12 12l9-4.5M12 12v9.5"/></svg></span>Snapdeal</span>
+<span class="mpchip"><span class="mpmark more"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>Myntra &bull; Ajio &bull; Etsy</span>
+</div>
+</div>
+<div class="mpchips"><span class="mpchip"><span class="cdot" style="background:#9F2089"></span> Meesho</span><span class="mpchip"><span class="cdot" style="background:#F2B705"></span> Flipkart</span><span class="mpchip"><span class="cdot" style="background:#FF9900"></span> Amazon</span><span class="mpchip"><span class="cdot" style="background:#E40046"></span> Snapdeal</span><span class="mpchip"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> Myntra • Ajio • Etsy</span></div>
 </div>
 
 <section style="padding-top:14px"><div class="wrap">
 <div class="grid3">
-<div class="card reveal"><div class="ic">🧰</div><h3>Seller Tools</h3><p>Label cropper, store stamp, QR greeting aur merge PDF — roz ke packing kaam ke liye free tools, bina install kiye.</p><p style="margin-top:14px"><a href="#tool"><b>Tools dekho →</b></a></p></div>
-<div class="card reveal"><div class="ic">🧾</div><h3>GST Services</h3><p>Marketplace selling ke liye GST registration aur filing me guidance — sahi process, sahi documents, koi confusion nahi.</p><p style="margin-top:14px"><a href="#gst"><b>Details dekho →</b></a></p></div>
-<div class="card reveal"><div class="ic">📈</div><h3>Account Management</h3><p>Amazon, Flipkart aur Meesho account ki complete handling — listing, SEO, A+ content, ads aur orders, dedicated manager ke saath.</p><p style="margin-top:14px"><a href="#management"><b>Packages dekho →</b></a></p></div>
+<div class="card reveal"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13h20"/></svg></div><h3>Seller Tools</h3><p>Label cropper, store stamp, QR greeting aur merge PDF — roz ke packing kaam ke liye free tools, bina install kiye.</p><p style="margin-top:14px"><a href="#tool"><b>Tools dekho →</b></a></p></div>
+<div class="card reveal"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></div><h3>GST Services</h3><p>Marketplace selling ke liye GST registration aur filing me guidance — sahi process, sahi documents, koi confusion nahi.</p><p style="margin-top:14px"><a href="#gst"><b>Details dekho →</b></a></p></div>
+<div class="card reveal"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-6 4 3 5-8"/></svg></div><h3>Account Management</h3><p>Amazon, Flipkart aur Meesho account ki complete handling — listing, SEO, A+ content, ads aur orders, dedicated manager ke saath.</p><p style="margin-top:14px"><a href="#management"><b>Packages dekho →</b></a></p></div>
 </div>
 <div class="stats reveal">
 <div class="stat"><b>3</b><span>Marketplaces — Meesho, Flipkart, Amazon</span></div>
@@ -284,12 +335,12 @@ footer p{font-size:14.5px}
 <div class="grid3" style="grid-template-columns:1fr 1fr">
 <div class="card reveal" style="border:2px solid var(--teal)">
 <span class="freebadge">FREE TRIAL</span>
-<div class="ic" style="margin-top:14px">✂️</div><h3>Label Cropper + Store Stamp</h3>
+<div class="ic" style="margin-top:14px"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></div><h3>Label Cropper + Store Stamp</h3>
 <p>Meesho, Flipkart, Amazon label crop karo. Usi par store naam, follow QR, customer ke naam wala thank-you message aur 5-star reminder print karo. 4×6 thermal ya A4 — dono format.</p>
 <p style="margin-top:16px"><a class="btn" href="#tool">Abhi Use Karo →</a></p></div>
 <div class="card reveal">
 <span class="soonbadge" style="position:static">COMING SOON</span>
-<div class="ic" style="margin-top:14px">⭐</div><h3>GBC ReviewGrow</h3>
+<div class="ic" style="margin-top:14px"><svg class="ic-svg staric" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/></svg></div><h3>GBC ReviewGrow</h3>
 <p>Amazon ke official Request-a-Review system se genuine customers se review request bhejna — policy-safe tareeke se rating badhao, bina kisi shortcut ke.</p>
 <p style="margin-top:16px"><a class="btn ghost" href="https://wa.me/919977077027?text=GBC%20ReviewGrow%20launch%20hote%20hi%20mujhe%20batao" target="_blank">Launch Par Batao</a></p></div>
 </div>
@@ -297,7 +348,7 @@ footer p{font-size:14.5px}
 
 <section id="tool"><div class="wrap">
 <div class="toolhead"><h2 id="toolTitle">Meesho Label Cropper</h2>
-<a class="btn ghost" href="#top" style="padding:10px 20px">🏠 Home</a></div>
+<a class="btn ghost" href="#top" style="padding:10px 20px"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg> Home</a></div>
 <div class="tabs" id="tabs">
 <button class="tab" data-mp="flipkart">Flipkart</button>
 <button class="tab on" data-mp="meesho">Meesho</button>
@@ -306,16 +357,16 @@ footer p{font-size:14.5px}
 </div>
 
 <div class="toolcard" id="labelCard">
-<div class="toolbanner"><div class="mpicon" id="mpIcon">🟣</div>
+<div class="toolbanner"><div class="mpicon" id="mpIcon"><span class="cdot" style="background:#9F2089"></span></div>
 <div><h3 id="bannerTitle">Meesho Label Cropper</h3><p>Lossless crop · barcodes stay sharp</p></div>
 <span class="fmtbadge">4×6 · A4</span></div>
 <div class="toolbody">
 <div class="drop" id="drop"><label class="droplabel" for="fileIn" aria-label="Label PDF chuno"></label>
-<div class="cloud">☁️</div><b id="dropTitle">Drop your Meesho label PDF</b>
+<div class="cloud"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 0 0 .4-9A7 7 0 0 0 4.3 12 4 4 0 0 0 7 19z"/><path d="M12 12v7M8.8 15.8 12 12.6l3.2 3.2"/></svg></div><b id="dropTitle">Drop your Meesho label PDF</b>
 <p id="dropSub">The A4 label PDF from Meesho · barcodes stay sharp</p>
-<span class="btn">📄 Choose PDF</span></div>
+<span class="btn"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> Choose PDF</span></div>
 <input type="file" id="fileIn" accept="application/pdf,.pdf" class="srfile">
-<div class="filecard" id="fileCard"><div class="fic">📄</div>
+<div class="filecard" id="fileCard"><div class="fic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div>
 <div><b id="fileName"></b><span id="fileMeta"></span></div>
 <label class="btn ghost" for="fileIn" style="cursor:pointer">Change PDF</label></div>
 <div class="prevwrap hidden" id="prevWrap"><canvas id="prevCanvas"></canvas><div class="cropbox hidden" id="cropBox"></div></div>
@@ -327,19 +378,19 @@ footer p{font-size:14.5px}
 <input type="text" id="storeName" placeholder="e.g. Sharma Fashion Hub" maxlength="40">
 <label class="f">Store Link (QR code ke liye)</label>
 <div class="inputrow"><input type="url" id="storeLink" placeholder="https://www.meesho.com/your-store">
-<button class="pastebtn" id="pasteBtn" title="Paste karo" aria-label="Paste">📋</button></div>
+<button class="pastebtn" id="pasteBtn" title="Paste karo" aria-label="Paste"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></svg></button></div>
 <div class="switchrow"><span>Buyer greeting<small>Customer naam label se auto-detect, 100 rotating messages</small></span><label class="sw"><input type="checkbox" id="optGreet" checked><i></i></label></div>
-<div class="switchrow"><span>Rating stars<small>★★★★★ Loved it? Rate us 5 stars!</small></span><label class="sw"><input type="checkbox" id="optStars" checked><i></i></label></div>
+<div class="switchrow"><span>Rating stars<small><svg class="ic-svg staric" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/></svg><svg class="ic-svg staric" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/></svg><svg class="ic-svg staric" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/></svg><svg class="ic-svg staric" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/></svg><svg class="ic-svg staric" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/></svg> Loved it? Rate us 5 stars!</small></span><label class="sw"><input type="checkbox" id="optStars" checked><i></i></label></div>
 
 <label class="f" style="margin-top:22px">Preview on label</label>
 <div class="stampprev" id="stampPrev">
 <div class="left">
 <div class="ty">THANK YOU FOR SHOPPING WITH</div>
-<h4 id="spName">🏪 YOUR STORE</h4>
+<h4 id="spName"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10"/><path d="m3 6 1.7-3h14.6L21 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M9.5 20v-5h5v5"/></svg> YOUR STORE</h4>
 <div class="scan" id="spScan">Scan the QR to follow our store &amp; never miss new arrivals, offers and restocks.</div>
 <div class="dash"></div>
 <div class="greet" id="spMsg"></div>
-<div class="stars" id="spStars">★★★★★</div>
+<div class="stars" id="spStars"><svg class="ic-svg staric" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/></svg><svg class="ic-svg staric" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/></svg><svg class="ic-svg staric" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/></svg><svg class="ic-svg staric" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/></svg><svg class="ic-svg staric" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/></svg></div>
 <div class="rate" id="spRate">Loved it? Rate us 5 stars!</div>
 </div>
 <div class="qrbox" id="spQrBox"><img id="spQr" alt="Store QR"><div class="follow" id="spFollow">Follow Us on Meesho</div></div>
@@ -368,35 +419,35 @@ footer p{font-size:14.5px}
 <div class="sec">
 <div class="sechead"><h3>FORMAT</h3><span>Printer ke hisaab se chuno</span></div>
 <div class="fmtgrid" id="fmtGrid">
-<button class="fmtcard on" data-v="thermal"><span class="radio"></span><span class="fic2">🖨️</span><b>4×6 Label</b><span>Thermal printer ke liye</span></button>
-<button class="fmtcard" data-v="a4"><span class="radio"></span><span class="fic2">📄</span><b>A4 Page</b><span>4 labels per sheet</span></button>
+<button class="fmtcard on" data-v="thermal"><span class="radio"></span><span class="fic2"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span><b>4×6 Label</b><span>Thermal printer ke liye</span></button>
+<button class="fmtcard" data-v="a4"><span class="radio"></span><span class="fic2"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span><b>A4 Page</b><span>4 labels per sheet</span></button>
 </div>
-<button class="btn big" id="processBtn" style="width:100%;margin-top:24px" disabled>⬇️ Download PDF</button>
+<button class="btn big" id="processBtn" style="width:100%;margin-top:24px" disabled><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg> Download PDF</button>
 <div class="status" id="status"></div>
-<div class="warnnote">⚠️ <b>Note:</b> Kuch marketplaces par parcel ke saath invoice bhejna mandatory hota hai. Agar aapke marketplace ka rule hai to OPTIONS me <b>Separate Invoice</b> on karke invoice page bhi print karein.</div>
+<div class="warnnote"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 21h20z"/><path d="M12 10v5M12 18.4v.1"/></svg> <b>Note:</b> Kuch marketplaces par parcel ke saath invoice bhejna mandatory hota hai. Agar aapke marketplace ka rule hai to OPTIONS me <b>Separate Invoice</b> on karke invoice page bhi print karein.</div>
 </div>
 </div></div>
 
 <div class="toolcard hidden" id="mergeCard">
-<div class="toolbanner"><div class="mpicon">📄</div>
+<div class="toolbanner"><div class="mpicon"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div>
 <div><h3>Merge PDF</h3><p>Kai PDFs ko ek print-ready file me jodo</p></div>
 <span class="fmtbadge">FREE</span></div>
 <div class="toolbody">
 <div class="drop" id="mergeDrop"><label class="droplabel" for="mergeIn" aria-label="PDF files chuno"></label>
-<div class="cloud">☁️</div><b>Drop your PDF files</b>
+<div class="cloud"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 0 0 .4-9A7 7 0 0 0 4.3 12 4 4 0 0 0 7 19z"/><path d="M12 12v7M8.8 15.8 12 12.6l3.2 3.2"/></svg></div><b>Drop your PDF files</b>
 <p>Ek se zyada files ek saath · order badal sakte ho</p>
-<span class="btn">📄 Choose PDFs</span></div>
+<span class="btn"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> Choose PDFs</span></div>
 <input type="file" id="mergeIn" accept="application/pdf,.pdf" multiple class="srfile">
 <div id="mergeList"></div>
-<button class="btn big" id="mergeBtn" style="width:100%;margin-top:24px" disabled>⬇️ Merged PDF Download Karo</button>
+<button class="btn big" id="mergeBtn" style="width:100%;margin-top:24px" disabled><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg> Merged PDF Download Karo</button>
 <div class="status" id="mergeStatus"></div>
 </div></div>
 
 <div class="soon">
-<div class="sooncard reveal"><span class="soonbadge">COMING SOON</span><div style="font-size:32px">📊</div><h3>Marketplace Profit &amp; Loss</h3><p>Settlement reports se asal profit samjho — fees, returns aur ads kharcha ek saaf report me.</p></div>
-<div class="sooncard reveal"><span class="soonbadge">COMING SOON</span><div style="font-size:32px">🧾</div><h3>Tax Wizard</h3><p>GST filing ke liye sales data ready karo — marketplace reports ko filing-ready format me badlo.</p></div>
+<div class="sooncard reveal"><span class="soonbadge">COMING SOON</span><div style="font-size:32px"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-6 4 3 5-8"/></svg></div><h3>Marketplace Profit &amp; Loss</h3><p>Settlement reports se asal profit samjho — fees, returns aur ads kharcha ek saaf report me.</p></div>
+<div class="sooncard reveal"><span class="soonbadge">COMING SOON</span><div style="font-size:32px"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></div><h3>Tax Wizard</h3><p>GST filing ke liye sales data ready karo — marketplace reports ko filing-ready format me badlo.</p></div>
 </div>
-<div class="privcard reveal"><div style="font-size:38px">🔒</div>
+<div class="privcard reveal"><div style="font-size:38px"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
 <div><b>We do not store your files</b><p>Aapki label PDF browser ke andar hi process hoti hai — customer naam, address, order details kisi server par upload nahi hote. Sirf registration details aur label count admin ke paas jata hai.</p></div></div>
 </div></section>
 
@@ -405,16 +456,16 @@ footer p{font-size:14.5px}
 <div class="kicker">All Tools</div><h2>Ek dashboard, saare seller tools</h2>
 <p class="lead">Free account banao aur dashboard se saare tools use karo. Files browser me process hoti hain — server par upload nahi.</p>
 <div class="grid3">
-<div class="card reveal"><div class="ic">✂️</div><h3>Shipping Tools</h3><p>Meesho / Flipkart / Amazon label cropper, store stamp, QR greeting, serial number, SKU sort.</p><p style="margin-top:14px"><a href="#tool"><b>Label crop karo →</b></a></p></div>
-<div class="card reveal"><div class="ic">📄</div><h3>PDF Tools</h3><p>Merge, split, rotate, extract, delete, rearrange aur compress — print-ready output.</p><p style="margin-top:14px"><a href="app.html"><b>Dashboard kholo →</b></a></p></div>
-<div class="card reveal"><div class="ic">🎨</div><h3>Store Branding</h3><p>Thank-you card, store QR, packing insert — PNG/PDF download ke saath.</p><p style="margin-top:14px"><a href="app.html"><b>Card banao →</b></a></p></div>
-<div class="card reveal"><div class="ic">🏷️</div><h3>Product Tools</h3><p>SKU generator, barcode, MRP tag, packing list, CSV cleaner, duplicate SKU finder.</p><p style="margin-top:14px"><a href="app.html"><b>Tools dekho →</b></a></p></div>
-<div class="card reveal"><div class="ic">📊</div><h3>Analytics</h3><p>Sales report (CSV/Excel) upload karo — orders, returns, RTO, SKU performance.</p><p style="margin-top:14px"><a href="app.html"><b>Report dekho →</b></a></p></div>
-<div class="card reveal"><div class="ic">💰</div><h3>Finance Calculators</h3><p>GST, profit, margin, break-even, selling price aur shipping estimator.</p><p style="margin-top:14px"><a href="app.html"><b>Calculate karo →</b></a></p></div>
+<div class="card reveal"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></div><h3>Shipping Tools</h3><p>Meesho / Flipkart / Amazon label cropper, store stamp, QR greeting, serial number, SKU sort.</p><p style="margin-top:14px"><a href="#tool"><b>Label crop karo →</b></a></p></div>
+<div class="card reveal"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div><h3>PDF Tools</h3><p>Merge, split, rotate, extract, delete, rearrange aur compress — print-ready output.</p><p style="margin-top:14px"><a href="app.html"><b>Dashboard kholo →</b></a></p></div>
+<div class="card reveal"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div><h3>Store Branding</h3><p>Thank-you card, store QR, packing insert — PNG/PDF download ke saath.</p><p style="margin-top:14px"><a href="app.html"><b>Card banao →</b></a></p></div>
+<div class="card reveal"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.6 2.6 21.4 11.4a2 2 0 0 1 0 2.8l-7.2 7.2a2 2 0 0 1-2.8 0L2.6 12.6A2 2 0 0 1 2 11.2V4a2 2 0 0 1 2-2h7.2a2 2 0 0 1 1.4.6z"/><circle cx="7.5" cy="7.5" r="1"/></svg></div><h3>Product Tools</h3><p>SKU generator, barcode, MRP tag, packing list, CSV cleaner, duplicate SKU finder.</p><p style="margin-top:14px"><a href="app.html"><b>Tools dekho →</b></a></p></div>
+<div class="card reveal"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-6 4 3 5-8"/></svg></div><h3>Analytics</h3><p>Sales report (CSV/Excel) upload karo — orders, returns, RTO, SKU performance.</p><p style="margin-top:14px"><a href="app.html"><b>Report dekho →</b></a></p></div>
+<div class="card reveal"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 8h12"/><path d="m6 13 8.5 8.5"/><path d="M6 13h3.5c4.5 0 4.5-5 0-5H6"/></svg></div><h3>Finance Calculators</h3><p>GST, profit, margin, break-even, selling price aur shipping estimator.</p><p style="margin-top:14px"><a href="app.html"><b>Calculate karo →</b></a></p></div>
 </div>
 <div class="bigcard reveal" style="margin-top:26px"><div><h3>Kaise kaam karta hai?</h3>
 <ul class="checklist"><li>Free account banao (1 minute)</li><li>Apna marketplace aur store jodo</li><li>Label PDF upload karo — crop, stamp, QR auto</li><li>4×6 ya A4 download karke print karo</li></ul>
-<a class="btn" href="app.html#register">🚀 Start Free</a></div>
+<a class="btn" href="app.html#register"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9-.8-.8-2.1-.8-2.9-.1z"/><path d="m12 15-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.5-3.8 2-6c1.6-2.4 5-3 5-3"/><path d="M12 15v5s3.8-.5 6-2c2.4-1.6 3-5 3-5"/></svg> Start Free</a></div>
 <div class="dashmock"><h4>SELLERHUB DASHBOARD</h4>
 <div class="row"><span>Label cropper</span><b>Free</b></div><div class="bar"><i data-w="100"></i></div>
 <div class="row"><span>PDF + product tools</span><b>Free</b></div><div class="bar"><i data-w="100"></i></div>
@@ -444,7 +495,7 @@ footer p{font-size:14.5px}
 <li>Monthly/quarterly filing reminders aur guidance</li>
 <li>Seller account setup ke saath complete support</li>
 </ul>
-<a class="btn" href="https://wa.me/919977077027?text=Namaste%2C%20mujhe%20GST%20registration%20ki%20details%20aur%20price%20confirm%20karna%20hai" target="_blank">💬 WhatsApp Par Price Confirm Karein</a></div>
+<a class="btn" href="https://wa.me/919977077027?text=Namaste%2C%20mujhe%20GST%20registration%20ki%20details%20aur%20price%20confirm%20karna%20hai" target="_blank"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> WhatsApp Par Price Confirm Karein</a></div>
 <div class="dashmock"><h4>GST READINESS CHECK</h4>
 <div class="row"><span>Documents ready</span><b>Step 1</b></div><div class="bar"><i data-w="90"></i></div>
 <div class="row"><span>Registration apply</span><b>Step 2</b></div><div class="bar"><i data-w="70"></i></div>
@@ -498,14 +549,14 @@ footer p{font-size:14.5px}
 <h2>Indore se, Indian sellers ke liye</h2>
 <p class="lead">Growth By Click ek e-commerce growth agency hai jo marketplace sellers ko listing se lekar ads aur account management tak complete support deti hai.</p>
 <div class="grid3">
-<div class="card reveal"><div class="ic">🎯</div><h3>Hamara Mission</h3><p>Chhote aur mid-size sellers ko bade brands jaisi professional marketplace presence dena — sahi listing, sahi ads, sahi system ke saath.</p></div>
-<div class="card reveal"><div class="ic">🔭</div><h3>Hamara Vision</h3><p>Har Indian seller ke paas ek aisi team ho jo uske account ko apna samajhkar grow kare, aur tools jo roz ka kaam aasan banayein.</p></div>
-<div class="card reveal"><div class="ic">🤝</div><h3>Kaam Ka Tareeka</h3><p>Pehle account audit, phir clear plan, phir roz execution aur regular updates. Koi jhoothe vaade nahi — jo hoga, saaf bataya jayega.</p></div>
+<div class="card reveal"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div><h3>Hamara Mission</h3><p>Chhote aur mid-size sellers ko bade brands jaisi professional marketplace presence dena — sahi listing, sahi ads, sahi system ke saath.</p></div>
+<div class="card reveal"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Hamara Vision</h3><p>Har Indian seller ke paas ek aisi team ho jo uske account ko apna samajhkar grow kare, aur tools jo roz ka kaam aasan banayein.</p></div>
+<div class="card reveal"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5"/><path d="M16 4.7a3.5 3.5 0 0 1 0 6.6M17.8 14.8c2 .7 3.4 2.4 3.7 5.2"/></svg></div><h3>Kaam Ka Tareeka</h3><p>Pehle account audit, phir clear plan, phir roz execution aur regular updates. Koi jhoothe vaade nahi — jo hoga, saaf bataya jayega.</p></div>
 </div>
 <div class="grid3" style="margin-top:22px">
-<div class="card reveal"><div class="ic">📋</div><h3>System First</h3><p>Har account ke liye checklist, tracker aur manager — kaam vyakti par nahi, system par chalta hai.</p></div>
-<div class="card reveal"><div class="ic">🔍</div><h3>Poori Transparency</h3><p>Kya kaam hua, kya pending hai — client ko hamesha pata rehta hai. Reports aur updates time par.</p></div>
-<div class="card reveal"><div class="ic">🇮🇳</div><h3>Seller Ki Bhasha</h3><p>Hinglish me baat, Indian market ki samajh. Technical jargon ke bina, seedhi aur saaf guidance.</p></div>
+<div class="card reveal"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></svg></div><h3>System First</h3><p>Har account ke liye checklist, tracker aur manager — kaam vyakti par nahi, system par chalta hai.</p></div>
+<div class="card reveal"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><h3>Poori Transparency</h3><p>Kya kaam hua, kya pending hai — client ko hamesha pata rehta hai. Reports aur updates time par.</p></div>
+<div class="card reveal"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>Seller Ki Bhasha</h3><p>Hinglish me baat, Indian market ki samajh. Technical jargon ke bina, seedhi aur saaf guidance.</p></div>
 </div>
 </div></section>
 
@@ -553,7 +604,7 @@ footer p{font-size:14.5px}
 <label class="f">Message</label>
 <textarea id="cMsg" rows="3" placeholder="Apni requirement likho…"></textarea>
 <div class="regerr" id="cErr"></div>
-<button class="btn big" id="contactBtn" style="width:100%;background:#25D366;box-shadow:0 12px 28px rgba(37,211,102,.35)">💬 WhatsApp Par Bhejo</button>
+<button class="btn big" id="contactBtn" style="width:100%;background:#25D366;box-shadow:0 12px 28px rgba(37,211,102,.35)"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> WhatsApp Par Bhejo</button>
 <p style="text-align:center;color:var(--mut);font-size:13px;margin-top:14px">Ya seedha call karo: <a href="tel:+919977077027"><b>9977077027</b></a> • <a href="mailto:growthbyclick@gmail.com">growthbyclick@gmail.com</a></p>
 </div>
 </div></section>
@@ -577,10 +628,10 @@ footer p{font-size:14.5px}
 <p class="disclaimer">Disclaimer: GBC SellerHub aur Growth By Click kisi marketplace (Meesho, Flipkart, Amazon, Snapdeal) se affiliated nahi hain. Saare marketplace naam unke respective owners ke trademarks hain. Tool sirf seller ke apne label PDF ko process karne ke liye hai.</p>
 </div></footer>
 
-<a class="wafloat" href="https://wa.me/919977077027?text=Namaste%2C%20mujhe%20Growth%20By%20Click%20ki%20details%20chahiye" target="_blank" aria-label="WhatsApp">💬</a>
+<a class="wafloat" href="https://wa.me/919977077027?text=Namaste%2C%20mujhe%20Growth%20By%20Click%20ki%20details%20chahiye" target="_blank" aria-label="WhatsApp"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></a>
 
 <div class="modal hidden" id="regModal"><div class="modalcard">
-<span class="pill">🎁 FREE TRIAL REGISTRATION</span>
+<span class="pill"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg> FREE TRIAL REGISTRATION</span>
 <h3>Ek baar register karo, phir unlimited free use karo</h3>
 <p>Details sirf Growth By Click ke paas jayengi taaki hum updates aur seller offers bhej saken. Aapki label PDF kabhi upload nahi hoti.</p>
 <label class="f">Aapka Naam *</label><input type="text" id="regName" placeholder="e.g. Rahul Sharma">
@@ -590,7 +641,7 @@ footer p{font-size:14.5px}
 <label class="f">Platform</label><select id="regPlatform"><option>Meesho</option><option>Flipkart</option><option>Amazon</option><option>Multiple</option></select>
 <label class="f">Store / Account Naam</label><input type="text" id="regStore" placeholder="e.g. Sharma Fashion Hub">
 <div class="regerr" id="regErr"></div>
-<button class="btn big" id="regBtn" style="width:100%">✅ Register Karke Free Shuru Karo</button>
+<button class="btn big" id="regBtn" style="width:100%"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg> Register Karke Free Shuru Karo</button>
 <p style="text-align:center;margin-top:12px;font-size:12.5px;color:var(--mut)">Koi payment nahi, koi marketplace password nahi manga jayega.</p>
 </div></div>
 
@@ -617,7 +668,7 @@ try{const r=await fetch(API+'/label-studio/register',{method:'POST',headers:{'Co
 const j=await r.json();if(!r.ok)throw new Error(j.error||'Registration fail ho gaya');
 localStorage.setItem('gbcLabelUserKey',j.userKey);localStorage.setItem('gbcLabelUser',JSON.stringify(j.user));
 if(body.storeName&&!$('storeName').value){$('storeName').value=body.storeName;saveSettings();refreshStampPreview();}
-$('regModal').classList.add('hidden');setStatus('🎉 Welcome '+body.name.split(' ')[0]+'! Free trial active hai.','ok');
+$('regModal').classList.add('hidden');setStatus('Welcome '+body.name.split(' ')[0]+'! Free trial active hai.','ok');
 if(pendingAction){const a=pendingAction;pendingAction=null;a();}
 }catch(e){$('regErr').textContent=e.message;}btn.disabled=false;};
 function reportUsage(labels,platform){const st=localStorage.getItem('gbcSellerToken');
@@ -645,12 +696,12 @@ if(lead.products.length)lines.push('Products: '+lead.products.join(', '));
 if(lead.platforms.length)lines.push('Bechta hun: '+lead.platforms.join(', '));
 if(lead.message)lines.push('Message: '+lead.message);
 window.open('https://wa.me/919977077027?text='+encodeURIComponent(lines.join('\n')),'_blank');
-$('cErr').style.color='var(--ok)';$('cErr').textContent='✅ Details save ho gayi aur WhatsApp khul gaya hai — wahan Send dabao.';};
+$('cErr').style.color='var(--ok)';$('cErr').innerHTML='<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg> Details save ho gayi aur WhatsApp khul gaya hai — wahan Send dabao.';};
 /* tool state */
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-const PRESETS={meesho:{l:3,r:97,t:1.5,b:47,label:'Meesho',icon:'🟣',drop:'Drop your Meesho label PDF',sub:'The A4 label PDF from Meesho · barcodes stay sharp'},
-flipkart:{l:3,r:97,t:1.5,b:54,label:'Flipkart',icon:'🟡',drop:'Drop your Flipkart label PDF',sub:'The label PDF from Flipkart Seller Hub · barcodes stay sharp'},
-amazon:{l:4,r:96,t:2,b:46,label:'Amazon',icon:'🟠',drop:'Drop your Amazon label PDF',sub:'The shipping label PDF from Seller Central · barcodes stay sharp'}};
+const PRESETS={meesho:{l:3,r:97,t:1.5,b:47,label:'Meesho',icon:'<span class="cdot" style="background:#9F2089"></span>',drop:'Drop your Meesho label PDF',sub:'The A4 label PDF from Meesho · barcodes stay sharp'},
+flipkart:{l:3,r:97,t:1.5,b:54,label:'Flipkart',icon:'<span class="cdot" style="background:#F2B705"></span>',drop:'Drop your Flipkart label PDF',sub:'The label PDF from Flipkart Seller Hub · barcodes stay sharp'},
+amazon:{l:4,r:96,t:2,b:46,label:'Amazon',icon:'<span class="cdot" style="background:#FF9900"></span>',drop:'Drop your Amazon label PDF',sub:'The shipping label PDF from Seller Central · barcodes stay sharp'}};
 let mp='meesho',fmt='thermal',payFilter='all',pdfBytes=null,pdfName='',pageCount=0,mergeFiles=[],pageMeta=[];
 const OPEN=["thank you for your order!","thank you for shopping with us!","aapke order ke liye dil se shukriya!","thank you for choosing quality!","aapka order pack karke bheja hai, ummeed hai pasand aayega!","thank you for supporting our small business!","aapki khushi hi hamari kamai hai, thank you!","thank you for trusting us with your order!","order ke liye bahut-bahut dhanyavaad!","thank you for being our valued customer!"];
 const CLOSE=["Enjoy your purchase!","Umeed hai aapko bahut pasand aayega!","Phir se zaroor aaiyega!","Your support means the world to us!","Khush rahiye, muskurate rahiye!","We hope it brings you joy!","Aapka din shubh ho!","Happy shopping, see you again!","Dil se shukriya, phir milenge!","Made with care, packed with love!"];
@@ -709,7 +760,7 @@ $('optSummary').textContent=on.length?on.join(' · ')+' on':'All off';}
 const DEMO=[['Anjali',0],['Sneha',13],['Arjun',27],['Pooja',41],['Rahul',58],['Priya',72]];
 let demoIdx=0,greetTimer=null;
 async function refreshStampPreview(){const name=$('storeName').value.trim()||'YOUR STORE';
-$('spName').textContent='🏪 '+name.toUpperCase();
+$('spName').innerHTML='<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10"/><path d="m3 6 1.7-3h14.6L21 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M9.5 20v-5h5v5"/></svg> '+name.toUpperCase().replace(/</g,'&lt;');
 $('stampPrev').style.opacity=$('optStamp').checked?'1':'.35';
 $('spStars').style.display=$('optStars').checked?'':'none';$('spRate').style.display=$('optStars').checked?'':'none';
 $('spMsg').style.display=$('optGreet').checked?'':'none';
@@ -845,13 +896,13 @@ sp2.drawText(String(v.qty),{x:480,y,size:11.5,font:bold});y-=20;}
 const bytes=await out.save();
 download(bytes,'GBC-Label-Studio-'+PRESETS[mp].label+'-Labels.pdf');
 reportUsage(outCount,mp);
-setStatus('✅ Ho gaya! '+outCount+' label(s) download ho gaye. Print karke parcel par lagao.','ok');
+setStatus('<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg> Ho gaya! '+outCount+' label(s) download ho gaye. Print karke parcel par lagao.','ok');
 }catch(e){setStatus('Error: '+e.message,'err');}btn.disabled=false;};
 /* merge */
 setupDrop('mergeDrop','mergeIn',files=>{const ok=files.filter(f=>/\.pdf$/i.test(f.name)||f.type==='application/pdf');
-if(!ok.length){$('mergeStatus').textContent='❌ PDF file chuno — ye file PDF nahi hai.';$('mergeStatus').className='status err';return;}
+if(!ok.length){$('mergeStatus').innerHTML='<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> PDF file chuno — ye file PDF nahi hai.';$('mergeStatus').className='status err';return;}
 ok.forEach(f=>mergeFiles.push(f));renderMerge();
-$('mergeStatus').textContent='✅ '+ok.length+' PDF select ho gayi — total '+mergeFiles.length+' file(s).';$('mergeStatus').className='status ok';});
+$('mergeStatus').innerHTML='<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg> '+ok.length+' PDF select ho gayi — total '+mergeFiles.length+' file(s).';$('mergeStatus').className='status ok';});
 function renderMerge(){const box=$('mergeList');box.innerHTML='';
 mergeFiles.forEach((f,i)=>{const d=document.createElement('div');d.className='mergeitem';
 d.innerHTML='<b>'+(i+1)+'. '+f.name+'</b>';
@@ -865,7 +916,7 @@ try{const{PDFDocument}=PDFLib;const out=await PDFDocument.create();let pages=0;
 for(const f of mergeFiles){const doc=await PDFDocument.load(new Uint8Array(await readBytes(f)),{ignoreEncryption:true});
 (await out.copyPages(doc,doc.getPageIndices())).forEach(p=>{out.addPage(p);pages++;});}
 download(await out.save(),'GBC-Label-Studio-Merged.pdf');reportUsage(pages,'merge');
-$('mergeStatus').textContent='✅ '+mergeFiles.length+' file(s), '+pages+' page(s) merge hokar download ho gaye.';$('mergeStatus').className='status ok';
+$('mergeStatus').innerHTML='<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg> '+mergeFiles.length+' file(s), '+pages+' page(s) merge hokar download ho gaye.';$('mergeStatus').className='status ok';
 }catch(e){$('mergeStatus').textContent='Error: '+e.message;$('mergeStatus').className='status err';}btn.disabled=false;};
 /* init */
 loadSettings();applyPreset();refreshStampPreview();startGreetingRotation();
