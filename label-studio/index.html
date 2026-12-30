@@ -121,6 +121,9 @@ footer h4{color:#fff;margin-bottom:12px}
 footer a{color:#9fd8e2}
 .copy{text-align:center;border-top:1px solid rgba(255,255,255,.16);margin-top:34px;padding-top:20px;font-size:13.5px;color:#9db9be}
 .hidden{display:none!important}
+.srfile{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.drop{position:relative}
+.droplabel{position:absolute;inset:0;cursor:pointer;z-index:2}
 .modal{position:fixed;inset:0;background:rgba(1,40,48,.62);z-index:100;display:flex;align-items:center;justify-content:center;padding:18px}
 .modalcard{background:#fff;border-radius:20px;max-width:460px;width:100%;padding:30px;max-height:92vh;overflow:auto}
 .modalcard h3{color:var(--deep);font-size:23px;margin-bottom:6px}
@@ -196,8 +199,8 @@ footer a{color:#9fd8e2}
 <div id="labelTool" class="toolgrid">
 <div class="panel">
 <h3>1️⃣ Label PDF Upload</h3>
-<div class="drop" id="drop"><div class="big">📥</div><b>PDF yahan drag-drop karo</b><p>ya click karke file chuno • Multi-page PDF chalega</p></div>
-<input type="file" id="fileIn" accept="application/pdf" class="hidden">
+<div class="drop" id="drop"><label class="droplabel" for="fileIn" aria-label="Label PDF chuno"></label><div class="big">📥</div><b>PDF yahan drag-drop karo</b><p>ya tap/click karke file chuno • Multi-page PDF chalega</p></div>
+<input type="file" id="fileIn" accept=".pdf,application/pdf" class="srfile">
 <div class="fileinfo" id="fileInfo"></div>
 
 <h3 style="margin-top:26px">2️⃣ Store Stamp Settings</h3>
@@ -253,8 +256,8 @@ footer a{color:#9fd8e2}
 
 <div id="mergeTool" class="panel hidden" style="max-width:760px;margin:0 auto">
 <h3>📄 Merge PDF — Kai PDFs ko ek banao</h3>
-<div class="drop" id="mergeDrop"><div class="big">📥</div><b>PDF files yahan drag-drop karo</b><p>ya click karke chuno • Ek se zyada files ek saath</p></div>
-<input type="file" id="mergeIn" accept="application/pdf" multiple class="hidden">
+<div class="drop" id="mergeDrop"><label class="droplabel" for="mergeIn" aria-label="PDF files chuno"></label><div class="big">📥</div><b>PDF files yahan drag-drop karo</b><p>ya tap/click karke chuno • Ek se zyada files ek saath</p></div>
+<input type="file" id="mergeIn" accept=".pdf,application/pdf" multiple class="srfile">
 <div id="mergeList"></div>
 <button class="btn big" id="mergeBtn" style="width:100%;margin-top:22px" disabled>⬇️ Merged PDF Download Karo</button>
 <div class="status" id="mergeStatus"></div>
@@ -326,7 +329,7 @@ if(pendingAction){const a=pendingAction;pendingAction=null;a();}
 }catch(e){$('regErr').textContent=e.message;}btn.disabled=false;};
 function reportUsage(labels,platform){const k=localStorage.getItem('gbcLabelUserKey');if(!k)return;
 fetch(API+'/label-studio/usage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userKey:k,labels,platform})}).catch(()=>{});}
-pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 const PRESETS={meesho:{l:3,r:97,t:1.5,b:47,label:'Meesho'},flipkart:{l:3,r:97,t:1.5,b:54,label:'Flipkart'},amazon:{l:4,r:96,t:2,b:46,label:'Amazon'}};
 let mp='meesho',fmt='thermal',stampSize='medium',payFilter='all',pdfBytes=null,pdfName='',pageCount=0,mergeFiles=[],pageMeta=[];
 document.querySelectorAll('#payFilter button').forEach(b=>b.onclick=()=>setSeg('payFilter',b.dataset.v,v=>payFilter=v));
@@ -362,7 +365,7 @@ async function refreshStampPreview(){const name=$('storeName').value.trim()||'YO
 ['optStamp','optQr','optGreet','optRotate','optStars'].forEach(id=>$(id).addEventListener('change',()=>{saveSettings();refreshStampPreview();}));
 QRCode.toCanvas($('heroQr'),'https://www.instagram.com/growthbyclick.co',{width:172,margin:1}).catch(()=>{});
 /* file handling */
-function setupDrop(dropId,inputId,handler){const d=$(dropId),inp=$(inputId);d.onclick=()=>inp.click();inp.onchange=()=>{if(inp.files.length)handler([...inp.files]);inp.value='';};['dragover','dragenter'].forEach(e=>d.addEventListener(e,ev=>{ev.preventDefault();d.classList.add('over');}));['dragleave','drop'].forEach(e=>d.addEventListener(e,ev=>{ev.preventDefault();d.classList.remove('over');}));d.addEventListener('drop',ev=>{const f=[...ev.dataTransfer.files].filter(x=>x.type==='application/pdf'||x.name.toLowerCase().endsWith('.pdf'));if(f.length)handler(f);});}
+function setupDrop(dropId,inputId,handler){const d=$(dropId),inp=$(inputId);if(!d.querySelector('label'))d.onclick=()=>inp.click();inp.onchange=()=>{if(inp.files.length)handler([...inp.files]);inp.value='';};['dragover','dragenter'].forEach(e=>d.addEventListener(e,ev=>{ev.preventDefault();d.classList.add('over');}));['dragleave','drop'].forEach(e=>d.addEventListener(e,ev=>{ev.preventDefault();d.classList.remove('over');}));d.addEventListener('drop',ev=>{const f=[...ev.dataTransfer.files].filter(x=>x.type==='application/pdf'||x.name.toLowerCase().endsWith('.pdf'));if(f.length)handler(f);});}
 setupDrop('drop','fileIn',async files=>{const f=files[0];pdfName=f.name;pdfBytes=new Uint8Array(await f.arrayBuffer());setStatus('PDF load ho raha hai…','');try{const doc=await pdfjsLib.getDocument({data:pdfBytes.slice()}).promise;pageCount=doc.numPages;$('fileInfo').textContent='✅ '+pdfName+' — '+pageCount+' page(s) / label(s)';const page=await doc.getPage(1);const vp=page.getViewport({scale:1.6});const cv=$('prevCanvas');cv.width=vp.width;cv.height=vp.height;await page.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;$('prevEmpty').classList.add('hidden');cv.classList.remove('hidden');positionCropBox();pageMeta=[];for(let i=1;i<=doc.numPages;i++)pageMeta.push(parseMeta(await pageText(await doc.getPage(i))));
 window._firstName=pageMeta[0]&&pageMeta[0].name;refreshStampPreview();$('processBtn').disabled=false;$('pickBtn').disabled=false;setStatus(pageCount+' label(s) ready hain. Settings check karke download karo.','ok');}catch(e){setStatus('PDF padh nahi paye: '+e.message,'err');}});
 async function pageText(page){const tc=await page.getTextContent();let lines={},out=[];tc.items.forEach(it=>{const y=Math.round(it.transform[5]);(lines[y]=lines[y]||[]).push(it.str);});Object.keys(lines).sort((a,b)=>b-a).forEach(y=>out.push(lines[y].join(' ')));return out.join('\n');}
