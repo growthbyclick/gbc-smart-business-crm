@@ -294,8 +294,8 @@ async function pgLabel(){
     '<div class="card kpi"><b>'+d.totalLabels+'</b><span>Labels processed</span></div></div>'+
     '<div class="grid g2" style="margin-top:16px"><div class="card"><h3 style="color:var(--navy);margin-bottom:10px">City-wise</h3>'+bars(d.byCity)+'</div>'+
     '<div class="card"><h3 style="color:var(--navy);margin-bottom:10px">Platform-wise</h3>'+bars(d.byPlatform)+'</div></div>'+
-    '<div class="card" style="margin-top:16px;overflow:auto"><table><tr><th>Naam</th><th>City</th><th>WhatsApp</th><th>Email</th><th>Platform</th><th>Store</th><th>Labels</th><th>Last Active</th></tr>'+
-    d.users.map(u=>'<tr><td><b>'+esc(u.name)+'</b></td><td>'+esc(u.city)+'</td><td><a href="https://wa.me/91'+esc(u.whatsapp)+'" target="_blank"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> '+esc(u.whatsapp)+'</a></td><td>'+esc(u.email||'-')+'</td><td>'+esc(u.platform||'-')+'</td><td>'+esc(u.storeName||'-')+'</td><td>'+u.labelsProcessed+'</td><td>'+new Date(u.lastActiveAt).toLocaleDateString('en-IN')+'</td></tr>').join('')+'</table></div>';
+    '<div class="card" style="margin-top:16px;overflow:auto"><table><tr><th>Naam</th><th>City</th><th>WhatsApp</th><th>Email</th><th>Platform</th><th>Store</th><th>Source</th><th>Labels</th><th>Last Active</th></tr>'+
+    d.users.map(u=>'<tr><td><b>'+esc(u.name)+'</b></td><td>'+esc(u.city)+'</td><td><a href="https://wa.me/91'+esc(u.whatsapp)+'" target="_blank"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> '+esc(u.whatsapp)+'</a></td><td>'+esc(u.email||'-')+'</td><td>'+esc(u.platform||'-')+'</td><td>'+esc(u.storeName||'-')+'</td><td><span class="badge">'+esc(u.source||'Label Cropper')+'</span></td><td>'+u.labelsProcessed+'</td><td>'+new Date(u.lastActiveAt).toLocaleDateString('en-IN')+'</td></tr>').join('')+'</table></div>';
   }catch(e){$('pageBody').innerHTML='<p class="err">'+esc(e.message)+'</p>';}
 }
 async function pgActivity(){
@@ -346,9 +346,21 @@ window.toggleCoupon=async(id,v)=>{await api(SA+'/coupons/'+id,{method:'PATCH',bo
 async function pgContact(){
   const d=await api('/label-studio/admin/users');
   const leads=d.contactLeads||[];
-  $('pageBody').innerHTML='<div class="card" style="overflow:auto"><h3 style="color:var(--navy);margin-bottom:12px"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg> Contact Form Leads ('+leads.length+')</h3>'+
-  (leads.length?'<table><tr><th>Naam</th><th>Topic</th><th>WhatsApp</th><th>City</th><th>Store</th><th>Message</th><th>Date</th></tr>'+
-  leads.map(l=>'<tr><td><b>'+esc(l.name)+'</b></td><td>'+esc(l.topic||'-')+'</td><td><a href="https://wa.me/91'+esc(l.whatsapp)+'" target="_blank"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> '+esc(l.whatsapp)+'</a></td><td>'+esc(l.city||'-')+'</td><td>'+esc(l.storeName||'-')+'</td><td>'+esc(l.message||'-')+'</td><td>'+new Date(l.createdAt).toLocaleDateString('en-IN')+'</td></tr>').join('')+'</table>':'<p class="mut">Abhi koi contact lead nahi hai.</p>')+'</div>';
+  const srcOf=l=>l.source||(l.topic==='Label Cropper'?'Label Cropper':'Contact Form');
+  const sources=[...new Set(leads.map(srcOf))];
+  window._contactLeads=leads;
+  $('pageBody').innerHTML='<div class="card" style="overflow:auto"><h3 style="color:var(--navy);margin-bottom:12px">Leads ('+leads.length+')</h3>'+
+  '<div style="display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap"><label class="f" style="margin:0">Source filter</label>'+
+  '<select id="leadSourceFilter" style="width:auto" onchange="renderContactLeads()"><option value="">Sab sources</option>'+
+  sources.map(x=>'<option>'+esc(x)+'</option>').join('')+'</select></div><div id="contactLeadList"></div></div>';
+  window.renderContactLeads=()=>{
+    const f=$('leadSourceFilter').value;
+    const rows=window._contactLeads.filter(l=>!f||srcOf(l)===f);
+    $('contactLeadList').innerHTML=rows.length?'<table><tr><th>Naam</th><th>Source</th><th>Topic / Marketplace</th><th>WhatsApp</th><th>Email</th><th>City</th><th>Store</th><th>Message</th><th>Date</th></tr>'+
+    rows.map(l=>'<tr><td><b>'+esc(l.name)+'</b></td><td><span class="badge">'+esc(srcOf(l))+'</span></td><td>'+esc(l.platforms||l.topic||'-')+'</td><td><a href="https://wa.me/91'+esc(l.whatsapp)+'" target="_blank">'+esc(l.whatsapp)+'</a></td><td>'+esc(l.email||'-')+'</td><td>'+esc(l.city||'-')+'</td><td>'+esc(l.storeName||'-')+'</td><td>'+esc(l.message||'-')+'</td><td>'+new Date(l.createdAt).toLocaleString('en-IN')+'</td></tr>').join('')+'</table>'
+    :'<p class="mut">Is source ki koi lead nahi hai.</p>';
+  };
+  renderContactLeads();
 }
 async function pgTickets(){
   const d=await api(SA+'/tickets');

@@ -228,7 +228,7 @@ footer{background:linear-gradient(170deg,#062a33,#0A1A2F);color:#c4d8de;padding:
 .modalcard h3{font-size:22px;font-weight:900;margin:14px 0 7px;line-height:1.3;padding-right:36px}
 .modalcard>p{color:var(--mut);font-size:14px;line-height:1.6}
 .modalclose{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:17px;font-weight:800}
-.regerr{color:var(--err);font-weight:700;font-size:13.5px;margin:12px 0;min-height:18px}
+.detailsbar{display:none;align-items:center;justify-content:center;gap:8px;margin-top:10px;font-size:12.5px;color:var(--mut)}.detailsbar.show{display:flex}.detailsbar button{background:none;border:0;color:var(--teal,#008A9E);font-weight:700;cursor:pointer;font-size:12.5px;padding:4px}.regerr{color:var(--err);font-weight:700;font-size:13.5px;margin:12px 0;min-height:18px}
 
 /* change10 refined scale */
 body{font-size:15px;line-height:1.55}
@@ -576,7 +576,7 @@ footer a, .foot a{padding:5px 0}
 <button class="fmtcard" data-v="a4"><span class="radio"></span><b>A4 Page</b><span class="sub">4 labels per sheet</span></button>
 </div>
 <button class="btn big" id="processBtn" style="margin-top:18px" disabled><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg> Download PDF</button>
-<div class="status" id="status">No PDF selected.</div>
+<div class="detailsbar" id="detailsBar"></div><div class="status" id="status">No PDF selected.</div>
 <div class="warnbox" id="warnBox">
 <div class="wrow"><b>Invoice is mandatory.</b> Shipping without it can lead to a Meesho penalty — check <b>Payments › Compensation &amp; Recoveries</b>.</div>
 <div class="wrow"><div style="flex:1"><b>Download without invoice</b><small>Labels only, no invoice pages. Not recommended.</small></div><label class="sw"><input type="checkbox" id="optNoInvoice"><i></i></label></div>
@@ -602,7 +602,7 @@ footer a, .foot a{padding:5px 0}
 </div>
 <div class="block">
 <button class="btn big" id="mergeBtn" disabled><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg> Merge &amp; Download</button>
-<div class="status" id="mergeStatus">No PDF selected.</div>
+<div class="detailsbar" id="detailsBarMerge"></div><div class="status" id="mergeStatus">No PDF selected.</div>
 <p class="note">Files browser me hi merge hoti hain — server par upload nahi hoti.</p>
 </div>
 </div>
@@ -667,17 +667,17 @@ footer a, .foot a{padding:5px 0}
 </div></div>
 <div class="modal hidden" id="regModal"><div class="modalcard">
 <button class="modalclose" id="regClose" aria-label="Band karo">×</button>
-<span class="pill">FREE TRIAL REGISTRATION</span>
-<h3>Ek baar register karo, phir unlimited free use karo</h3>
-<p>Details sirf Growth By Click ke paas jayengi taaki hum updates aur seller offers bhej saken. Aapki label PDF kabhi upload nahi hoti.</p>
-<label class="f">Aapka Naam *</label><input type="text" id="regName" placeholder="e.g. Rahul Sharma" autocomplete="name">
-<label class="f">City *</label><input type="text" id="regCity" placeholder="e.g. Indore" autocomplete="address-level2">
-<label class="f">WhatsApp Number *</label><input type="tel" id="regWa" placeholder="10-digit mobile number" maxlength="13" inputmode="numeric" autocomplete="tel">
-<label class="f">Email</label><input type="email" id="regEmail" placeholder="you@example.com" autocomplete="email">
-<label class="f">Platform</label><select id="regPlatform"><option>Meesho</option><option>Flipkart</option><option>Amazon</option><option>Multiple</option></select>
-<label class="f">Store / Account Naam</label><input type="text" id="regStore" placeholder="e.g. Sharma Fashion Hub">
+<span class="pill">SELLER DETAILS</span>
+<h3>Download se pehle apni details bharo</h3>
+<p>Ek baar details bhar do — is device par yaad rahengi, dobara nahi mangenge. Details sirf Growth By Click ke paas jayengi. Aapki label PDF kabhi upload nahi hoti.</p>
+<label class="f">Full Name *</label><input type="text" id="regName" placeholder="e.g. Rahul Sharma" autocomplete="name">
+<label class="f">Store / Brand Name *</label><input type="text" id="regStore" placeholder="e.g. Sharma Fashion Hub" autocomplete="organization">
+<label class="f">WhatsApp Number *</label><div style="display:flex;gap:8px;align-items:stretch"><span style="display:flex;align-items:center;padding:0 12px;border:1px solid var(--line,#d7e0e6);border-radius:10px;font-weight:700;background:var(--bg,#F7F9FC)">+91</span><input type="tel" id="regWa" placeholder="10-digit mobile number" maxlength="13" inputmode="numeric" autocomplete="tel" style="flex:1"></div>
+<label class="f">Email <span style="color:var(--mut);font-weight:600">(optional)</span></label><input type="email" id="regEmail" placeholder="you@example.com" autocomplete="email">
+<label class="f">Marketplace</label><input type="text" id="regPlatform" readonly>
+<label class="f">City <span style="color:var(--mut);font-weight:600">(optional)</span></label><input type="text" id="regCity" placeholder="e.g. Indore" autocomplete="address-level2">
 <div class="regerr" id="regErr"></div>
-<button class="btn big" id="regBtn">Register Karke Free Download Karo</button>
+<button class="btn big" id="regBtn">Save &amp; Download</button>
 <p style="text-align:center;margin-top:12px;font-size:12.5px;color:var(--mut)">Koi payment nahi, koi marketplace password nahi manga jayega.</p>
 </div></div>
 <script>
@@ -691,24 +691,53 @@ $('burgerBtn').onclick=()=>{drawer.classList.add('open');document.body.style.ove
 $('drawerScrim').onclick=closeDrawer;$('drawerClose').onclick=closeDrawer;
 drawer.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeDrawer));
 $('loginBtn').onclick=()=>{location.href='app.html';};
-/* registration (before first download) */
-function isRegistered(){try{return !!localStorage.getItem('gbcLabelUserKey')||!!localStorage.getItem('gbcSellerToken');}catch(e){return false;}}
-let pendingAction=null;
-function requireRegistration(action){if(isRegistered()){action();return;}pendingAction=action;$('regModal').classList.remove('hidden');document.body.style.overflow='hidden';}
+/* seller details before download (data collect, yaad rakho device par) */
+function savedDetails(){try{const d=JSON.parse(localStorage.getItem('gbcLabelSellerDetails')||'null');
+if(d&&d.name&&d.storeName&&/^\d{10}$/.test(d.whatsapp||''))return d;
+const u=JSON.parse(localStorage.getItem('gbcLabelUser')||'null');
+if(u&&u.name&&(u.storeName||u.store_name)&&u.whatsapp)return{name:u.name,storeName:u.storeName||u.store_name,whatsapp:String(u.whatsapp).slice(-10),email:u.email||'',city:u.city||'',platform:u.platform||''};
+}catch(e){}return null;}
+function isRegistered(){return !!savedDetails();}
+let pendingAction=null,pendingPlatform='';
+function renderDetailsBar(){const d=savedDetails();
+['detailsBar','detailsBarMerge'].forEach(id=>{const el=$(id);if(!el)return;
+if(d){el.innerHTML='Details: <b>'+d.name.replace(/</g,'&lt;')+'</b> <button type="button" data-change-details>Change</button>';el.classList.add('show');}
+else{el.innerHTML='';el.classList.remove('show');}});
+document.querySelectorAll('[data-change-details]').forEach(b=>b.onclick=()=>openDetails(null));}
+function openDetails(action){pendingAction=action||null;
+const d=savedDetails()||{};
+$('regName').value=d.name||'';$('regStore').value=d.storeName||$('storeName').value.trim()||'';
+$('regWa').value=d.whatsapp||'';$('regEmail').value=d.email||'';$('regCity').value=d.city||'';
+$('regPlatform').value=pendingPlatform||d.platform||'Meesho';
+$('regErr').textContent='';
+$('regBtn').textContent=pendingAction?'Save & Download':'Save Details';
+$('regModal').classList.remove('hidden');document.body.style.overflow='hidden';}
+function requireRegistration(action,platform){pendingPlatform=platform||'Meesho';
+if(isRegistered()){action();return;}openDetails(action);}
 function closeReg(){$('regModal').classList.add('hidden');document.body.style.overflow='';}
-$('regClose').onclick=closeReg;
-$('regModal').addEventListener('click',e=>{if(e.target===$('regModal'))closeReg();});
+$('regClose').onclick=()=>{pendingAction=null;closeReg();};
+$('regModal').addEventListener('click',e=>{if(e.target===$('regModal')){pendingAction=null;closeReg();}});
 $('regBtn').onclick=async()=>{const btn=$('regBtn');
-const body={name:$('regName').value.trim(),city:$('regCity').value.trim(),whatsapp:$('regWa').value.replace(/\D/g,'').slice(-10),email:$('regEmail').value.trim(),platform:$('regPlatform').value,storeName:$('regStore').value.trim()};
-if(!body.name||!body.city||body.whatsapp.length!==10){$('regErr').textContent='Naam, City aur sahi 10-digit WhatsApp number bharo.';return;}
-btn.disabled=true;btn.textContent='Register ho raha hai…';$('regErr').textContent='';
+const wa=$('regWa').value.replace(/\D/g,'').replace(/^91(?=\d{10}$)/,'');
+const body={name:$('regName').value.trim(),storeName:$('regStore').value.trim(),whatsapp:wa,
+email:$('regEmail').value.trim(),city:$('regCity').value.trim(),
+platform:$('regPlatform').value.trim()||pendingPlatform||'Meesho',source:'Label Cropper'};
+if(!body.name){$('regErr').textContent='Full name bharo.';$('regName').focus();return;}
+if(!body.storeName){$('regErr').textContent='Store / Brand name bharo.';$('regStore').focus();return;}
+if(!/^[6-9]\d{9}$/.test(body.whatsapp)){$('regErr').textContent='Sahi 10-digit WhatsApp number bharo (+91 ke bina).';$('regWa').focus();return;}
+if(body.email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(body.email)){$('regErr').textContent='Email sahi nahi lag raha — theek karo ya khali chhod do.';$('regEmail').focus();return;}
+btn.disabled=true;btn.textContent='Save ho raha hai…';$('regErr').textContent='';
 try{const r=await fetch(API+'/label-studio/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Registration fail ho gaya, dobara try karo');
-try{localStorage.setItem('gbcLabelUserKey',j.userKey);localStorage.setItem('gbcLabelUser',JSON.stringify(j.user));}catch(e){}
+const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Details save nahi hui, dobara try karo');
+try{localStorage.setItem('gbcLabelUserKey',j.userKey);localStorage.setItem('gbcLabelUser',JSON.stringify(j.user));
+localStorage.setItem('gbcLabelSellerDetails',JSON.stringify(body));}catch(e){}
 if(body.storeName&&!$('storeName').value){$('storeName').value=body.storeName;saveSettings();refreshStampPreview();}
-closeReg();setStatus('Welcome '+body.name.split(' ')[0]+'! Free trial active hai — download shuru ho raha hai.','ok');
+renderDetailsBar();closeReg();
+setStatus('Details save ho gayi, '+body.name.split(' ')[0]+'! Download shuru ho raha hai.','ok');
 if(pendingAction){const a=pendingAction;pendingAction=null;a();}
-}catch(e){$('regErr').textContent=e.message;}btn.disabled=false;btn.textContent='Register Karke Free Download Karo';};
+}catch(e){$('regErr').textContent=e.message;}
+btn.disabled=false;btn.textContent=pendingAction?'Save & Download':'Save Details';};
+renderDetailsBar();
 function reportUsage(labels,platform){try{const st=localStorage.getItem('gbcSellerToken');
 if(st)fetch(API+'/sellerhub/usage',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+st},body:JSON.stringify({tool:'label-cropper',units:labels,marketplace:platform})}).catch(()=>{});
 const k=localStorage.getItem('gbcLabelUserKey');if(!k||k==='sellerhub')return;
@@ -890,7 +919,7 @@ if(autoStore){const inp=$('storeName');
 if(!inp.value.trim()||inp.dataset.auto==='1'){inp.value=autoStore;inp.dataset.auto='1';}
 const hint=$('storeAutoHint');hint.textContent='Label se auto-detect: '+autoStore+' — badalna ho to upar edit kar do.';
 hint.classList.add('show');saveSettings();refreshStampPreview();}
-setStatus('PDF loaded: '+pageCount+' label(s)'+(autoStore?' · Store: '+autoStore:'')+(window._firstName?' · Customer: '+window._firstName:'')+'. Ab Download PDF dabao — file auto-download ho jayegi.','ok');
+setStatus('PDF loaded: '+pageCount+' label(s)'+(autoStore?' · Store: '+autoStore:'')+(window._firstName?' · Customer: '+window._firstName:'')+'. Ab Download PDF dabao — details ke baad file download ho jayegi.','ok');
 requestAnimationFrame(positionCropBox);
 }catch(e){/* preview optional, download phir bhi chalega */}}
 /* position-aware text: pdf.js items ko line (y) + column segment (x gap) me todo,
@@ -1003,7 +1032,7 @@ const ft='Follow Us on '+ctx.mpLabel;let fs=7.5;while(ctx.bold.widthOfTextAtSize
 page.drawText(ft,{x:qx+(qrW-ctx.bold.widthOfTextAtSize(ft,fs))/2,y:qy-12.5,size:fs,font:ctx.bold,color:rgb(1,1,1)});}
 }
 /* process labels */
-$('processBtn').onclick=()=>requireRegistration(processLabels);
+$('processBtn').onclick=()=>requireRegistration(processLabels,PRESETS[mp].label);
 async function processLabels(){if(!pdfBytes){setStatus('Pehle label PDF select karo.','err');return;}
 const btn=$('processBtn');btn.disabled=true;btn.textContent='Process ho raha hai…';setStatus('Labels process ho rahe hain…','');
 try{if(!window.PDFLib)throw new Error('Tool load nahi hua. Page refresh karke dobara try karo.');
@@ -1072,7 +1101,7 @@ const b=document.createElement('b');b.textContent=(i+1)+'. '+f.name;d.appendChil
 ['↓',()=>{if(i<mergeFiles.length-1){[mergeFiles[i+1],mergeFiles[i]]=[mergeFiles[i],mergeFiles[i+1]];renderMerge();}}],
 ['×',()=>{mergeFiles.splice(i,1);renderMerge();}]].forEach(([t,fn])=>{const btn=document.createElement('button');btn.textContent=t;btn.onclick=fn;d.appendChild(btn);});
 box.appendChild(d);});$('mergeBtn').disabled=mergeFiles.length<1;}
-$('mergeBtn').onclick=()=>requireRegistration(mergePdfs);
+$('mergeBtn').onclick=()=>requireRegistration(mergePdfs,'Multiple');
 async function mergePdfs(){const btn=$('mergeBtn');btn.disabled=true;btn.textContent='Merge ho raha hai…';setMergeStatus('Merge ho raha hai…','');
 try{if(!window.PDFLib)throw new Error('Tool load nahi hua. Page refresh karo.');
 const{PDFDocument}=PDFLib;const out=await PDFDocument.create();let pages=0;
