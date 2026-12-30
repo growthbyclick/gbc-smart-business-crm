@@ -124,7 +124,29 @@ html,body{overflow-x:clip}
 header .wrap.nav{padding-left:20px!important;padding-right:20px!important;margin-left:auto!important;margin-right:auto!important}
 @media(max-width:640px){.gbc-logo-img{width:42px;height:42px}header .wrap.nav{padding-left:20px!important;padding-right:20px!important}}
 </style>
-</head><body>
+<style id="qa24">
+/* qa24 final polish */
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{overflow-x:hidden}
+img{max-width:100%}
+.wafloat{color:#fff!important}
+.wafloat svg{color:#fff!important;stroke:#fff}
+footer a, .foot a{padding:5px 0}
+.navlinks a{padding:8px 2px}
+@media(min-width:1024px){
+  #loginBtn{display:none!important}
+  .navlinks{margin-left:auto}
+}
+@media(max-width:1023px){
+  .navlinks{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1!important;transform:none!important;transition:none!important}
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+:focus-visible{outline:3px solid rgba(0,138,158,.55);outline-offset:2px}
+</style></head><body>
 
 <div id="authView" class="authwrap"><div class="authcard">
 <div class="glogo adminlogo" role="img" aria-label="Growth By Click logo"></div><h2 style="color:var(--navy)"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> GBC SellerHub<br>Super Admin</h2>
@@ -399,4 +421,26 @@ window.addGReview=async()=>{try{await api(SA+'/google-reviews',{method:'POST',bo
 window.delGReview=async id=>{if(!confirm('Ye review website se hat jayega. Pakka?'))return;await api(SA+'/google-reviews/'+id,{method:'DELETE'});render();};
 
 if(token){api('/auth/me').then(j=>{if(j.user.role==='admin')enter();else logout();}).catch(()=>{});}
-</script></body></html>
+</script>
+<script>
+/* qa24: drawer escape + reveal safety */
+(function(){
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape')return;
+    var c=document.getElementById('drawerClose');
+    var d=document.getElementById('drawer');
+    if(c&&d&&d.classList.contains('open'))c.click();
+    document.querySelectorAll('.modal.open,[class*="modal"].open').forEach(function(m){m.classList.remove('open')});
+  });
+  /* reveal safety: anything still hidden after scroll settle becomes visible */
+  function sweep(){
+    document.querySelectorAll('.reveal:not(.in)').forEach(function(el){
+      var r=el.getBoundingClientRect();
+      if(r.top<innerHeight*1.15&&r.bottom>-100)el.classList.add('in');
+    });
+  }
+  addEventListener('scroll',function(){requestAnimationFrame(sweep)},{passive:true});
+  setTimeout(sweep,900);setTimeout(sweep,2200);
+})();
+</script>
+</body></html>

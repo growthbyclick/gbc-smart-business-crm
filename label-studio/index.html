@@ -958,7 +958,33 @@ footer{padding:40px 0 26px}
 @media(max-width:520px){#gst{padding-top:40px}.gstcheck{grid-template-columns:1fr}.gstprice b{font-size:25px}.gsttrack{padding:18px}.gstring{width:66px;height:66px}.gstring svg{width:66px;height:66px}}
 @media(prefers-reduced-motion:reduce){.gsttrack .fgc{stroke-dashoffset:0!important;transition:none!important}.gststeps li,.gstinbar{opacity:1!important;transform:none!important;transition:none!important}.gststeps .fill{height:calc(100% - 28px)!important;transition:none!important}.gststeps .tick{background:#0e8a5f!important;border-color:#0e8a5f!important}.gststeps .tick svg{opacity:1!important;transform:none!important}.gststamp{opacity:1!important;transform:rotate(-8deg)!important;animation:none!important}}
 </style>
-</head>
+<style id="qa24">
+/* qa24 final polish */
+@media(min-width:900px){
+  .hero .ctas,.heroctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+}
+
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{overflow-x:hidden}
+img{max-width:100%}
+.wafloat{color:#fff!important}
+.wafloat svg{color:#fff!important;stroke:#fff}
+footer a, .foot a{padding:5px 0}
+.navlinks a{padding:8px 2px}
+@media(min-width:1024px){
+  #loginBtn{display:none!important}
+  .navlinks{margin-left:auto}
+}
+@media(max-width:1023px){
+  .navlinks{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1!important;transform:none!important;transition:none!important}
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+:focus-visible{outline:3px solid rgba(0,138,158,.55);outline-offset:2px}
+</style></head>
 <body>
 <div class="trialbar"><b>FREE TRIAL LIVE</b> — Label Cropper abhi sab sellers ke liye bilkul free hai</div>
 <header id="hdr"><div class="wrap nav">
@@ -1526,6 +1552,28 @@ fetch(API+'/sellerhub/google-reviews').then(function(r){return r.json();}).then(
  ['touchstart','pointerdown'].forEach(function(ev){mq.addEventListener(ev,function(){mq.classList.add('paused');},{passive:true});});
  ['touchend','touchcancel','pointerup','pointerleave','pointercancel'].forEach(function(ev){mq.addEventListener(ev,function(){mq.classList.remove('paused');},{passive:true});});
 }).catch(function(){emptyState('');});
+})();
+</script>
+
+<script>
+/* qa24: drawer escape + reveal safety */
+(function(){
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape')return;
+    var c=document.getElementById('drawerClose');
+    var d=document.getElementById('drawer');
+    if(c&&d&&d.classList.contains('open'))c.click();
+    document.querySelectorAll('.modal.open,[class*="modal"].open').forEach(function(m){m.classList.remove('open')});
+  });
+  /* reveal safety: anything still hidden after scroll settle becomes visible */
+  function sweep(){
+    document.querySelectorAll('.reveal:not(.in)').forEach(function(el){
+      var r=el.getBoundingClientRect();
+      if(r.top<innerHeight*1.15&&r.bottom>-100)el.classList.add('in');
+    });
+  }
+  addEventListener('scroll',function(){requestAnimationFrame(sweep)},{passive:true});
+  setTimeout(sweep,900);setTimeout(sweep,2200);
 })();
 </script>
 </body>

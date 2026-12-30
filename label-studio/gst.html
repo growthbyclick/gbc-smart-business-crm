@@ -789,7 +789,32 @@ footer{padding:40px 0 26px}
 @media(max-width:560px){.gpfeat{grid-template-columns:1fr 1fr;gap:18px}.gpwhygrid{gap:22px 18px}.gpcert{width:230px;right:-70px;opacity:.35}.gpfee .amt{font-size:38px}}
 </style>
 <style>.reveal{opacity:1!important;transform:none!important}main,body{opacity:1!important;visibility:visible!important}</style>
-</head>
+<style id="qa24">
+/* qa24 final polish */
+.gpdocs .sec,.gpdocs .sub{text-align:left!important}
+.gpapply .sec,.gpapply .sub{text-align:left!important}
+
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{overflow-x:hidden}
+img{max-width:100%}
+.wafloat{color:#fff!important}
+.wafloat svg{color:#fff!important;stroke:#fff}
+footer a, .foot a{padding:5px 0}
+.navlinks a{padding:8px 2px}
+@media(min-width:1024px){
+  #loginBtn{display:none!important}
+  .navlinks{margin-left:auto}
+}
+@media(max-width:1023px){
+  .navlinks{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1!important;transform:none!important;transition:none!important}
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+:focus-visible{outline:3px solid rgba(0,138,158,.55);outline-offset:2px}
+</style></head>
 <body>
 <div class="trialbar"><b>FREE TRIAL LIVE</b> — Label Cropper abhi sab sellers ke liye bilkul free hai</div>
 <header id="hdr"><div class="wrap nav">
@@ -983,6 +1008,28 @@ $('gBtn').onclick=()=>{
  window.open('https://wa.me/919977077027?text='+encodeURIComponent(lines.join('\n')),'_blank');
  $('gErr').style.color='var(--ok)';$('gErr').textContent='Details save ho gayi aur WhatsApp khul gaya hai — wahan Send dabao.';
 };
+</script>
+
+<script>
+/* qa24: drawer escape + reveal safety */
+(function(){
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape')return;
+    var c=document.getElementById('drawerClose');
+    var d=document.getElementById('drawer');
+    if(c&&d&&d.classList.contains('open'))c.click();
+    document.querySelectorAll('.modal.open,[class*="modal"].open').forEach(function(m){m.classList.remove('open')});
+  });
+  /* reveal safety: anything still hidden after scroll settle becomes visible */
+  function sweep(){
+    document.querySelectorAll('.reveal:not(.in)').forEach(function(el){
+      var r=el.getBoundingClientRect();
+      if(r.top<innerHeight*1.15&&r.bottom>-100)el.classList.add('in');
+    });
+  }
+  addEventListener('scroll',function(){requestAnimationFrame(sweep)},{passive:true});
+  setTimeout(sweep,900);setTimeout(sweep,2200);
+})();
 </script>
 </body>
 </html>
