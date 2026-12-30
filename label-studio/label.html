@@ -319,12 +319,79 @@ footer{padding:36px 0 24px}.fbrand{gap:11px}.fbrand .glogo{width:44px;height:44p
 .upstate .fmeta2{color:var(--mut);font-size:13.5px;margin:6px 0 16px}
 .changepill{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 20px;font-weight:800;font-size:14px;color:var(--ink);cursor:pointer}
 .prevtoggle{display:block;margin:12px auto 0;background:none;border:none;color:var(--teal);font-weight:800;font-size:13.5px;cursor:pointer;font-family:inherit}
+
+/* change12: home-identical header/drawer, desktop two-column, mobile refined */
+header{background:rgba(255,255,255,.96);backdrop-filter:blur(8px) saturate(1.1);-webkit-backdrop-filter:blur(8px) saturate(1.1);transform:translateZ(0);transition:box-shadow .25s ease}
+header.scrolled{box-shadow:0 6px 20px rgba(10,26,47,.10)}
+.nav{height:60px;gap:11px}
+.glogo{width:42px;height:42px}
+.brand b{font-size:17.5px;color:#0A1A2F}
+.iconbtn{width:41px;height:41px;border-radius:50%;box-shadow:0 6px 18px rgba(10,26,47,.08);border-color:#e3ebf1;color:var(--deep)}
+.iconbtn.burger{border-radius:13px}
+.navlinks{display:none}
+.drawer{pointer-events:none;visibility:visible}
+.drawer.open{pointer-events:auto}
+.drawer .scrim{background:rgba(1,40,48,.55);transition:opacity .3s}
+.drawer .sheet{width:min(340px,88vw);background:#F7F5EF;border-radius:0;padding:20px;box-shadow:-20px 0 50px rgba(0,0,0,.25);transition:transform .38s cubic-bezier(.22,1,.36,1)}
+.mlink{display:flex;justify-content:space-between;align-items:center;padding:14px 6px;border-bottom:1px solid var(--line);color:var(--deep);font-weight:700;font-size:15.5px}
+.toolcard-mini{background:linear-gradient(140deg,var(--deep),#00697a);color:#fff;border-radius:18px;padding:18px;margin:18px 0}
+.toolcard-mini p{font-size:13px;opacity:.88;margin:6px 0 13px;line-height:1.55}
+.toolcard-mini .btn{background:#fff;color:var(--deep);box-shadow:none;padding:10px 18px;font-size:13.5px}
+.ic-svg{width:20px;height:20px;flex:none}
+.drivebtn{display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:10px 20px;font-weight:800;font-size:13.5px;color:var(--ink);position:relative;z-index:3}
+.drivebtn:active{transform:scale(.98)}
+.autohint{display:none;font-size:12px;color:var(--ok);font-weight:700;margin-top:7px;line-height:1.5}
+.autohint.show{display:block}
+.prevwrap{max-height:none}
+.prevwrap canvas{width:100%;height:auto;display:block}
+/* desktop */
+@media(min-width:1024px){
+ .wrap{max-width:1160px;padding:0 20px}
+ .navlinks{margin-left:auto;display:flex;gap:24px;align-items:center;font-weight:600;font-size:15px}
+ .navlinks a{color:var(--deep)}
+ .hbtns{display:none}
+ main{padding:22px 0 10px}
+ .toolhead h1{font-size:30px}
+ .tabs{max-width:640px}
+ .toolbody{display:grid;grid-template-columns:1.04fr .96fr;gap:20px 24px;padding:22px;align-items:start}
+ .toolbody>.block{margin-top:0;min-width:0}
+ #labelCard .toolbody>.block:nth-child(1){grid-column:1;grid-row:1}
+ #stampSec{grid-column:2;grid-row:1/span 3}
+ #labelCard .toolbody>.block:nth-child(3){grid-column:1;grid-row:2}
+ #labelCard .toolbody>.block:nth-child(4){grid-column:1;grid-row:3}
+ #mergeCard .toolbody{display:block;max-width:760px;margin:0 auto}
+ .sooncard,.privcard{max-width:none}
+ .fcols{grid-template-columns:1fr 1fr 1fr}
+}
+/* mobile classic refined */
+@media(max-width:640px){
+ body{font-size:14.5px}
+ .wrap{padding:0 14px}
+ .nav{height:56px}.glogo{width:38px;height:38px}.brand b{font-size:16.5px}
+ .iconbtn{width:39px;height:39px}
+ .toolhead h1{font-size:21px}
+ .tab{font-size:12px;padding:9px 2px}
+ .toolbanner{padding:12px 14px}.toolbanner h2{font-size:15.5px}.toolbanner p{font-size:11.5px}
+ .mpicon{width:42px;height:42px}.mpicon .mpic{width:30px;height:30px;font-size:15px}
+ .toolbody{padding:14px}
+ .drop{padding:20px 12px 16px}.cloud{width:50px;height:50px}.drop b{font-size:15.5px}
+ .upstate .docic{width:54px;height:54px;margin-bottom:12px}
+ .stampprev{padding:11px;gap:9px}.qrbox{width:92px}.stampprev h4{font-size:14px}
+ .stampprev .greet{font-size:12px}.stampprev .scan{font-size:11px}
+ .switchrow{font-size:13.5px;padding:10px 12px}
+ .btn.big{padding:13px;font-size:14.5px}
+}
 </style>
 </head>
 <body>
 <header id="hdr"><div class="wrap nav">
 <img class="glogo" src="data:image/png;base64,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" alt="Growth By Click logo">
 <div class="brand"><b>GBC <span class="teal">SellerHub</span></b><span>E-COMMERCE SOLUTIONS</span></div>
+<nav class="navlinks">
+<a href="index.html#alltools">All Tools</a><a href="label.html">Label Crop</a><a href="index.html#sh-pricing">Pricing</a><a href="index.html#management">Management</a><a href="index.html#contact">Contact</a>
+<a class="btn ghost" href="app.html" style="padding:10px 19px">Login</a>
+<a class="btn" href="app.html#register" style="padding:10px 21px">Start Free</a>
+</nav>
 <div class="hbtns">
 <button class="iconbtn" id="loginBtn" aria-label="Login"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5M15 12H3"/></svg></button>
 <button class="iconbtn burger" id="burgerBtn" aria-label="Menu"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
@@ -333,16 +400,15 @@ footer{padding:36px 0 24px}.fbrand{gap:11px}.fbrand .glogo{width:44px;height:44p
 <div class="drawer" id="drawer"><div class="scrim" id="drawerScrim"></div><div class="sheet">
 <div class="dhead"><img class="glogo" src="data:image/png;base64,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" alt="Growth By Click logo"><div class="brand"><b>GBC <span class="teal">SellerHub</span></b><span>E-COMMERCE SOLUTIONS</span></div>
 <button class="iconbtn" id="drawerClose" style="margin-left:auto" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
-<div class="dgrid">
-<a href="index.html#top">Home <span class="chev">›</span></a>
-<a href="index.html#management">Management <span class="chev">›</span></a>
-<a href="index.html#gst">Get GST <span class="chev">›</span></a>
-<a href="index.html#pricing">Pricing <span class="chev">›</span></a>
-<a href="index.html#about">About <span class="chev">›</span></a>
-<a href="index.html#contact">Contact <span class="chev">›</span></a>
-<a href="label.html" style="grid-column:1/-1">Label Crop <span class="freebadge">FREE</span></a>
-</div>
-<a class="btn dcta" href="index.html">Back to Home</a>
+<a class="mlink" href="index.html#top">Home <span>›</span></a>
+<a class="mlink" href="index.html#management">Management <span>›</span></a>
+<a class="mlink" href="index.html#gst">Get GST <span>›</span></a>
+<a class="mlink" href="index.html#pricing">Pricing <span>›</span></a>
+<a class="mlink" href="index.html#about">About <span>›</span></a>
+<a class="mlink" href="index.html#contact">Contact <span>›</span></a>
+<a class="mlink" href="label.html">Label Crop <span class="freebadge">FREE</span></a>
+<div class="toolcard-mini"><b>Seller Tools</b><p>Label cropper, store stamp, QR greeting — sab free trial me.</p><a class="btn" href="label.html">Tool Kholo →</a></div>
+<a class="btn big" href="index.html#contact">Grow With Us</a>
 <a class="dwapp" href="https://wa.me/919977077027?text=Namaste%2C%20mujhe%20Growth%20By%20Click%20ki%20details%20chahiye" target="_blank"><span class="dot"></span> WhatsApp par chat karo</a>
 </div></div>
 
@@ -368,7 +434,7 @@ footer{padding:36px 0 24px}.fbrand{gap:11px}.fbrand .glogo{width:44px;height:44p
 <div class="emptystate"><div class="cloud"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 .4-9A7 7 0 0 0 4.3 12 4 4 0 0 0 7 19z"/><path d="M12 12v7M8.8 15.8 12 12.6l3.2 3.2"/></svg></div>
 <b id="dropTitle">Drop your Meesho label PDF</b>
 <p id="dropSub">The A4 label PDF from Meesho · barcodes stay sharp</p>
-<span class="btn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> Choose PDF</span></div>
+<span class="btn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> Choose PDF</span><br><button type="button" class="drivebtn" id="driveBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8.5 3h7L21 12.5 17.5 20h-11L3 12.5z"/><path d="M8.5 3 12 12.5 15.5 3M3 12.5h18"/></svg> Google Drive se lo</button></div>
 <div class="upstate"><div class="docic" id="upIcon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></div>
 <div class="fname" id="upName"></div><div class="fmeta2" id="upMeta"></div>
 <label class="changepill" for="fileIn">&times; Change PDF</label></div></div>
@@ -385,8 +451,9 @@ footer{padding:36px 0 24px}.fbrand{gap:11px}.fbrand .glogo{width:44px;height:44p
 <div class="seclabel"><h3>STORE STAMP</h3><span>Saved on this device</span></div>
 <div class="innercard">
 <div class="switchrow"><span>Store name + QR code</span><label class="sw"><input type="checkbox" id="optStamp" checked><i></i></label></div>
-<label class="f">Store ka Naam</label>
-<input type="text" id="storeName" placeholder="e.g. Sharma Fashion Hub" maxlength="40" autocomplete="organization">
+<label class="f">Store ka Naam <span style="color:var(--mut);font-weight:600">(label se auto-detect hoga)</span></label>
+<input type="text" id="storeName" placeholder="PDF upload karte hi label se auto aa jayega" maxlength="40" autocomplete="organization">
+<div class="autohint" id="storeAutoHint"></div>
 <label class="f" id="storeLinkLabel">Your Meesho store link</label>
 <div class="linkrow"><div class="linkwrap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><input type="url" id="storeLink" placeholder="https://www.meesho.com/your-store" autocomplete="url"></div>
 <button class="pastebtn" id="pasteBtn" title="Paste karo" aria-label="Paste"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></button></div>
@@ -420,6 +487,7 @@ footer{padding:36px 0 24px}.fbrand{gap:11px}.fbrand .glogo{width:44px;height:44p
 <div class="switchrow"><span>SKU and Order Summary<small>Last me SKU-wise quantity summary page</small></span><label class="sw"><input type="checkbox" id="optSummaryPage"><i></i></label></div>
 <label class="f" style="margin-top:4px">Payment Filter</label>
 <div class="seg" id="payFilter"><button data-v="all" class="on">Sab</button><button data-v="cod">Sirf COD</button><button data-v="prepaid">Sirf Prepaid</button></div>
+<div class="switchrow"><span>Auto Crop (Recommended)<small>Label + invoice ka poora hissa khud detect hoga, kuch cut nahi hoga</small></span><label class="sw"><input type="checkbox" id="optAutoCrop" checked><i></i></label></div>
 <label class="f">Crop Adjust <span style="color:var(--mut);font-weight:600">(layout alag ho to hi badlo)</span></label>
 <div class="sliders">
 <div><label>Left <span id="vL"></span></label><input type="range" id="cropL" min="0" max="45" step="0.5"></div>
@@ -458,7 +526,7 @@ footer{padding:36px 0 24px}.fbrand{gap:11px}.fbrand .glogo{width:44px;height:44p
 <div class="drop" id="mergeDrop"><label class="droplabel" for="mergeIn" aria-label="PDF files chuno"></label>
 <div class="cloud"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 .4-9A7 7 0 0 0 4.3 12 4 4 0 0 0 7 19z"/><path d="M12 12v7M8.8 15.8 12 12.6l3.2 3.2"/></svg></div>
 <b>Drop your PDF files</b><p>Ek se zyada files ek saath · order badal sakte ho</p>
-<span class="btn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> Choose PDFs</span></div>
+<span class="btn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> Choose PDFs</span><br><button type="button" class="drivebtn" id="driveBtnMerge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8.5 3h7L21 12.5 17.5 20h-11L3 12.5z"/><path d="M8.5 3 12 12.5 15.5 3M3 12.5h18"/></svg> Google Drive se lo</button></div>
 <input type="file" id="mergeIn" accept="application/pdf,.pdf" multiple class="srfile">
 <div id="mergeList"></div>
 </div>
@@ -479,7 +547,7 @@ footer{padding:36px 0 24px}.fbrand{gap:11px}.fbrand .glogo{width:44px;height:44p
 <div class="chips"><span>Meesho</span><span>Flipkart</span><span>Amazon</span></div></div></div></div>
 <div class="sooncard"><div class="srow">
 <div class="soonic" style="background:linear-gradient(140deg,#c2187a,#9F2089)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></div>
-<div><h3>Tax Wizard <span class="soonbadge">COMING SOON</span></h3>
+<div><h3>Tax GBC <span class="soonbadge">COMING SOON</span></h3>
 <p>Automates GST filing for e-commerce sellers: turns your marketplace reports into ready-to-file GST returns.</p>
 <div class="chips"><span>GSTR-1</span><span>GSTR-3B</span><span>TCS</span></div></div></div></div>
 
@@ -516,6 +584,17 @@ footer{padding:36px 0 24px}.fbrand{gap:11px}.fbrand .glogo{width:44px;height:44p
 
 <a class="wafloat" href="https://wa.me/919977077027?text=Namaste%2C%20mujhe%20Growth%20By%20Click%20ki%20details%20chahiye" target="_blank" aria-label="WhatsApp"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></a>
 
+<div class="modal hidden" id="driveModal"><div class="modalcard">
+<button class="modalclose" id="driveClose" aria-label="Band karo">×</button>
+<span class="pill">GOOGLE DRIVE</span>
+<h3>Drive se label PDF lo</h3>
+<p>Drive me file par <b>Share → Anyone with the link</b> karke link yahan paste karo. PDF seedha tool me aa jayegi — file hamare server par nahi jati.</p>
+<label class="f">Google Drive share link</label>
+<input type="url" id="driveLink" placeholder="https://drive.google.com/file/d/…/view">
+<div class="regerr" id="driveErr"></div>
+<button class="btn big" id="driveImportBtn">Drive se PDF Import Karo</button>
+<p style="text-align:center;margin-top:12px;font-size:12.5px;color:var(--mut)">Link kaam na kare to Drive se file download karke <b>Choose PDF</b> se select kar lo.</p>
+</div></div>
 <div class="modal hidden" id="regModal"><div class="modalcard">
 <button class="modalclose" id="regClose" aria-label="Band karo">×</button>
 <span class="pill">FREE TRIAL REGISTRATION</span>
@@ -578,7 +657,36 @@ function msgFor(i,name){return GREET_OPEN[i%4]+' '+(name||'Customer')+', '+MESSA
 function parseMeta(text){const sku=(text.match(/SKU\s*[:\-]?\s*([A-Za-z0-9_\-\/]+)/i)||[])[1]||'';
 const qty=parseInt((text.match(/Qty\s*[:\-]?\s*(\d+)/i)||[])[1]||'1');
 const cod=/\bCOD\b|cash on delivery/i.test(text);
-return{sku,qty,cod,name:extractName(text)};}
+return{sku,qty,cod,name:extractName(text),store:extractStore(text)};}
+function cleanStore(s){if(!s)return null;s=s.replace(/\s+/g,' ').replace(/[,;|]+$/,'').trim();
+s=s.split(/\s{2,}|\bGSTIN\b|\bGST\b/i)[0].trim();
+if(s.length<3||s.length>48)return null;
+if(/^(address|india|invoice|order|customer|ship|deliver)/i.test(s))return null;
+if(/^\d/.test(s))return null;
+return s.replace(/\b\w/g,c=>c.toUpperCase()).replace(/\b(Pvt|Ltd|LlP|LLP)\b/gi,m=>m.toUpperCase()==='LLP'?'LLP':m[0].toUpperCase()+m.slice(1).toLowerCase());}
+function extractStore(text){if(!text)return null;
+const pats=[/If undelivered,?\s*return to:?\s*\n\s*([^\n]+)/i,
+/Return Address:?\s*\n\s*([^\n]+)/i,
+/Return to:?\s*\n\s*([^\n]+)/i,
+/Sold by\s*[:\-]\s*([^\n,]+)/i,
+/Seller(?: Name)?\s*[:\-]\s*([^\n,]+)/i,
+/From\s*[:\-]\s*([^\n,]+)/i];
+for(const p of pats){const m=text.match(p);if(m){const v=cleanStore(m[1]);if(v)return v;}}return null;}
+/* content bounds: text items se label+invoice ka poora box auto-detect */
+function contentBounds(items,pw,ph){const its=items.filter(it=>it.str&&it.str.trim());
+if(its.length<5)return null;
+const rows=its.map(it=>({x:it.transform[4],y:it.transform[5],w:it.width||0,h:Math.abs(it.height)||Math.hypot(it.transform[2],it.transform[3])||10,str:it.str}));
+/* badi khaali jagah ke neeche wala footer/page-number ignore karo */
+const ys=[...new Set(rows.map(r=>Math.round(r.y)))].sort((a,b)=>b-a);
+let cutY=-Infinity;
+for(let i=0;i<ys.length-1;i++){if(ys[i]-ys[i+1]>110&&rows.filter(r=>r.y>=ys[i]).length>=10){cutY=ys[i]-4;break;}}
+const use=rows.filter(r=>r.y>=cutY);
+const minX=Math.min(...use.map(r=>r.x)),maxX=Math.max(...use.map(r=>r.x+r.w));
+const maxY=Math.max(...use.map(r=>r.y+r.h)),minY=Math.min(...use.map(r=>r.y));
+const tax=use.find(r=>/TAX INVOICE/i.test(r.str));
+return{left:Math.max(0,minX-16),right:Math.min(pw,maxX+26),
+top:Math.min(ph,maxY+18),bottom:Math.max(0,minY-22),
+taxY:tax?tax.y:null,pw,ph};}
 /* settings */
 const SKEY='gbcLabelStudioSettings';
 function saveSettings(){try{const old=JSON.parse(localStorage.getItem(SKEY)||'{}');
@@ -619,9 +727,16 @@ function syncCropLabels(){const c=cropVals();if($('optNoInvoice').checked&&mp!==
 function positionCropBox(){const cv=$('prevCanvas');if(!cv.width||$('prevWrap').classList.contains('hidden'))return;
 const wrap=$('prevWrap'),box=$('cropBox'),c=cropVals();const wr=wrap.getBoundingClientRect(),cr=cv.getBoundingClientRect();
 box.classList.remove('hidden');
+const b=pageMeta[0]&&pageMeta[0].bounds;
+if(b&&$('optAutoCrop').checked){
+box.style.left=(cr.left-wr.left+cr.width*b.left/b.pw)+'px';
+box.style.top=(cr.top-wr.top+cr.height*(1-b.top/b.ph))+'px';
+box.style.width=(cr.width*(b.right-b.left)/b.pw)+'px';
+box.style.height=(cr.height*(b.top-b.bottom)/b.ph)+'px';return;}
 box.style.left=(cr.left-wr.left+cr.width*c.l/100)+'px';box.style.top=(cr.top-wr.top+cr.height*c.t/100)+'px';
 box.style.width=(cr.width*(c.r-c.l)/100)+'px';box.style.height=(cr.height*(c.b-c.t)/100)+'px';}
 window.addEventListener('resize',positionCropBox);
+$('optAutoCrop').addEventListener('change',positionCropBox);
 /* options */
 $('optHead').onclick=()=>{const o=$('optCollapse');o.classList.toggle('open');$('optShowPill').textContent=o.classList.contains('open')?'Hide':'Show';};
 function updateOptSummary(){const on=[];if($('optSortSku').checked)on.push('SKU sort');if($('optSerial').checked)on.push('Serial');if($('optInvoice').checked)on.push('Invoice');if($('optSummaryPage').checked)on.push('Summary');
@@ -648,7 +763,8 @@ if(first&&demoIdx===0)el.textContent='"'+msgFor(0,first)+'"';
 else{const d=DEMO[demoIdx%DEMO.length];el.textContent='"'+msgFor(d[1],d[0])+'"';}
 demoIdx++;}
 function startGreetingRotation(){rotateGreeting();clearInterval(greetTimer);greetTimer=setInterval(rotateGreeting,2600);}
-['storeName','storeLink'].forEach(id=>$(id).addEventListener('input',()=>{saveSettings();refreshStampPreview();}));
+$('storeName').addEventListener('input',e=>{e.target.dataset.auto='';saveSettings();refreshStampPreview();});
+$('storeLink').addEventListener('input',()=>{saveSettings();refreshStampPreview();});
 ['optStamp','optGreet','optStars'].forEach(id=>$(id).addEventListener('change',()=>{saveSettings();refreshStampPreview();}));
 $('pasteBtn').onclick=async()=>{try{const t=await navigator.clipboard.readText();if(t){$('storeLink').value=t.trim();saveSettings();refreshStampPreview();}}catch(e){$('storeLink').focus();alert('Browser ne paste allow nahi kiya — link box me long-press karke Paste karo.');}};
 /* file handling */
@@ -676,17 +792,37 @@ $('upMeta').textContent=pageCount+' page'+(pageCount>1?'s':'')+' · ready to cro
 $('processBtn').disabled=false;
 setStatus('PDF loaded: '+pageCount+' label'+(pageCount>1?'s':'')+' from '+($('storeName').value.trim()||PRESETS[mp].label)+'. Ab Download PDF dabao.','ok');
 $('drop').scrollIntoView({behavior:'smooth',block:'center'});
-/* preview + customer name / SKU (best effort, fail ho to bhi download chalega) */
-if(window.pdfjsLib){try{
-const doc=await pdfjsLib.getDocument({data:pdfBytes.slice()}).promise;
-const page=await doc.getPage(1);const vp=page.getViewport({scale:1.6});const cv=$('prevCanvas');cv.width=vp.width;cv.height=vp.height;
-await page.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
-$('prevToggle').classList.remove('hidden');
-for(let i=1;i<=doc.numPages;i++)pageMeta.push(parseMeta(await pageText(await doc.getPage(i))));
-window._firstName=pageMeta[0]&&pageMeta[0].name;demoIdx=0;rotateGreeting();
-}catch(e){/* preview optional */}}
+/* preview + auto store/customer/bounds (best effort) */
+window._analyzePromise=analyzePdf();
 }catch(e){pdfBytes=null;pageCount=0;$('processBtn').disabled=true;$('upMeta').textContent='Load nahi hua — dobara try karo';setStatus('PDF load nahi hua: '+e.message,'err');}
 });
+async function analyzePdf(){if(!window.pdfjsLib||!pdfBytes)return;
+try{
+const doc=await pdfjsLib.getDocument({data:pdfBytes.slice()}).promise;
+const page=await doc.getPage(1);const vp=page.getViewport({scale:1.7});const cv=$('prevCanvas');cv.width=vp.width;cv.height=vp.height;
+await page.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
+/* poora label preview default dikhao, kuch cut nahi */
+$('prevWrap').classList.remove('hidden');$('prevNote').classList.remove('hidden');
+$('prevToggle').classList.remove('hidden');$('prevToggle').textContent='Preview chhupao';
+pageMeta=[];
+for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i);const tc=await pg.getTextContent();
+const meta=parseMeta(itemsToText(tc.items));
+const pv=pg.getViewport({scale:1});
+meta.bounds=contentBounds(tc.items,pv.width,pv.height);
+pageMeta.push(meta);}
+window._firstName=pageMeta[0]&&pageMeta[0].name;demoIdx=0;rotateGreeting();
+/* store name label se auto-catch */
+const autoStore=(pageMeta.find(m=>m.store)||{}).store;
+if(autoStore){const inp=$('storeName');
+if(!inp.value.trim()||inp.dataset.auto==='1'){inp.value=autoStore;inp.dataset.auto='1';}
+const hint=$('storeAutoHint');hint.textContent='Label se auto-detect: '+autoStore+' — badalna ho to upar edit kar do.';
+hint.classList.add('show');saveSettings();refreshStampPreview();
+setStatus('PDF loaded: '+pageCount+' label(s) · Store: '+autoStore+(window._firstName?' · Customer: '+window._firstName:'')+'. Ab Download PDF dabao — file auto-download ho jayegi.','ok');}
+requestAnimationFrame(positionCropBox);
+}catch(e){/* preview optional, download phir bhi chalega */}}
+function itemsToText(items){let lines={};
+items.forEach(it=>{const y=Math.round(it.transform[5]);(lines[y]=lines[y]||[]).push(it.str);});
+return Object.keys(lines).sort((a,b)=>b-a).map(y=>lines[y].join(' ')).join('\n');}
 $('prevToggle').onclick=()=>{const w=$('prevWrap'),open=w.classList.contains('hidden');
 w.classList.toggle('hidden',!open);$('prevNote').classList.toggle('hidden',!open);
 $('prevToggle').textContent=open?'Preview chhupao':'Label preview dekho';if(open)requestAnimationFrame(positionCropBox);};
@@ -695,16 +831,22 @@ tc.items.forEach(it=>{const y=Math.round(it.transform[5]);(lines[y]=lines[y]||[]
 Object.keys(lines).sort((a,b)=>b-a).forEach(y=>out.push(lines[y].join(' ')));return out.join('\n');}
 function cleanName(s){if(!s)return null;s=s.replace(/[^A-Za-z .'-]/g,' ').replace(/\s+/g,' ').trim();
 if(/\b(pvt|ltd|llp|enterprise|enterprises|traders|store|hub|online)\b/i.test(s))return null;
-const bad=/^(address|phone|mobile|pin|order|invoice|ship|deliver|customer|name|india|state|city)$/i;
+const bad=/^(address|phone|mobile|pin|order|invoice|ship|deliver|customer|name|india|state|city|id|od|prepaid|cod|pickup|return)$/i;
+if(s.split(' ').some(w=>bad.test(w)))return null;
 const words=s.split(' ').filter(w=>w.length>1&&!bad.test(w));if(!words.length)return null;
 return words.slice(0,3).map(w=>w[0].toUpperCase()+w.slice(1).toLowerCase()).join(' ');}
 function extractName(text){if(!text)return null;
-const pats=[/Customer Address\s*\n\s*([A-Za-z][A-Za-z .'-]{2,40})/i,
+const pats=[/Customer Address[^\n]*\n\s*([A-Za-z][A-Za-z .'-]{2,40})/i,
+/Delivery Address[^\n]*\n\s*([A-Za-z][A-Za-z .'-]{2,40})/i,
+/Ship To:?[^\n]*\n\s*([A-Za-z][A-Za-z .'-]{2,40})/i,
+/Customer Address\s*\n\s*([A-Za-z][A-Za-z .'-]{2,40})/i,
 /BILL TO[^\n]*\n\s*([A-Za-z][A-Za-z .'-]{2,40}?)(?:\s*-|\n)/i,
 /Customer Name\s*[:\-]?\s*([A-Za-z][A-Za-z .'-]{2,40})/i,
 /Ship To\s*[:\-]\s*([A-Za-z][A-Za-z .'-]{2,40})/i,
 /Deliver To\s*[:\-]?\s*([A-Za-z][A-Za-z .'-]{2,40})/i,
-/Delivery Address\s*[:\-]\s*([A-Za-z][A-Za-z .'-]{2,40})/i];
+/Delivery Address\s*[:\-]?\s*\n?\s*([A-Za-z][A-Za-z .'-]{2,40})/i,
+/Ship To\s*[:\-]?\s*\n\s*([A-Za-z][A-Za-z .'-]{2,40})/i,
+/BILL TO[^\n]*\n\s*([A-Za-z][A-Za-z .'-]{2,40})/i];
 for(const p of pats){const m=text.match(p);if(m){const n=cleanName(m[1].split(/\d/)[0]);if(n)return n;}}return null;}
 function setStatus(html,cls){const s=$('status');s.innerHTML=html;s.className='status '+(cls||'');}
 function setMergeStatus(html,cls){const s=$('mergeStatus');s.innerHTML=html;s.className='status '+(cls||'');}
@@ -754,6 +896,7 @@ $('processBtn').onclick=()=>requireRegistration(processLabels);
 async function processLabels(){if(!pdfBytes){setStatus('Pehle label PDF select karo.','err');return;}
 const btn=$('processBtn');btn.disabled=true;btn.textContent='Process ho raha hai…';setStatus('Labels process ho rahe hain…','');
 try{if(!window.PDFLib)throw new Error('Tool load nahi hua. Page refresh karke dobara try karo.');
+if(window._analyzePromise)await window._analyzePromise;
 const{PDFDocument,StandardFonts,rgb}=PDFLib;
 const src=await PDFDocument.load(pdfBytes.slice(),{ignoreEncryption:true});
 let order=src.getPageIndices().filter(i=>payFilter==='all'||(payFilter==='cod'?pageMeta[i]&&pageMeta[i].cod:!(pageMeta[i]&&pageMeta[i].cod)));
@@ -766,7 +909,10 @@ const qr=stampOn?makeQr($('storeLink').value.trim()):null;
 const c=cropVals();
 let cellIdx=0,curPage=null,outCount=0;
 for(const i of order){const sp=src.getPage(i),pw=sp.getWidth(),ph=sp.getHeight();
-const left=pw*c.l/100,right=pw*c.r/100,bottom=ph*(1-c.b/100),top=ph*(1-c.t/100);
+let left=pw*c.l/100,right=pw*c.r/100,bottom=ph*(1-c.b/100),top=ph*(1-c.t/100);
+const bd=pageMeta[i]&&pageMeta[i].bounds;
+if(bd&&$('optAutoCrop').checked){left=bd.left;right=bd.right;top=bd.top;bottom=bd.bottom;
+if($('optNoInvoice').checked&&mp!=='flipkart'&&bd.taxY)bottom=Math.min(top-40,bd.taxY+24);}
 const emb=await out.embedPage(sp,{left,bottom,right,top});const ew=right-left,eh=top-bottom;
 let cx,cy,cw,ch;
 if(fmt==='thermal'){curPage=out.addPage([288,432]);cx=8;cy=8;cw=272;ch=416;}
@@ -775,7 +921,7 @@ cw=595.28/2-16;ch=841.89/2-16;cx=8+col*(595.28/2);cy=841.89-8-ch-row*(841.89/2);
 const stampH=stampOn?Math.min(ch*0.30,128):0,labelH=ch-stampH-(stampOn?6:0);
 const scale=Math.min(cw/ew,labelH/eh),dw=ew*scale,dh=eh*scale;
 curPage.drawPage(emb,{x:cx+(cw-dw)/2,y:cy+stampH+(stampOn?6:0)+(labelH-dh),width:dw,height:dh});
-if(stampOn)await drawStamp(curPage,cx,cy,cw,stampH,{bold,italic,regular,qr,storeName:$('storeName').value.trim(),greet:$('optGreet').checked,stars:$('optStars').checked,message:msgFor(outCount,(pageMeta[i]&&pageMeta[i].name&&pageMeta[i].name.toLowerCase()!==$('storeName').value.trim().toLowerCase())?pageMeta[i].name:null),mpLabel:PRESETS[mp].label});
+if(stampOn)await drawStamp(curPage,cx,cy,cw,stampH,{bold,italic,regular,qr,storeName:(pageMeta[i]&&pageMeta[i].store)||$('storeName').value.trim(),greet:$('optGreet').checked,stars:$('optStars').checked,message:msgFor(outCount,(pageMeta[i]&&pageMeta[i].name&&pageMeta[i].name.toLowerCase()!==$('storeName').value.trim().toLowerCase())?pageMeta[i].name:null),mpLabel:PRESETS[mp].label});
 if($('optSerial').checked){const t='#'+(outCount+1);
 curPage.drawRectangle({x:cx+cw-34,y:cy+ch-20,width:34,height:20,color:rgb(1/255,60/255,72/255)});
 curPage.drawText(t,{x:cx+cw-17-bold.widthOfTextAtSize(t,11)/2,y:cy+ch-14,size:11,font:bold,color:rgb(1,1,1)});}
@@ -825,6 +971,38 @@ reportUsage(pages,'merge');
 offerDownload(await out.save(),'GBC-SellerHub-Merged.pdf',(h,cls)=>setMergeStatus(mergeFiles.length+' file(s), '+pages+' page(s) merge ho gaye. '+h,cls));
 }catch(e){setMergeStatus('Error: '+e.message,'err');}
 btn.disabled=mergeFiles.length<1;btn.textContent='Merge & Download';}
+
+/* Google Drive import (share link) + Picker-ready config */
+window.GBC_DRIVE_PICKER={apiKey:'',clientId:''};
+let driveTarget='label';
+function openDrive(target){driveTarget=target;$('driveErr').textContent='';
+if(window.GBC_DRIVE_PICKER.apiKey&&window.GBC_DRIVE_PICKER.clientId){loadPicker();return;}
+$('driveModal').classList.remove('hidden');document.body.style.overflow='hidden';}
+function closeDrive(){$('driveModal').classList.add('hidden');document.body.style.overflow='';}
+$('driveBtn').onclick=e=>{e.preventDefault();e.stopPropagation();openDrive('label');};
+$('driveBtnMerge').onclick=e=>{e.preventDefault();e.stopPropagation();openDrive('merge');};
+$('driveClose').onclick=closeDrive;
+$('driveModal').addEventListener('click',e=>{if(e.target===$('driveModal'))closeDrive();});
+function driveFileId(link){const m=link.match(/\/file\/d\/([A-Za-z0-9_-]+)/)||link.match(/[?&]id=([A-Za-z0-9_-]+)/)||link.match(/\/d\/([A-Za-z0-9_-]+)/);return m?m[1]:null;}
+$('driveImportBtn').onclick=async()=>{const btn=$('driveImportBtn');const id=driveFileId($('driveLink').value.trim());
+if(!id){$('driveErr').textContent='Sahi Google Drive share link paste karo (drive.google.com/file/d/…).';return;}
+btn.disabled=true;btn.textContent='Drive se PDF aa rahi hai…';$('driveErr').textContent='';
+const urls=['https://drive.usercontent.google.com/download?id='+id+'&export=download&confirm=t',
+'https://drive.google.com/uc?export=download&id='+id];
+let blob=null,lastErr=null;
+for(const u of urls){try{const r=await fetch(u);if(!r.ok)throw new Error('HTTP '+r.status);
+const b=await r.blob();const head=new Uint8Array(await b.slice(0,4).arrayBuffer());
+if(String.fromCharCode.apply(null,[...head])!=='%PDF')throw new Error('not-pdf');
+blob=b;break;}catch(e){lastErr=e;}}
+btn.disabled=false;btn.textContent='Drive se PDF Import Karo';
+if(!blob){$('driveErr').innerHTML='Drive link se PDF nahi aayi — file ka share <b>Anyone with the link</b> karo, ya Drive se download karke Choose PDF se select kar lo.';
+return;}
+closeDrive();
+const file=new File([blob],'Drive-Label.pdf',{type:'application/pdf'});
+if(driveTarget==='merge'){mergeFiles.push(file);renderMerge();setMergeStatus('Drive PDF add ho gayi. Ab Merge & Download dabao.','ok');}
+else{const dt=new DataTransfer();dt.items.add(file);const inp=$('fileIn');inp.files=dt.files;inp.dispatchEvent(new Event('change'));}};
+function loadPicker(){/* Picker tab chalega jab apiKey/clientId set honge; abhi share-link import use hota hai */
+$('driveModal').classList.remove('hidden');document.body.style.overflow='hidden';}
 /* init */
 loadSettings();applyPreset();refreshStampPreview();startGreetingRotation();
 </script>
