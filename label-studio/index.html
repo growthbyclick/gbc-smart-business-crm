@@ -415,6 +415,85 @@ footer p{font-size:14.5px}
 @media(max-width:520px){#gst{padding-top:34px}.gst16title{gap:12px}.gst16title .gdoc{width:46px;height:46px}.gst16sub{font-size:15.5px}.gst16price b{font-size:24px}.gst16track{padding:16px}}
 @media(prefers-reduced-motion:reduce){.gst16track .fgc{stroke-dashoffset:0!important;transition:none!important}.gst16steps li{opacity:1!important;transition:none!important}.gst16bar i{width:100%!important;transition:none!important}}
 
+
+/* mgmt18 account management */
+#management{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mg18badge{display:inline-flex;align-items:center;gap:8px;background:#e3eff2;border:1px solid #c9dde2;color:#17525e;font-weight:800;letter-spacing:2.2px;font-size:12px;padding:8px 16px;border-radius:999px;text-transform:uppercase}
+.mg18badge svg{width:16px;height:16px}
+.mg18head h2{font-size:clamp(28px,5vw,40px);line-height:1.15;letter-spacing:-.8px;margin:18px 0 12px;color:var(--deep2);text-align:left}
+.mg18head h2 .hl{color:#2e6b73}
+.mg18sub{color:var(--mut);font-size:16px;line-height:1.65;max-width:620px;margin:0 0 26px}
+.mg18grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.mg18card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px 24px;box-shadow:0 16px 40px rgba(1,60,72,.08)}
+.mg18check{list-style:none;margin:0;padding:0;display:grid;gap:15px}
+.mg18check li{display:flex;gap:11px;align-items:center;font-size:15.5px;color:#33475a;font-weight:600}
+.mg18check svg{width:19px;height:19px;color:#2e6b73;flex:none}
+.mg18meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:22px 0 18px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;font-weight:700;color:var(--deep)}
+.mg18meta span{display:inline-flex;gap:8px;align-items:center}
+.mg18meta svg{width:18px;height:18px;color:#2e6b73}
+.mg18meta .sep{width:1px;height:20px;background:var(--line)}
+.mg18explore{width:100%;background:linear-gradient(135deg,#2e6b73,#013C48);border-radius:14px;padding:15px;font-size:15.5px}
+.mg18explore svg{width:18px;height:18px}
+.mg18seeall{width:100%;margin-top:12px;background:#fff;color:var(--deep)!important;border:1.5px solid var(--line);box-shadow:none;border-radius:14px;padding:14px;font-size:15px}
+.mg18seeall svg{width:17px;height:17px;color:#2e6b73}
+.mg18panelwrap{position:relative;padding-top:26px}
+.mg18float{position:absolute;z-index:3;display:flex;gap:11px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px 15px;box-shadow:0 16px 36px rgba(1,60,72,.16)}
+.mg18float small{display:block;color:var(--mut);font-size:12px}
+.mg18float b{font-size:14.5px;color:var(--deep2)}
+.mg18float .fic{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:none}
+.mg18float .fic svg{width:20px;height:20px}
+.mg18float.top{top:0;right:8px}.mg18float.top .fic{background:#fdf0d3;color:#c47b12}
+.mg18float.bot{bottom:-20px;left:8px}.mg18float.bot .fic{background:#e3eff2;color:#2e6b73}
+.mg18panel{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 44px rgba(1,60,72,.10);overflow:hidden}
+.mg18pbar{display:flex;align-items:center;gap:14px;background:#f4f8fa;border-bottom:1px solid var(--line);padding:12px 16px}
+.mg18dots{display:flex;gap:7px}.mg18dots i{width:11px;height:11px;border-radius:50%}
+.mg18url{flex:1;background:#fff;border:1px solid var(--line);border-radius:9px;padding:6px 12px;font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mg18pbody{padding:20px}
+.mg18ptitle{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.mg18ptitle h3{margin:0;font-size:20px;color:var(--deep2)}
+.mg18ptitle p{margin:5px 0 0;color:var(--mut);font-size:13.5px;line-height:1.5}
+.mg18managed{display:inline-flex;gap:7px;align-items:center;background:#e3eff2;color:#17525e;font-weight:800;font-size:13px;padding:7px 13px;border-radius:999px;flex:none}
+.mg18managed i{width:8px;height:8px;border-radius:50%;background:#2e6b73}
+.mg18stats{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:18px 0}
+.mg18stat{background:#f7fafb;border:1px solid var(--line);border-radius:15px;padding:14px}
+.mg18stat small{display:block;color:var(--mut);font-size:12.5px;line-height:1.4;min-height:34px}
+.mg18stat b{font-size:22px;color:var(--deep2)}
+.mg18chart{border:1px solid var(--line);border-radius:16px;padding:15px 16px 8px;background:linear-gradient(180deg,#f2f8f8,#fff)}
+.mg18chart .ch{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;color:#33475a}
+.mg18chart .ch span{color:#2e6b73}
+.mg18chart svg{width:100%;height:104px;display:block}
+.mg18line{stroke-dasharray:640;stroke-dashoffset:640}
+.mg18panel.play .mg18line{transition:stroke-dashoffset 2.2s ease .2s;stroke-dashoffset:0}
+.mg18area{opacity:0;transition:opacity 1.2s ease 1s}
+.mg18panel.play .mg18area{opacity:1}
+.mg18pcheck{list-style:none;margin:16px 0 4px;padding:0;display:grid;gap:11px}
+.mg18pcheck li{display:flex;gap:10px;align-items:center;font-weight:650;color:#33475a;font-size:14.5px}
+.mg18pcheck .ck{width:23px;height:23px;border-radius:50%;background:#2e6b73;color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.mg18pcheck .ck svg{width:13px;height:13px}
+.mg18plans{margin-top:52px;scroll-margin-top:90px}
+.mg18plans h3{font-size:clamp(22px,4vw,29px);color:var(--deep2);margin:0 0 8px;letter-spacing:-.5px}
+.mg18plans .psub{color:var(--mut);margin:0 0 20px;font-size:15px;line-height:1.6}
+.mg18seg{display:inline-flex;background:#eef4f6;border:1px solid var(--line);border-radius:999px;padding:4px;gap:3px;margin-bottom:22px;max-width:100%}
+.mg18seg button{border:0;background:transparent;font-family:inherit;font-weight:800;font-size:14px;color:#4a6172;padding:10px 20px;border-radius:999px;cursor:pointer;transition:all .2s;white-space:nowrap}
+.mg18seg button.on{background:#013C48;color:#fff;box-shadow:0 8px 18px rgba(1,60,72,.25)}
+.mg18pricegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(198px,1fr));gap:16px}
+.mg18plan{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 19px;display:flex;flex-direction:column;position:relative;transition:transform .22s,box-shadow .22s}
+.mg18plan:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(1,60,72,.13)}
+.mg18plan.hot{border:2px solid #2e6b73;box-shadow:0 18px 40px rgba(1,60,72,.14)}
+.mg18plan .tag{position:absolute;top:-11px;left:18px;background:#2e6b73;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:1.4px;padding:4px 11px;border-radius:999px}
+.mg18plan h4{margin:2px 0 4px;font-size:18px;color:var(--deep2)}
+.mg18plan .pfor{color:var(--mut);font-size:13px;margin:0 0 14px;line-height:1.5}
+.mg18plan .amt{font-size:29px;font-weight:850;color:var(--deep2);letter-spacing:-.6px}
+.mg18plan .per{color:var(--mut);font-size:13px;margin:3px 0 15px;line-height:1.5}
+.mg18plan ul{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:9px;flex:1}
+.mg18plan li{display:flex;gap:8px;font-size:13.5px;color:#41586a;line-height:1.45}
+.mg18plan li svg{width:15px;height:15px;color:#2e6b73;flex:none;margin-top:2px}
+.mg18plan .btn{width:100%;padding:12px;font-size:14px;border-radius:12px}
+.mg18note{text-align:center;color:var(--mut);font-size:13.5px;margin:20px 0 0;line-height:1.6}
+@media(max-width:900px){.mg18grid{grid-template-columns:1fr}.mg18panelwrap{margin-bottom:26px}}
+@media(max-width:520px){.mg18card{padding:21px 18px}.mg18check li{font-size:15px}.mg18seg{display:flex;width:100%}.mg18seg button{flex:1;padding:10px 6px;font-size:13.5px}.mg18stats{gap:8px}.mg18stat{padding:11px}.mg18stat b{font-size:18px}.mg18float b{font-size:13px}.mg18pbody{padding:16px}.mg18pricegrid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.mg18line{stroke-dashoffset:0!important;transition:none!important}.mg18area{opacity:1!important;transition:none!important}}
+
 </style></style>
 
 <style id="pro-clean">
@@ -861,50 +940,54 @@ footer{padding:40px 0 26px}
 </div></div>
 </div></section>
 
-<section id="management" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
-<div class="kicker">Account Management</div>
-<h2>Aapka seller account, hamari zimmedari</h2>
-<p class="lead">Dedicated account manager, listing aur SEO, A+ content, brand store, ads aur order handling — aap product par dhyaan do, account hum sambhalte hain.</p>
-<div class="bigcard reveal" style="margin-bottom:44px">
-<div><h3>Complete marketplace growth system</h3>
-<p>Har client ko dedicated manager milta hai jo roz account check karta hai — listing quality, stock, pricing, ads aur account health, sab ek system me.</p>
-<ul class="checklist">
-<li>Listing creation + SEO optimization</li>
-<li>A+ content aur Brand Store design</li>
-<li>Marketplace ads management</li>
-<li>Order, return aur account health handling</li>
-<li>Regular updates aur growth planning</li>
-</ul>
-<a class="btn" href="#pricing">Packages Dekho</a></div>
-<div class="dashmock"><h4>SELLER ACCOUNT DASHBOARD</h4>
-<div class="row"><span>Listing quality</span><b>Optimized</b></div><div class="bar"><i data-w="92"></i></div>
-<div class="row"><span>Ads performance</span><b>Tracked daily</b></div><div class="bar"><i data-w="78"></i></div>
-<div class="row"><span>Account health</span><b>Monitored</b></div><div class="bar"><i data-w="96"></i></div>
-<div class="row" style="border:0"><span>Orders &amp; returns</span><b>Handled</b></div><div class="bar"><i data-w="85"></i></div>
-</div></div>
-
-<div id="pricing">
-<h2>Management Packages</h2>
-<p class="lead">Har stage ke seller ke liye plan. Limited-period offer chal raha ho to WhatsApp par latest price confirm kar lein.</p>
-<div class="pricegrid">
-<div class="plan reveal"><h3>Basic</h3><div class="amt">₹1,999</div><div class="per">per month</div>
-<ul><li>Ek marketplace account</li><li>Listing optimization</li><li>Basic account handling</li><li>WhatsApp support</li></ul>
-<a class="btn ghost" href="https://wa.me/919977077027?text=Basic%20package%20(₹1%2C999)%20ki%20details%20chahiye" target="_blank" style="margin-top:20px">WhatsApp Karo</a></div>
-<div class="plan hot reveal"><span class="tag">POPULAR</span><h3>Growth</h3><div class="amt">₹4,999</div><div class="per">per month</div>
-<ul><li>Account management + listing SEO</li><li>Ads setup aur optimization</li><li>A+ content guidance</li><li>Dedicated manager</li><li>Regular performance updates</li></ul>
-<a class="btn" href="https://wa.me/919977077027?text=Growth%20package%20(₹4%2C999)%20ki%20details%20chahiye" target="_blank" style="margin-top:20px">WhatsApp Karo</a></div>
-<div class="plan reveal"><h3>Bronze / Silver</h3><div class="amt">₹12,500<span style="font-size:18px;color:var(--mut)">+</span></div><div class="per">premium plans ₹21,999 tak</div>
-<ul><li>Multi-marketplace management</li><li>Brand Store + A+ content</li><li>Performance marketing</li><li>Priority support</li></ul>
-<a class="btn ghost" href="https://wa.me/919977077027?text=Bronze%2FSilver%20premium%20package%20ki%20details%20chahiye" target="_blank" style="margin-top:20px">WhatsApp Karo</a></div>
+<section id="management"><div class="wrap">
+<div class="mg18head reveal">
+<span class="mg18badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg> Account Management</span>
+<h2>We manage. We<br>optimize. <span class="hl">You grow.</span></h2>
+<p class="mg18sub">Your marketplace accounts run by a dedicated team: listings, orders, tickets and payments handled for you.</p>
 </div>
-<p style="text-align:center;color:var(--mut);margin-top:24px;font-size:14.5px">Quarterly aur Gold plans bhi available hain. Free consultation ke liye <a href="https://wa.me/919977077027" target="_blank"><b>9977077027</b></a> par message karein.</p>
+<div class="mg18grid">
+<div class="mg18card reveal">
+<ul class="mg18check"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg>Listings &amp; catalog optimized</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg>Orders &amp; tickets handled</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg>Payments reconciled</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg>Quarterly reconciliation</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg>Monthly performance review</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg>Brand Store &amp; A+ content</li></ul>
+<div class="mg18meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4" height="6" rx="2"/><rect x="17" y="13" width="4" height="6" rx="2"/><path d="M19 19a3 3 0 0 1-3 3h-3"/></svg> Dedicated account manager</span><span class="sep"></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg> Zero lock-in</span></div>
+<a class="btn mg18explore" href="https://wa.me/919977077027?text=Account%20Management%20ki%20details%20chahiye" target="_blank" rel="noopener">Explore Management <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="btn mg18seeall" href="#mgmtPlans"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8zM19 15l.9 3.1L23 19l-3.1.9L19 23l-.9-3.1L15 19l3.1-.9z"/></svg> See all plans</a>
+</div>
+<div class="mg18panelwrap reveal">
+<div class="mg18float top"><span class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 20h12M12 6H5m7 0h7"/><path d="M5 6l-2.5 6a3.5 3.5 0 0 0 5 0L5 6zM19 6l-2.5 6a3.5 3.5 0 0 0 5 0L19 6z"/></svg></span><span><small>Included in every plan</small><b>Quarterly reconciliation</b></span></div>
+<div class="mg18panel" id="mgmtPanel">
+<div class="mg18pbar"><span class="mg18dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></span><span class="mg18url">Seller panel &middot; Managed by Growth By Click</span></div>
+<div class="mg18pbody">
+<div class="mg18ptitle"><div><h3>Your seller account</h3><p>Growth By Click ke saath managed accounts</p></div><span class="mg18managed"><i></i>Managed</span></div>
+<div class="mg18stats">
+<div class="mg18stat"><small>Happy Sellers</small><b>500+</b></div>
+<div class="mg18stat"><small>Brands Grown</small><b>200+</b></div>
+<div class="mg18stat"><small>Marketplaces</small><b>7+</b></div>
+</div>
+<div class="mg18chart"><div class="ch"><b>Monthly orders</b><span>Growth trend</span></div>
+<svg viewBox="0 0 420 120" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="mg18fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e6b73" stop-opacity=".28"/><stop offset="1" stop-color="#2e6b73" stop-opacity="0"/></linearGradient></defs>
+<g stroke="#e3edf1" stroke-dasharray="4 5"><path d="M0 30h420M0 60h420M0 90h420"/></g>
+<path class="mg18area" d="M6 104 C70 100 110 88 160 76 C215 62 255 58 305 42 C350 28 385 20 414 14 L414 118 L6 118 Z" fill="url(#mg18fill)"/>
+<path class="mg18line" d="M6 104 C70 100 110 88 160 76 C215 62 255 58 305 42 C350 28 385 20 414 14" fill="none" stroke="#2e6b73" stroke-width="3.5" stroke-linecap="round"/>
+</svg></div>
+<ul class="mg18pcheck"><li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg></span>Listings optimized</li><li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg></span>Orders &amp; tickets handled</li><li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg></span>Payments reconciled</li></ul>
+</div></div>
+<div class="mg18float bot"><span class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4" height="6" rx="2"/><rect x="17" y="13" width="4" height="6" rx="2"/><path d="M19 19a3 3 0 0 1-3 3h-3"/></svg></span><span><small>Always reachable</small><b>Dedicated account manager</b></span></div>
+</div>
+</div>
+<div class="mg18plans" id="mgmtPlans">
+<h3>Management Packages</h3>
+<p class="psub">Har stage ke seller ke liye plan. Duration choose karo — price usi hisaab se badal jayegi.</p>
+<div class="mg18seg" id="mgmtSeg" role="tablist" aria-label="Plan duration">
+<button type="button" class="on" data-months="1" data-label="Monthly">Monthly</button>
+<button type="button" data-months="3" data-label="Quarterly">Quarterly</button>
+<button type="button" data-months="6" data-label="Half-Yearly">Half-Yearly</button>
+</div>
+<div class="mg18pricegrid"><div class="mg18plan reveal" data-plan="Basic" data-price="1999"><h4>Basic</h4><p class="pfor">Shuruaat ke sellers ke liye</p><div class="amt">&#8377;1,999</div><div class="per">per month</div><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg>Ek marketplace account</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg>Listing optimization</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg>Basic account handling</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg>WhatsApp support</li></ul><a class="btn ghost choose" href="https://wa.me/919977077027?text=Basic%20plan%20(Monthly%20%E2%82%B91,999)%20choose%20karna%20hai%2C%20details%20batao" target="_blank" rel="noopener">Choose Plan</a></div><div class="mg18plan hot reveal" data-plan="Growth" data-price="4999"><span class="tag">POPULAR</span><h4>Growth</h4><p class="pfor">Growth stage sellers ke liye</p><div class="amt">&#8377;4,999 <small style="font-size:13px;color:var(--mut);font-weight:700">+ GST</small></div><div class="per">per month</div><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg>Account management + listing SEO</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg>Ads setup aur optimization</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg>A+ content guidance</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg>Dedicated manager</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg>Regular performance updates</li></ul><a class="btn  choose" href="https://wa.me/919977077027?text=Growth%20plan%20(Monthly%20%E2%82%B94,999)%20choose%20karna%20hai%2C%20details%20batao" target="_blank" rel="noopener">Choose Plan</a></div><div class="mg18plan reveal" data-plan="Bronze" data-price="12500"><h4>Bronze</h4><p class="pfor">Serious sellers ke liye</p><div class="amt">&#8377;12,500</div><div class="per">per month</div><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg>Multi-marketplace management</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg>Brand Store + A+ content</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg>Ads management</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg>Dedicated manager</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg>Monthly performance review</li></ul><a class="btn ghost choose" href="https://wa.me/919977077027?text=Bronze%20plan%20(Monthly%20%E2%82%B912,500)%20choose%20karna%20hai%2C%20details%20batao" target="_blank" rel="noopener">Choose Plan</a></div><div class="mg18plan reveal" data-plan="Silver" data-price="21999"><h4>Silver</h4><p class="pfor">Scale karne wale brands ke liye</p><div class="amt">&#8377;21,999</div><div class="per">per month</div><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg>Multi-marketplace management</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg>Brand Store + A+ content</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg>Performance marketing</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg>Priority support</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg>Quarterly reconciliation</li></ul><a class="btn ghost choose" href="https://wa.me/919977077027?text=Silver%20plan%20(Monthly%20%E2%82%B921,999)%20choose%20karna%20hai%2C%20details%20batao" target="_blank" rel="noopener">Choose Plan</a></div><div class="mg18plan reveal" data-plan="Gold" data-price="34399"><h4>Gold</h4><p class="pfor">Complete growth partner</p><div class="amt">&#8377;34,399 <small style="font-size:13px;color:var(--mut);font-weight:700">+ GST</small></div><div class="per">per month</div><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg>Sab kuch Silver plan me</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg>Performance marketing + ads</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg>Brand Store + A+ content</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg>Priority dedicated manager</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg>Growth planning aur reviews</li></ul><a class="btn ghost choose" href="https://wa.me/919977077027?text=Gold%20plan%20(Monthly%20%E2%82%B934,399)%20choose%20karna%20hai%2C%20details%20batao" target="_blank" rel="noopener">Choose Plan</a></div></div>
+<p class="mg18note">Quarterly aur Half-Yearly price monthly price &times; duration hai. Koi special discount ya limited-period offer chal raha ho to WhatsApp par latest price confirm kar lein — free consultation ke liye <a href="https://wa.me/919977077027" target="_blank" rel="noopener"><b>9977077027</b></a>.</p>
 </div>
 </div></section>
-
-
-
-
-
 
 <section id="alltools" style="padding-top:6px"><div class="wrap">
 <div class="kicker">All Tools</div><h2>Ek dashboard, saare seller tools</h2>
@@ -1125,6 +1208,30 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){
 if(e.isIntersecting){play();clearInterval(timer);timer=setInterval(play,8000);var pt=document.getElementById('gstProgTxt');if(pt){var msgs=['In progress \u00b7 Documents checked','In progress \u00b7 Aadhaar OTP verified','In progress \u00b7 ARN generated','GSTIN issued \u00b7 Approved'];msgs.forEach(function(m,i){setTimeout(function(){pt.textContent=m;},[300,1300,2300,3300][i]);});}}
 else{clearInterval(timer);}});},{threshold:.35});
 io.observe(t);})();
+</script>
+
+<script>
+(function(){
+var seg=document.getElementById('mgmtSeg');if(!seg)return;
+function fmt(n){return n.toLocaleString('en-IN');}
+seg.addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b)return;
+ seg.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});
+ var m=parseInt(b.dataset.months,10),label=b.dataset.label;
+ document.querySelectorAll('.mg18plan').forEach(function(card){
+  var base=parseInt(card.dataset.price,10),total=base*m,name=card.dataset.plan;
+  var gst=(name==='Gold')?' <small style="font-size:13px;color:var(--mut);font-weight:700">+ GST</small>':'';
+  card.querySelector('.amt').innerHTML='\u20B9'+fmt(total)+gst;
+  card.querySelector('.per').textContent=(m===1)?'per month':('total for '+m+' months \u00B7 \u20B9'+fmt(base)+'/month');
+  card.querySelector('.choose').href='https://wa.me/919977077027?text='+encodeURIComponent(name+' plan ('+label+' \u20B9'+fmt(total)+') choose karna hai, details batao');
+ });
+});
+var panel=document.getElementById('mgmtPanel');
+if(panel&&'IntersectionObserver' in window){
+ var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){panel.classList.add('play');io.disconnect();}});},{threshold:.25});
+ io.observe(panel);
+}else if(panel){panel.classList.add('play');}
+})();
 </script>
 </body>
 </html>
