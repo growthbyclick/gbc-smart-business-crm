@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GBC Label Studio — Admin Panel | Growth By Click</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--ivory:#F7F5EF;--deep:#013C48;--teal:#008A9E;--mut:#5c7177;--line:#e3ded2;--gold:#E8A33D}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Segoe UI',system-ui,Roboto,Arial,sans-serif;background:var(--ivory);color:#12262b}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 20px}
+h1{color:var(--deep);font-size:28px}.sub{color:var(--mut);margin:6px 0 22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:20px}
+.btn{background:var(--teal);color:#fff;border:0;padding:11px 22px;border-radius:11px;font-weight:700;cursor:pointer;font-size:15px}
+.btn:hover{background:var(--deep)}.btn.ghost{background:#fff;color:var(--deep);border:2px solid var(--deep)}
+input{padding:11px 13px;border:1.5px solid #cfd8da;border-radius:10px;font-size:15px;width:100%;margin:6px 0 14px}
+label{font-weight:700;color:var(--deep);font-size:13.5px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
+.kpi b{font-size:34px;color:var(--deep);display:block}.kpi span{color:var(--mut);font-size:13.5px;font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.bar{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:14.5px}
+.bar .nm{width:130px;font-weight:600;color:var(--deep);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .tr{flex:1;background:#eef2f2;border-radius:99px;height:16px}.bar .fl{background:var(--teal);height:16px;border-radius:99px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;color:var(--deep);padding:10px 8px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:10px 8px;border-bottom:1px solid #f0ece1;vertical-align:top}
+a{color:var(--teal);font-weight:600;text-decoration:none}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.toolbar input{flex:1;min-width:220px;margin:0}
+.err{color:#c0392b;font-weight:700;min-height:20px}
+.hidden{display:none!important}
+@media(max-width:800px){.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.tblwrap{overflow-x:auto}}
+</style></head><body><div class="wrap">
+<h1>🏷️ GBC Label Studio — Admin Panel</h1>
+<p class="sub">Free-trial registered sellers • Marketing ke liye leads • Growth By Click</p>
+
+<div class="card" id="loginCard" style="max-width:440px">
+<h3 style="color:var(--deep);margin-bottom:14px">Admin Login</h3>
+<label>Admin ID</label><input id="uid" autocomplete="username">
+<label>Password</label><input id="pwd" type="password" autocomplete="current-password">
+<div class="err" id="loginErr"></div>
+<button class="btn" id="loginBtn" style="width:100%">Login Karo</button>
+<p style="color:var(--mut);font-size:13px;margin-top:12px">Wahi admin ID/password jo GBC Account Panel ke liye set kiya tha.</p>
+</div>
+
+<div id="dash" class="hidden">
+<div class="kpis">
+<div class="kpi"><b id="kUsers">0</b><span>Total Registered Sellers</span></div>
+<div class="kpi"><b id="kLabels">0</b><span>Total Labels Processed</span></div>
+<div class="kpi"><b id="kCities">0</b><span>Cities</span></div>
+<div class="kpi"><b id="kToday">0</b><span>Aaj Ke New Users</span></div>
+</div>
+<div class="grid2">
+<div class="card"><h3 style="color:var(--deep);margin-bottom:12px">🏙️ City-wise Users</h3><div id="cityBars"></div></div>
+<div class="card"><h3 style="color:var(--deep);margin-bottom:12px">🛒 Platform-wise Users</h3><div id="platBars"></div></div>
+</div>
+<div class="card">
+<div class="toolbar">
+<input id="search" placeholder="🔍 Naam, city, WhatsApp, store se search karo…">
+<button class="btn" id="csvBtn">⬇️ CSV Export (Excel)</button>
+<button class="btn ghost" id="waBtn">💬 WhatsApp List Copy</button>
+<button class="btn ghost" id="refreshBtn">↻ Refresh</button>
+</div>
+<div class="tblwrap"><table><thead><tr><th>Naam</th><th>City</th><th>WhatsApp</th><th>Email</th><th>Platform</th><th>Store</th><th>Labels</th><th>Registered</th><th>Last Active</th></tr></thead>
+<tbody id="tbody"></tbody></table></div>
+<p class="sub" id="rowCount" style="margin-top:14px"></p>
+</div>
+</div>
+</div>
+<script>
+const API='https://gbc-account-panel-api.vercel.app/api/v1';
+const $=id=>document.getElementById(id);let users=[],token=sessionStorage.getItem('gbcLabelAdminToken')||'';
+function fmtDate(s){if(!s)return'—';return new Date(s).toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});}
+function bars(el,obj){const max=Math.max(1,...Object.values(obj));el.innerHTML=Object.entries(obj).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<div class="bar"><span class="nm">'+k+'</span><div class="tr"><div class="fl" style="width:'+(v/max*100)+'%"></div></div><b>'+v+'</b></div>').join('')||'<p style="color:var(--mut)">Abhi koi user nahi</p>';}
+function render(){const q=$('search').value.toLowerCase();
+const rows=users.filter(u=>!q||[u.name,u.city,u.whatsapp,u.email,u.platform,u.storeName].join(' ').toLowerCase().includes(q));
+$('tbody').innerHTML=rows.map(u=>'<tr><td><b>'+u.name+'</b></td><td>'+u.city+'</td><td><a target="_blank" href="https://wa.me/91'+u.whatsapp+'">'+u.whatsapp+'</a></td><td>'+(u.email||'—')+'</td><td>'+(u.platform||'—')+'</td><td>'+(u.storeName||'—')+'</td><td><b>'+(u.labelsProcessed||0)+'</b></td><td>'+fmtDate(u.createdAt)+'</td><td>'+fmtDate(u.lastActiveAt)+'</td></tr>').join('');
+$('rowCount').textContent=rows.length+' seller(s) dikh rahe hain (total '+users.length+')';}
+async function load(){const r=await fetch(API+'/label-studio/admin/users',{headers:{Authorization:'Bearer '+token}});
+if(!r.ok)throw new Error('Session expire ho gaya, dobara login karo');
+const j=await r.json();users=j.users;
+$('kUsers').textContent=j.totalUsers;$('kLabels').textContent=j.totalLabels;
+$('kCities').textContent=Object.keys(j.byCity).length;
+const today=new Date().toDateString();$('kToday').textContent=users.filter(u=>new Date(u.createdAt).toDateString()===today).length;
+bars($('cityBars'),j.byCity);bars($('platBars'),j.byPlatform);render();
+$('loginCard').classList.add('hidden');$('dash').classList.remove('hidden');}
+$('loginBtn').onclick=async()=>{$('loginErr').textContent='';
+try{const r=await fetch(API+'/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:$('uid').value.trim(),password:$('pwd').value})});
+const j=await r.json();if(!r.ok)throw new Error(j.error||'Login fail');
+if(j.user.role!=='admin')throw new Error('Ye admin account nahi hai');
+token=j.token;sessionStorage.setItem('gbcLabelAdminToken',token);await load();
+}catch(e){$('loginErr').textContent=e.message;}};
+$('search').addEventListener('input',render);
+$('refreshBtn').onclick=()=>load().catch(e=>alert(e.message));
+$('csvBtn').onclick=()=>{const head='Name,City,WhatsApp,Email,Platform,Store,Labels Processed,Registered,Last Active\n';
+const esc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+const csv=head+users.map(u=>[u.name,u.city,u.whatsapp,u.email,u.platform,u.storeName,u.labelsProcessed,u.createdAt,u.lastActiveAt].map(esc).join(',')).join('\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='gbc-label-studio-sellers.csv';a.click();};
+$('waBtn').onclick=async()=>{const list=users.map(u=>u.name+' ('+u.city+') - '+u.whatsapp).join('\n');
+try{await navigator.clipboard.writeText(list);alert(users.length+' sellers ki WhatsApp list copy ho gayi!');}catch(e){prompt('Copy karo:',list);}};
+if(token)load().catch(()=>{sessionStorage.removeItem('gbcLabelAdminToken');});
+</script></body></html>

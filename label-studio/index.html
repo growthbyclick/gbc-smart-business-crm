@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GBC Label Studio — Meesho, Flipkart & Amazon Label Cropper | Growth By Click</title>
+<meta name="description" content="Crop Meesho, Flipkart and Amazon shipping labels, add your store stamp with QR code, personalised buyer greeting and 5-star reminder. Free trial by Growth By Click.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23013C48'/%3E%3Ctext x='32' y='42' font-size='30' font-family='Arial' font-weight='bold' fill='%23F7F5EF' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E">
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+:root{--ivory:#F7F5EF;--deep:#013C48;--teal:#008A9E;--teal2:#00A9BE;--ink:#12262b;--mut:#5c7177;--line:#e3ded2;--card:#fff;--gold:#E8A33D;--ok:#0e8a5f;--bad:#c0392b;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.55}
+a{color:var(--teal);text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:50;background:rgba(247,245,239,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:14px;padding:12px 0}
+.logo{width:44px;height:44px;border-radius:12px;background:var(--deep);color:var(--ivory);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px}
+.brand b{font-size:19px;color:var(--deep);display:block;line-height:1.1}
+.brand span{font-size:12px;color:var(--mut);letter-spacing:.4px}
+.nav nav{margin-left:auto;display:flex;gap:22px;align-items:center;font-weight:600;font-size:15px}
+.nav nav a{color:var(--deep)}
+.btn{display:inline-block;background:var(--teal);color:#fff!important;padding:12px 24px;border-radius:12px;font-weight:700;border:0;cursor:pointer;font-size:15px;transition:.15s}
+.btn:hover{background:var(--deep)}
+.btn.ghost{background:transparent;color:var(--deep)!important;border:2px solid var(--deep)}
+.btn.big{padding:15px 32px;font-size:17px;border-radius:14px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.trialbar{background:var(--deep);color:#dff3f6;text-align:center;padding:8px 16px;font-size:14px;font-weight:600}
+.trialbar b{color:#ffd98a}
+.hero{padding:64px 0 40px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.pill{display:inline-block;background:#e2f2f4;color:var(--deep);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:16px}
+h1{font-size:46px;line-height:1.12;color:var(--deep);letter-spacing:-.5px}
+h1 .hl{color:var(--teal)}
+.sub{font-size:18px;color:var(--mut);margin:18px 0 26px;max-width:540px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero-note{font-size:13.5px;color:var(--mut);margin-top:14px}
+.mock{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 24px 50px rgba(1,60,72,.13);transform:rotate(1.2deg)}
+.mock .lab{border:2px dashed #cfd8da;border-radius:12px;padding:14px}
+.mock .row{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);border-bottom:1px solid #eee;padding:5px 0}
+.barcode{height:44px;margin:12px 0;background:repeating-linear-gradient(90deg,#12262b 0 2px,#fff 2px 5px,#12262b 5px 8px,#fff 8px 11px)}
+.stampmock{border:2px solid var(--deep);border-radius:12px;padding:12px;display:flex;gap:14px;margin-top:12px;background:#fbfaf6}
+.stampmock .qr{width:86px;height:86px;flex:none}
+.stampmock h4{color:var(--deep);font-size:16px}
+.stampmock p{font-size:12.5px;color:var(--mut)}
+.stars{color:var(--gold);font-size:17px;letter-spacing:2px}
+section{padding:56px 0}
+h2{font-size:33px;color:var(--deep);text-align:center;letter-spacing:-.4px}
+.lead{text-align:center;color:var(--mut);max-width:640px;margin:12px auto 36px;font-size:16.5px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.card .ic{font-size:30px;margin-bottom:12px}
+.card h3{color:var(--deep);margin-bottom:8px;font-size:18px}
+.card p{color:var(--mut);font-size:15px}
+.stepnum{width:38px;height:38px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+/* tool */
+#tool{background:linear-gradient(180deg,#eef6f7,#F7F5EF);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:26px}
+.tab{padding:12px 22px;border-radius:999px;border:2px solid var(--deep);background:#fff;color:var(--deep);font-weight:700;cursor:pointer;font-size:15px}
+.tab.on{background:var(--deep);color:#fff}
+.toolgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+.panel h3{color:var(--deep);margin-bottom:14px}
+.drop{border:2.5px dashed #b9cdd1;border-radius:16px;padding:34px 18px;text-align:center;cursor:pointer;background:#fbfdfd;transition:.15s}
+.drop:hover,.drop.over{border-color:var(--teal);background:#eef8f9}
+.drop .big{font-size:38px}
+.drop b{color:var(--deep)}
+.drop p{color:var(--mut);font-size:13.5px;margin-top:6px}
+.fileinfo{margin-top:12px;font-size:14px;color:var(--deep);font-weight:600;word-break:break-all}
+label.f{display:block;font-size:13.5px;font-weight:700;color:var(--deep);margin:16px 0 6px}
+input[type=text],input[type=url],select,textarea{width:100%;padding:11px 13px;border:1.5px solid #cfd8da;border-radius:10px;font-size:15px;font-family:inherit;background:#fff}
+input:focus,select:focus{outline:2px solid var(--teal2);border-color:var(--teal)}
+.switchrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #f0ece1;font-size:15px;font-weight:600;color:var(--deep)}
+.switchrow small{display:block;font-weight:400;color:var(--mut);font-size:12.5px}
+.sw{position:relative;width:50px;height:28px;flex:none}
+.sw input{opacity:0;width:0;height:0}
+.sw i{position:absolute;inset:0;background:#c9d4d6;border-radius:999px;transition:.2s;cursor:pointer}
+.sw i:before{content:'';position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.sw input:checked+i{background:var(--teal)}
+.sw input:checked+i:before{transform:translateX(22px)}
+.sliders{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}
+.sliders label{font-size:12.5px;font-weight:700;color:var(--mut);margin-top:10px;display:flex;justify-content:space-between}
+input[type=range]{width:100%;accent-color:var(--teal)}
+.seg{display:flex;gap:8px;margin-top:6px}
+.seg button{flex:1;padding:11px 6px;border-radius:10px;border:2px solid #cfd8da;background:#fff;font-weight:700;cursor:pointer;color:var(--deep);font-size:14px}
+.seg button.on{border-color:var(--teal);background:#e8f5f7}
+.prevwrap{position:relative;background:#e9e4d8;border-radius:14px;padding:14px;text-align:center;min-height:300px}
+.prevwrap canvas{max-width:100%;height:auto;background:#fff;box-shadow:0 6px 22px rgba(0,0,0,.16)}
+.cropbox{position:absolute;border:2.5px solid var(--teal);background:rgba(0,138,158,.08);pointer-events:none}
+.prevempty{color:var(--mut);padding:90px 20px;font-size:15px}
+.stampprev{margin-top:14px;border:2px solid var(--deep);border-radius:12px;padding:12px;display:flex;gap:14px;background:#fbfaf6;text-align:left}
+.stampprev img{width:92px;height:92px;flex:none}
+.stampprev h4{color:var(--deep)}
+.stampprev p{font-size:13px;color:var(--mut)}
+.status{margin-top:14px;font-size:14.5px;font-weight:600;min-height:22px}
+.status.ok{color:var(--ok)}.status.err{color:var(--bad)}
+.counter{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.counter div{background:#eef6f7;border-radius:12px;padding:10px 16px;font-size:13.5px;color:var(--deep);font-weight:700}
+.mergeitem{display:flex;align-items:center;gap:10px;background:#fbfaf6;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:10px;font-size:14px}
+.mergeitem b{flex:1;word-break:break-all}
+.mergeitem button{border:1.5px solid #cfd8da;background:#fff;border-radius:8px;padding:5px 11px;cursor:pointer;font-weight:700;color:var(--deep)}
+/* pricing */
+.pricegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:30px;text-align:center;position:relative}
+.plan.hot{border-color:var(--teal);box-shadow:0 18px 40px rgba(0,138,158,.16)}
+.plan .tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--gold);color:#fff;font-weight:800;font-size:12.5px;padding:5px 16px;border-radius:999px;white-space:nowrap}
+.plan h3{color:var(--deep)}
+.plan .amt{font-size:40px;font-weight:800;color:var(--deep);margin:12px 0 2px}
+.plan .per{color:var(--mut);font-size:14px;margin-bottom:18px}
+.plan ul{list-style:none;text-align:left;font-size:15px;color:var(--ink)}
+.plan li{padding:7px 0;border-bottom:1px solid #f0ece1}
+.plan li:before{content:'✓ ';color:var(--teal);font-weight:800}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:12px}
+summary{font-weight:700;color:var(--deep);cursor:pointer;font-size:16.5px}
+details p{color:var(--mut);margin-top:10px;font-size:15px}
+footer{background:var(--deep);color:#cfe6ea;padding:48px 0 30px;margin-top:20px}
+footer h4{color:#fff;margin-bottom:12px}
+.footgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:34px}
+footer a{color:#9fd8e2}
+.copy{text-align:center;border-top:1px solid rgba(255,255,255,.16);margin-top:34px;padding-top:20px;font-size:13.5px;color:#9db9be}
+.hidden{display:none!important}
+.modal{position:fixed;inset:0;background:rgba(1,40,48,.62);z-index:100;display:flex;align-items:center;justify-content:center;padding:18px}
+.modalcard{background:#fff;border-radius:20px;max-width:460px;width:100%;padding:30px;max-height:92vh;overflow:auto}
+.modalcard h3{color:var(--deep);font-size:23px;margin-bottom:6px}
+.modalcard p{color:var(--mut);font-size:14.5px}
+.regerr{color:var(--bad);font-weight:700;font-size:14px;margin-top:10px;min-height:20px}
+@media(max-width:900px){.hero,.toolgrid{grid-template-columns:1fr}.grid3,.pricegrid{grid-template-columns:1fr}.footgrid{grid-template-columns:1fr}h1{font-size:34px}.nav nav a:not(.btn){display:none}}
+</style>
+</head>
+<body>
+<div class="trialbar">🎉 <b>FREE TRIAL LIVE</b> — Abhi sab sellers ke liye bilkul free. Subscription plans jald aa rahe hain.</div>
+<header><div class="wrap nav">
+<div class="logo">G</div>
+<div class="brand"><b>GBC Label Studio</b><span>BY GROWTH BY CLICK</span></div>
+<nav><a href="#features">Features</a><a href="#how">Kaise Kaam Karta Hai</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a class="btn" href="#tool">Free Me Use Karo</a></nav>
+</div></header>
+
+<div class="wrap hero">
+<div>
+<span class="pill">Meesho • Flipkart • Amazon Sellers ke liye</span>
+<h1>Shipping label crop karo, <span class="hl">store stamp</span> lagao — seconds me.</h1>
+<p class="sub">Marketplace ka bada A4 label PDF upload karo. GBC Label Studio label ko crop karke uspar aapke store ka naam, follow QR code, customer ke naam ke saath personal thank-you message aur 5-star reminder laga deta hai. Alag se thank-you card daalne ka time khatam!</p>
+<div class="hero-cta"><a class="btn big" href="#tool">Abhi Free Try Karo →</a><a class="btn big ghost" href="#how">Kaise Kaam Karta Hai</a></div>
+<p class="hero-note">🔒 100% private — aapki PDF file browser ke andar hi process hoti hai, kisi server par upload nahi hoti.</p>
+</div>
+<div class="mock"><div class="lab">
+<div class="row"><span>SHIP TO</span><span>Order #482910</span></div>
+<div class="row"><span>Customer Name</span><span>Anjali Sharma</span></div>
+<div class="barcode"></div>
+<div class="row"><span>SKU: KURTI-01</span><span>Size M • Qty 1</span></div>
+<div class="stampmock"><div style="flex:1">
+<p style="letter-spacing:1px;font-size:10.5px;font-weight:700">THANK YOU FOR SHOPPING WITH</p>
+<h4>🏪 YOUR STORE</h4>
+<p><i>"Dear Anjali, thank you for choosing quality. Enjoy your purchase!"</i></p>
+<div class="stars">★★★★★</div><p>Loved it? Rate us 5 stars!</p>
+</div><canvas class="qr" id="heroQr" width="172" height="172"></canvas></div>
+<p style="text-align:right;font-size:11px;color:var(--mut);margin-top:6px">Scan karke store follow karein ↑</p>
+</div></div>
+</div>
+
+<section id="features"><div class="wrap">
+<h2>Sellers ke liye banaya gaya, sellers ki problem se</h2>
+<p class="lead">Har parcel ke saath thank-you card print karna, kaatna, daalna — ye time ab bachega. Stamp seedha label par print hoga.</p>
+<div class="grid3">
+<div class="card"><div class="ic">✂️</div><h3>Smart Label Crop</h3><p>Meesho, Flipkart aur Amazon ke A4 label+invoice PDF se sirf shipping label crop hota hai. Layout alag ho to sliders se crop adjust kar sakte ho.</p></div>
+<div class="card"><div class="ic">🏪</div><h3>Store Stamp + QR</h3><p>Aapke store ka naam aur store link ka QR code label par. Customer scan karke seedha aapka store follow karega — repeat orders badhenge.</p></div>
+<div class="card"><div class="ic">💌</div><h3>Personal Greeting</h3><p>Label se customer ka naam auto-detect karke "Dear Anjali, thank you…" jaisa personal message. 100 ready messages har label par rotate hote hain.</p></div>
+<div class="card"><div class="ic">⭐</div><h3>5-Star Reminder</h3><p>Har label par pyara sa rating reminder — khush customer ko 5 star dena yaad rahega, store rating improve hogi.</p></div>
+<div class="card"><div class="ic">🖨️</div><h3>4×6 Thermal + A4</h3><p>Thermal printer ke liye 4×6 inch label, ya normal printer ke liye A4 par 4 labels ek saath. Jo printer hai, wahi format chuno.</p></div>
+<div class="card"><div class="ic">📄</div><h3>Merge PDF</h3><p>Alag-alag order PDFs ko ek file me jodo, order badlo, ek click me print-ready PDF download karo.</p></div>
+<div class="card"><div class="ic">📦</div><h3>SKU Sort + Pick List</h3><p>Labels SKU-wise sort karo taaki same product ek saath pack ho, aur stock nikaalne ke liye SKU pick list CSV download karo.</p></div>
+<div class="card"><div class="ic">💵</div><h3>COD / Prepaid Filter</h3><p>Sirf COD ya sirf Prepaid labels alag download karo. Invoice bhi chahiye to har label ke saath invoice page bhi milega.</p></div>
+<div class="card"><div class="ic">🇮🇳</div><h3>Hinglish Messages</h3><p>100 ready thank-you messages Hindi-English mix me — Indian customers ko apna-apna lagega, har parcel par alag message.</p></div>
+</div></div></section>
+
+<section id="how" style="padding-top:10px"><div class="wrap">
+<h2>Sirf 3 steps</h2><p class="lead">Koi software install nahi, koi signup nahi. Browser me kholo aur kaam shuru.</p>
+<div class="grid3">
+<div class="card"><div class="stepnum">1</div><h3>Label PDF Upload Karo</h3><p>Seller panel se download kiya hua label PDF yahan drag-drop karo. Ek file me kitne bhi orders ho sakte hain.</p></div>
+<div class="card"><div class="stepnum">2</div><h3>Store Details Set Karo</h3><p>Store naam, store link (QR ke liye), greeting aur stars on/off karo. Settings device par save ho jati hain — agli baar ready milega.</p></div>
+<div class="card"><div class="stepnum">3</div><h3>Download & Print</h3><p>Preview dekho, format chuno (4×6 ya A4), PDF download karo aur seedha print karke parcel par chipka do.</p></div>
+</div></div></section>
+
+<section id="tool"><div class="wrap">
+<h2>GBC Label Studio — Free Trial Tool</h2>
+<p class="lead">Marketplace chuno, PDF upload karo, stamp set karo, download karo. Sab kuch aapke browser me hota hai — file kahin upload nahi hoti.</p>
+<div class="tabs" id="tabs">
+<button class="tab on" data-mp="meesho">🟣 Meesho Label Crop</button>
+<button class="tab" data-mp="flipkart">🟡 Flipkart Label Crop</button>
+<button class="tab" data-mp="amazon">🟠 Amazon Label Crop</button>
+<button class="tab" data-mp="merge">📄 Merge PDF</button>
+</div>
+
+<div id="labelTool" class="toolgrid">
+<div class="panel">
+<h3>1️⃣ Label PDF Upload</h3>
+<div class="drop" id="drop"><div class="big">📥</div><b>PDF yahan drag-drop karo</b><p>ya click karke file chuno • Multi-page PDF chalega</p></div>
+<input type="file" id="fileIn" accept="application/pdf" class="hidden">
+<div class="fileinfo" id="fileInfo"></div>
+
+<h3 style="margin-top:26px">2️⃣ Store Stamp Settings</h3>
+<div class="switchrow"><span>Store Stamp<small>Label ke neeche stamp print hoga</small></span><label class="sw"><input type="checkbox" id="optStamp" checked><i></i></label></div>
+<label class="f">Store ka Naam</label>
+<input type="text" id="storeName" placeholder="e.g. Sharma Fashion Hub" maxlength="40">
+<label class="f">Store Link (QR code ke liye)</label>
+<input type="url" id="storeLink" placeholder="https://www.meesho.com/your-store">
+<div class="switchrow"><span>QR Code<small>Scan karke customer store follow karega</small></span><label class="sw"><input type="checkbox" id="optQr" checked><i></i></label></div>
+<div class="switchrow"><span>Personal Greeting<small>Customer naam label se auto-detect</small></span><label class="sw"><input type="checkbox" id="optGreet" checked><i></i></label></div>
+<div class="switchrow"><span>100 Rotating Messages<small>Har label par alag thank-you message</small></span><label class="sw"><input type="checkbox" id="optRotate" checked><i></i></label></div>
+<div class="switchrow"><span>5-Star Reminder<small>★★★★★ Loved it? Rate us 5 stars!</small></span><label class="sw"><input type="checkbox" id="optStars" checked><i></i></label></div>
+<label class="f">Stamp Size</label>
+<div class="seg" id="stampSize"><button data-v="small">Chhota</button><button data-v="medium" class="on">Medium</button><button data-v="large">Bada</button></div>
+
+<h3 style="margin-top:26px">3️⃣ Crop Adjust (layout alag ho to)</h3>
+<div class="sliders">
+<div><label>Left <span id="vL"></span></label><input type="range" id="cropL" min="0" max="45" step="0.5"></div>
+<div><label>Right <span id="vR"></span></label><input type="range" id="cropR" min="55" max="100" step="0.5"></div>
+<div><label>Top <span id="vT"></span></label><input type="range" id="cropT" min="0" max="45" step="0.5"></div>
+<div><label>Bottom <span id="vB"></span></label><input type="range" id="cropB" min="20" max="100" step="0.5"></div>
+</div>
+<button class="btn ghost" id="cropReset" style="margin-top:12px;padding:9px 18px;font-size:14px">↺ Default Crop</button>
+
+<h3 style="margin-top:26px">4️⃣ Packing Options</h3>
+<div class="switchrow"><span>SKU-wise Sort<small>Same SKU ke labels ek saath — packing fast</small></span><label class="sw"><input type="checkbox" id="optSortSku"><i></i></label></div>
+<div class="switchrow"><span>Invoice Bhi Rakho<small>Har label ke baad uska invoice page</small></span><label class="sw"><input type="checkbox" id="optInvoice"><i></i></label></div>
+<label class="f">Payment Filter</label>
+<div class="seg" id="payFilter"><button data-v="all" class="on">Sab</button><button data-v="cod">Sirf COD</button><button data-v="prepaid">Sirf Prepaid</button></div>
+<button class="btn ghost" id="pickBtn" style="margin-top:14px;padding:10px 18px;font-size:14px" disabled>📋 Pick List CSV Download</button>
+
+<h3 style="margin-top:26px">5️⃣ Print Format</h3>
+<div class="seg" id="fmt"><button data-v="thermal" class="on">🖨️ 4×6 Thermal</button><button data-v="a4">📄 A4 (4 per sheet)</button></div>
+<button class="btn big" id="processBtn" style="width:100%;margin-top:22px" disabled>⬇️ Processed PDF Download Karo</button>
+<div class="status" id="status"></div>
+<div class="counter"><div>🎁 Plan: FREE TRIAL (Unlimited)</div><div id="counterBox">Labels processed: 0</div></div>
+</div>
+
+<div class="panel">
+<h3>👀 Live Preview</h3>
+<div class="prevwrap" id="prevWrap"><div class="prevempty" id="prevEmpty">PDF upload karte hi yahan pehle page ka preview dikhega.<br>Teal box = crop hone wala label hissa.</div><canvas id="prevCanvas" class="hidden"></canvas><div class="cropbox hidden" id="cropBox"></div></div>
+<h3 style="margin-top:22px">🏷️ Stamp Preview</h3>
+<div class="stampprev" id="stampPrev">
+<div style="flex:1"><p style="letter-spacing:1px;font-size:10.5px;font-weight:700">THANK YOU FOR SHOPPING WITH</p>
+<h4 id="spName">🏪 YOUR STORE</h4>
+<p id="spMsg"><i>"Dear Customer, thank you for your order!"</i></p>
+<div class="stars" id="spStars">★★★★★</div><p id="spRate">Loved it? Rate us 5 stars!</p></div>
+<img id="spQr" alt="Store QR">
+</div>
+<p style="font-size:13px;color:var(--mut);margin-top:12px">Note: Preview me pehla message dikhta hai. Download PDF me har label par customer ke naam ke saath alag message aayega (rotating on ho to).</p>
+</div>
+</div>
+
+<div id="mergeTool" class="panel hidden" style="max-width:760px;margin:0 auto">
+<h3>📄 Merge PDF — Kai PDFs ko ek banao</h3>
+<div class="drop" id="mergeDrop"><div class="big">📥</div><b>PDF files yahan drag-drop karo</b><p>ya click karke chuno • Ek se zyada files ek saath</p></div>
+<input type="file" id="mergeIn" accept="application/pdf" multiple class="hidden">
+<div id="mergeList"></div>
+<button class="btn big" id="mergeBtn" style="width:100%;margin-top:22px" disabled>⬇️ Merged PDF Download Karo</button>
+<div class="status" id="mergeStatus"></div>
+</div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+<h2>Pricing</h2>
+<p class="lead">Abhi launch offer me sab kuch <b>FREE</b> hai. Subscription plans jald launch honge — trial users ko pehle inform kiya jayega.</p>
+<div class="pricegrid">
+<div class="plan"><span class="tag">🎉 ABHI LIVE</span><h3>Free Trial</h3><div class="amt">₹0</div><div class="per">launch period ke liye</div>
+<ul><li>Meesho + Flipkart + Amazon crop</li><li>Store stamp + QR code</li><li>100 rotating messages</li><li>4×6 + A4 format</li><li>Merge PDF</li><li>Unlimited labels</li></ul>
+<a class="btn" href="#tool" style="margin-top:20px">Free Shuru Karo</a></div>
+<div class="plan hot"><span class="tag">JALD AA RAHA HAI</span><h3>Growth</h3><div class="amt">₹299</div><div class="per">per month (proposed)</div>
+<ul><li>Free Trial ki sab features</li><li>Multiple store profiles</li><li>Custom message templates</li><li>Priority support</li></ul>
+<a class="btn ghost" href="https://wa.me/919977077027?text=GBC%20Label%20Studio%20Growth%20plan%20ki%20details%20chahiye" target="_blank" style="margin-top:20px">WhatsApp Par Poochho</a></div>
+<div class="plan"><span class="tag">JALD AA RAHA HAI</span><h3>Pro</h3><div class="amt">₹599</div><div class="per">per month (proposed)</div>
+<ul><li>Growth ki sab features</li><li>Team access (multi-user)</li><li>Bulk processing priority</li><li>Growth By Click consultation</li></ul>
+<a class="btn ghost" href="https://wa.me/919977077027?text=GBC%20Label%20Studio%20Pro%20plan%20ki%20details%20chahiye" target="_blank" style="margin-top:20px">WhatsApp Par Poochho</a></div>
+</div></div></section>
+
+<section id="faq" style="padding-top:10px"><div class="wrap" style="max-width:820px">
+<h2>Aksar Poochhe Jane Wale Sawaal</h2><div style="height:30px"></div>
+<details><summary>Kya meri label PDF kahin upload hoti hai?</summary><p>Nahi. Saari processing aapke browser ke andar hoti hai. Customer ka naam, address — kuch bhi kisi server par nahi jata. Internet band karke bhi tool chalega (page load hone ke baad).</p></details>
+<details><summary>Customer ka naam auto kaise aata hai?</summary><p>Tool PDF ke text se "Customer Name / Ship To / Deliver To" jaisi details padhkar naam nikaalta hai. Naam na mile to greeting me "Dear Customer" aayega. Har marketplace ka layout alag hota hai, isliye kabhi-kabhi naam miss ho sakta hai.</p></details>
+<details><summary>Crop galat ho raha hai, label kat raha hai?</summary><p>Preview me teal box dekho — wahi hissa crop hoga. Crop sliders (Left/Right/Top/Bottom) se box ko label ke hisaab se adjust karo, phir download karo. Settings save ho jati hain.</p></details>
+<details><summary>Kaun sa printer chalega?</summary><p>4×6 thermal label printer ke liye "4×6 Thermal" format, aur normal A4 printer ke liye "A4 (4 per sheet)" — ek A4 page par 4 labels print honge, kaat kar chipka sakte ho.</p></details>
+<details><summary>QR code me kya link daalun?</summary><p>Apne Meesho/Flipkart/Amazon store page ka link daalo. Customer scan karke seedha store par pahunchega aur follow kar sakega. Instagram/WhatsApp link bhi daal sakte ho.</p></details>
+<details><summary>Abhi free hai, baad me charge lagega?</summary><p>Launch period me tool bilkul free aur unlimited hai. Aage subscription plans (₹299/₹599 per month proposed) aayenge — trial users ko pehle bataya jayega, achanak band nahi hoga.</p></details>
+</div></section>
+
+<footer><div class="wrap">
+<div class="footgrid">
+<div><h4>GBC Label Studio</h4><p>Growth By Click ka seller tool — Meesho, Flipkart aur Amazon sellers ke liye label crop, store stamp aur QR greeting, bilkul aasan.</p><p style="margin-top:10px"><i>Click. Grow. Repeat.</i></p></div>
+<div><h4>Contact</h4><p>📞 <a href="tel:+919977077027">9977077027</a><br>💬 <a href="https://wa.me/919977077027" target="_blank">WhatsApp Karo</a><br>✉️ <a href="mailto:growthbyclick@gmail.com">growthbyclick@gmail.com</a></p></div>
+<div><h4>Growth By Click</h4><p>📷 <a href="https://www.instagram.com/growthbyclick.co" target="_blank">@growthbyclick.co</a><br>🌐 <a href="https://www.growthbyclick.com" target="_blank">www.growthbyclick.com</a><br>📍 Indore, Madhya Pradesh</p></div>
+</div>
+<div class="copy">© 2026 Growth By Click • GBC Label Studio • Made for Indian marketplace sellers 🇮🇳</div>
+</div></footer>
+<div class="modal hidden" id="regModal"><div class="modalcard">
+<span class="pill">🎁 FREE TRIAL REGISTRATION</span>
+<h3>Ek baar register karo, phir unlimited free use karo</h3>
+<p>Details sirf Growth By Click ke paas jayengi taaki hum aapko updates aur seller offers bhej saken. Aapki label PDF kabhi upload nahi hoti.</p>
+<label class="f">Aapka Naam *</label><input type="text" id="regName" placeholder="e.g. Rahul Sharma">
+<label class="f">City *</label><input type="text" id="regCity" placeholder="e.g. Indore">
+<label class="f">WhatsApp Number *</label><input type="text" id="regWa" placeholder="10-digit mobile number" maxlength="13" inputmode="numeric">
+<label class="f">Email</label><input type="text" id="regEmail" placeholder="you@example.com">
+<label class="f">Platform</label><select id="regPlatform"><option>Meesho</option><option>Flipkart</option><option>Amazon</option><option>Multiple</option></select>
+<label class="f">Store / Account Naam</label><input type="text" id="regStore" placeholder="e.g. Sharma Fashion Hub">
+<div class="regerr" id="regErr"></div>
+<button class="btn big" id="regBtn" style="width:100%">✅ Register Karke Free Shuru Karo</button>
+<p style="text-align:center;margin-top:12px;font-size:12.5px">Register karte hi tool unlock ho jayega. Koi payment nahi, koi password nahi manga jayega.</p>
+</div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const API='https://gbc-account-panel-api.vercel.app/api/v1';
+function isRegistered(){return !!localStorage.getItem('gbcLabelUserKey');}
+let pendingAction=null;
+function requireRegistration(action){if(isRegistered()){action();return;}pendingAction=action;$('regModal').classList.remove('hidden');}
+$('regBtn').onclick=async()=>{const btn=$('regBtn');btn.disabled=true;$('regErr').textContent='';
+const body={name:$('regName').value.trim(),city:$('regCity').value.trim(),whatsapp:$('regWa').value.trim(),email:$('regEmail').value.trim(),platform:$('regPlatform').value,storeName:$('regStore').value.trim()};
+try{const r=await fetch(API+'/label-studio/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+const j=await r.json();if(!r.ok)throw new Error(j.error||'Registration fail ho gaya');
+localStorage.setItem('gbcLabelUserKey',j.userKey);localStorage.setItem('gbcLabelUser',JSON.stringify(j.user));
+if(body.storeName&&!$('storeName').value){$('storeName').value=body.storeName;saveSettings();refreshStampPreview();}
+$('regModal').classList.add('hidden');setStatus('🎉 Welcome '+body.name.split(' ')[0]+'! Free trial active hai.','ok');
+if(pendingAction){const a=pendingAction;pendingAction=null;a();}
+}catch(e){$('regErr').textContent=e.message;}btn.disabled=false;};
+function reportUsage(labels,platform){const k=localStorage.getItem('gbcLabelUserKey');if(!k)return;
+fetch(API+'/label-studio/usage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userKey:k,labels,platform})}).catch(()=>{});}
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const PRESETS={meesho:{l:3,r:97,t:1.5,b:47,label:'Meesho'},flipkart:{l:3,r:97,t:1.5,b:54,label:'Flipkart'},amazon:{l:4,r:96,t:2,b:46,label:'Amazon'}};
+let mp='meesho',fmt='thermal',stampSize='medium',payFilter='all',pdfBytes=null,pdfName='',pageCount=0,mergeFiles=[],pageMeta=[];
+document.querySelectorAll('#payFilter button').forEach(b=>b.onclick=()=>setSeg('payFilter',b.dataset.v,v=>payFilter=v));
+function parseMeta(text){const sku=(text.match(/SKU\s*[:\-]?\s*([A-Za-z0-9_\-\/]+)/i)||[])[1]||'';
+const qty=parseInt((text.match(/Qty\s*[:\-]?\s*(\d+)/i)||[])[1]||'1');
+const cod=/\bCOD\b|cash on delivery/i.test(text);
+return{sku,qty,cod,name:extractName(text)};}
+const OPEN=["thank you for your order!","thank you for shopping with us!","aapke order ke liye dil se shukriya!","thank you for choosing quality!","aapka order pack karke bheja hai, ummeed hai pasand aayega!","thank you for supporting our small business!","aapki khushi hi hamari kamai hai, thank you!","thank you for trusting us with your order!","order ke liye bahut-bahut dhanyavaad!","thank you for being our valued customer!"];
+const CLOSE=["Enjoy your purchase!","Umeed hai aapko bahut pasand aayega!","Phir se zaroor aaiyega!","Your support means the world to us!","Khush rahiye, muskurate rahiye!","We hope it brings you joy!","Aapka din shubh ho!","Happy shopping, see you again!","Dil se shukriya, phir milenge!","Made with care, packed with love!"];
+const MESSAGES=[];OPEN.forEach(o=>CLOSE.forEach(c=>MESSAGES.push(o+' '+c))); // 100 rotating messages
+function msgFor(i,name){const m=MESSAGES[i%100];return 'Dear '+(name||'Customer')+', '+m;}
+/* settings */
+const SKEY='gbcLabelStudioSettings';
+function saveSettings(){try{localStorage.setItem(SKEY,JSON.stringify({storeName:$('storeName').value,storeLink:$('storeLink').value,stamp:$('optStamp').checked,qr:$('optQr').checked,greet:$('optGreet').checked,rotate:$('optRotate').checked,stars:$('optStars').checked,stampSize,fmt,crops:JSON.parse(localStorage.getItem(SKEY)||'{}').crops||{}}))}catch(e){}}
+function saveCrop(){try{const s=JSON.parse(localStorage.getItem(SKEY)||'{}');s.crops=s.crops||{};s.crops[mp]=cropVals();localStorage.setItem(SKEY,JSON.stringify(s))}catch(e){}}
+function loadSettings(){try{const s=JSON.parse(localStorage.getItem(SKEY)||'{}');if(s.storeName)$('storeName').value=s.storeName;if(s.storeLink)$('storeLink').value=s.storeLink;['Stamp','Qr','Greet','Rotate','Stars'].forEach(k=>{const v=s[k.toLowerCase()];if(v!==undefined)$('opt'+k).checked=v});if(s.stampSize)setSeg('stampSize',s.stampSize,v=>stampSize=v);if(s.fmt)setSeg('fmt',s.fmt,v=>fmt=v);}catch(e){}}
+function setSeg(id,val,cb){document.querySelectorAll('#'+id+' button').forEach(b=>b.classList.toggle('on',b.dataset.v===val));cb(val);}
+document.querySelectorAll('#stampSize button').forEach(b=>b.onclick=()=>{setSeg('stampSize',b.dataset.v,v=>stampSize=v);saveSettings();});
+document.querySelectorAll('#fmt button').forEach(b=>b.onclick=()=>{setSeg('fmt',b.dataset.v,v=>fmt=v);saveSettings();});
+function counter(add){let n=parseInt(localStorage.getItem('gbcLabelsProcessed')||'0');if(add){n+=add;localStorage.setItem('gbcLabelsProcessed',n);}$('counterBox').textContent='Labels processed: '+n;}
+/* tabs */
+document.querySelectorAll('#tabs .tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('#tabs .tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');mp=t.dataset.mp;const merge=mp==='merge';$('labelTool').classList.toggle('hidden',merge);$('mergeTool').classList.toggle('hidden',!merge);if(!merge)applyPreset();});
+function cropVals(){return{l:+$('cropL').value,r:+$('cropR').value,t:+$('cropT').value,b:+$('cropB').value};}
+function applyPreset(){let c=PRESETS[mp];try{const s=JSON.parse(localStorage.getItem(SKEY)||'{}');if(s.crops&&s.crops[mp])c=s.crops[mp];}catch(e){}$('cropL').value=c.l;$('cropR').value=c.r;$('cropT').value=c.t;$('cropB').value=c.b;syncCropLabels();}
+$('cropReset').onclick=()=>{try{const s=JSON.parse(localStorage.getItem(SKEY)||'{}');if(s.crops)delete s.crops[mp];localStorage.setItem(SKEY,JSON.stringify(s));}catch(e){}applyPreset();};
+['cropL','cropR','cropT','cropB'].forEach(id=>$(id).addEventListener('input',()=>{syncCropLabels();saveCrop();}));
+function syncCropLabels(){const c=cropVals();$('vL').textContent=c.l+'%';$('vR').textContent=c.r+'%';$('vT').textContent=c.t+'%';$('vB').textContent=c.b+'%';positionCropBox();}
+function positionCropBox(){const cv=$('prevCanvas');if(cv.classList.contains('hidden'))return;const wrap=$('prevWrap'),box=$('cropBox'),c=cropVals();const wr=wrap.getBoundingClientRect(),cr=cv.getBoundingClientRect();box.classList.remove('hidden');box.style.left=(cr.left-wr.left+cr.width*c.l/100)+'px';box.style.top=(cr.top-wr.top+cr.height*c.t/100)+'px';box.style.width=(cr.width*(c.r-c.l)/100)+'px';box.style.height=(cr.height*(c.b-c.t)/100)+'px';}
+window.addEventListener('resize',positionCropBox);
+/* stamp preview + QR */
+async function refreshStampPreview(){const name=$('storeName').value.trim()||'YOUR STORE';$('spName').textContent='🏪 '+name.toUpperCase();$('spMsg').innerHTML='<i>"'+msgFor(0,window._firstName||null)+'"</i>';$('spStars').style.display=$('optStars').checked?'':'none';$('spRate').style.display=$('optStars').checked?'':'none';$('stampPrev').style.opacity=$('optStamp').checked?'1':'.35';const link=$('storeLink').value.trim();try{$('spQr').src=await QRCode.toDataURL(link||'https://www.instagram.com/growthbyclick.co',{width:220,margin:1});}catch(e){}$('spQr').style.display=$('optQr').checked?'':'none';}
+['storeName','storeLink'].forEach(id=>$(id).addEventListener('input',()=>{saveSettings();refreshStampPreview();}));
+['optStamp','optQr','optGreet','optRotate','optStars'].forEach(id=>$(id).addEventListener('change',()=>{saveSettings();refreshStampPreview();}));
+QRCode.toCanvas($('heroQr'),'https://www.instagram.com/growthbyclick.co',{width:172,margin:1}).catch(()=>{});
+/* file handling */
+function setupDrop(dropId,inputId,handler){const d=$(dropId),inp=$(inputId);d.onclick=()=>inp.click();inp.onchange=()=>{if(inp.files.length)handler([...inp.files]);inp.value='';};['dragover','dragenter'].forEach(e=>d.addEventListener(e,ev=>{ev.preventDefault();d.classList.add('over');}));['dragleave','drop'].forEach(e=>d.addEventListener(e,ev=>{ev.preventDefault();d.classList.remove('over');}));d.addEventListener('drop',ev=>{const f=[...ev.dataTransfer.files].filter(x=>x.type==='application/pdf'||x.name.toLowerCase().endsWith('.pdf'));if(f.length)handler(f);});}
+setupDrop('drop','fileIn',async files=>{const f=files[0];pdfName=f.name;pdfBytes=new Uint8Array(await f.arrayBuffer());setStatus('PDF load ho raha hai…','');try{const doc=await pdfjsLib.getDocument({data:pdfBytes.slice()}).promise;pageCount=doc.numPages;$('fileInfo').textContent='✅ '+pdfName+' — '+pageCount+' page(s) / label(s)';const page=await doc.getPage(1);const vp=page.getViewport({scale:1.6});const cv=$('prevCanvas');cv.width=vp.width;cv.height=vp.height;await page.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;$('prevEmpty').classList.add('hidden');cv.classList.remove('hidden');positionCropBox();pageMeta=[];for(let i=1;i<=doc.numPages;i++)pageMeta.push(parseMeta(await pageText(await doc.getPage(i))));
+window._firstName=pageMeta[0]&&pageMeta[0].name;refreshStampPreview();$('processBtn').disabled=false;$('pickBtn').disabled=false;setStatus(pageCount+' label(s) ready hain. Settings check karke download karo.','ok');}catch(e){setStatus('PDF padh nahi paye: '+e.message,'err');}});
+async function pageText(page){const tc=await page.getTextContent();let lines={},out=[];tc.items.forEach(it=>{const y=Math.round(it.transform[5]);(lines[y]=lines[y]||[]).push(it.str);});Object.keys(lines).sort((a,b)=>b-a).forEach(y=>out.push(lines[y].join(' ')));return out.join('\n');}
+function cleanName(s){if(!s)return null;s=s.replace(/[^A-Za-z .'-]/g,' ').replace(/\s+/g,' ').trim();const bad=/^(address|phone|mobile|pin|order|invoice|ship|deliver|customer|name|india|state|city)$/i;const words=s.split(' ').filter(w=>w.length>1&&!bad.test(w));if(!words.length)return null;return words.slice(0,2).map(w=>w[0].toUpperCase()+w.slice(1).toLowerCase()).join(' ');}
+function extractName(text){if(!text)return null;const pats=[/Customer Name\s*[:\-]?\s*([A-Za-z][A-Za-z .'-]{2,40})/i,/Ship To\s*[:\-]?\s*([A-Za-z][A-Za-z .'-]{2,40})/i,/Deliver To\s*[:\-]?\s*([A-Za-z][A-Za-z .'-]{2,40})/i,/Delivery Address\s*[:\-]?\s*([A-Za-z][A-Za-z .'-]{2,40})/i,/Name\s*[:\-]\s*([A-Za-z][A-Za-z .'-]{2,40})/i];for(const p of pats){const m=text.match(p);if(m){const n=cleanName(m[1].split(/\d/)[0]);if(n)return n;}}return null;}
+function setStatus(t,cls){const s=$('status');s.textContent=t;s.className='status '+(cls||'');}
+function download(bytes,name){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+/* stamp drawing */
+function starPath(cx,cy,r){let p='';for(let i=0;i<10;i++){const ang=-Math.PI/2+i*Math.PI/5,rad=i%2?r*0.45:r;p+=(i?'L':'M')+(cx+rad*Math.cos(ang)).toFixed(1)+' '+(cy+rad*Math.sin(ang)).toFixed(1);}return p+'Z';}
+function wrapText(text,font,size,maxW){const words=text.split(' '),lines=[];let cur='';words.forEach(w=>{const t=cur?cur+' '+w:w;if(font.widthOfTextAtSize(t,size)>maxW&&cur){lines.push(cur);cur=w;}else cur=t;});if(cur)lines.push(cur);return lines.slice(0,3);}
+async function drawStamp(page,x,y,w,h,ctx){const{rgb,StandardFonts}=PDFLib;const deep=rgb(1/255,60/255,72/255),teal=rgb(0,138/255,158/255),mut=rgb(.36,.44,.47),gold=rgb(232/255,163/255,61/255);
+page.drawRectangle({x,y,width:w,height:h,borderColor:deep,borderWidth:1.4,color:rgb(251/255,250/255,246/255)});
+const qrW=ctx.qrImg?Math.min(h-14,w*0.30):0,tx=x+9,tw=w-18-qrW-(qrW?8:0);let cy=y+h-13;
+page.drawText('THANK YOU FOR SHOPPING WITH',{x:tx,y:cy,size:Math.max(5.5,h*0.075),font:ctx.bold,color:mut});cy-=h*0.20;
+let name=(ctx.storeName||'YOUR STORE').toUpperCase();let ns=Math.min(15,h*0.19);while(ctx.bold.widthOfTextAtSize(name,ns)>tw&&ns>7)ns-=0.5;
+page.drawText(name,{x:tx,y:cy,size:ns,font:ctx.bold,color:deep});cy-=h*0.17;
+if(ctx.greet){const lines=wrapText('"'+ctx.message+'"',ctx.italic,Math.max(6.5,h*0.095),tw);lines.forEach(l=>{page.drawText(l,{x:tx,y:cy,size:Math.max(6.5,h*0.095),font:ctx.italic,color:mut});cy-=h*0.125;});}
+if(ctx.stars){const r=Math.max(4,h*0.07);for(let i=0;i<5;i++)page.drawSvgPath(starPath(0,0,r),{x:tx+r+i*(r*2.25),y:cy+r*0.4,color:gold});const rate='Loved it? Rate us 5 stars!';page.drawText(rate,{x:tx+r*11.5,y:cy,size:Math.max(6,h*0.085),font:ctx.bold,color:deep});}
+if(ctx.qrImg){page.drawImage(ctx.qrImg,{x:x+w-qrW-7,y:y+7,width:qrW,height:qrW});}
+}
+/* process labels */
+$('processBtn').onclick=()=>requireRegistration(processLabels);
+async function processLabels(){if(!pdfBytes)return;const btn=$('processBtn');btn.disabled=true;setStatus('Labels process ho rahe hain…','');
+try{const{PDFDocument,StandardFonts}=PDFLib;const src=await PDFDocument.load(pdfBytes.slice(),{ignoreEncryption:true});
+const names=pageMeta.map(m=>m.name);
+let order=src.getPageIndices().filter(i=>payFilter==='all'||(payFilter==='cod'?pageMeta[i]&&pageMeta[i].cod:!(pageMeta[i]&&pageMeta[i].cod)));
+if($('optSortSku').checked)order.sort((a,b)=>String(pageMeta[a]?.sku||'').localeCompare(String(pageMeta[b]?.sku||'')));
+if(!order.length)throw new Error('Is filter me koi label nahi mila (COD/Prepaid check karo)');
+const out=await PDFDocument.create();const bold=await out.embedFont(StandardFonts.HelveticaBold),italic=await out.embedFont(StandardFonts.HelveticaOblique);
+let qrImg=null;const link=$('storeLink').value.trim();if($('optStamp').checked&&$('optQr').checked&&link){const url=await QRCode.toDataURL(link,{width:300,margin:1});qrImg=await out.embedPng(url);}
+const c=cropVals(),stampOn=$('optStamp').checked,sizeFrac={small:.16,medium:.21,large:.27}[stampSize];
+const cells=fmt==='thermal'?[{w:288,h:432}]:[{w:595.28,h:841.89}];
+let cellIdx=0,curPage=null;
+let outCount=0;
+for(const i of order){const sp=src.getPage(i),pw=sp.getWidth(),ph=sp.getHeight();
+const left=pw*c.l/100,right=pw*c.r/100,bottom=ph*(1-c.b/100),top=ph*(1-c.t/100);
+const emb=await out.embedPage(sp,{left,bottom,right,top});const ew=right-left,eh=top-bottom;
+let cx,cy,cw,ch;
+if(fmt==='thermal'){curPage=out.addPage([288,432]);cx=8;cy=8;cw=272;ch=416;}
+else{if(cellIdx%4===0)curPage=out.addPage([595.28,841.89]);const col=cellIdx%2,row=Math.floor(cellIdx%4/2);cw=595.28/2-16;ch=841.89/2-16;cx=8+col*(595.28/2);cy=841.89-8-ch-row*(841.89/2);cellIdx++;}
+const stampH=stampOn?ch*sizeFrac:0,labelH=ch-stampH-(stampOn?6:0);
+const scale=Math.min(cw/ew,labelH/eh),dw=ew*scale,dh=eh*scale;
+curPage.drawPage(emb,{x:cx+(cw-dw)/2,y:cy+stampH+(stampOn?6:0)+(labelH-dh)/2,width:dw,height:dh});
+if(stampOn){const message=$('optRotate').checked?msgFor(i,names[i]):msgFor(0,names[i]);
+await drawStamp(curPage,cx,cy,cw,stampH,{bold,italic,qrImg,storeName:$('storeName').value.trim(),greet:$('optGreet').checked,stars:$('optStars').checked,message});}
+outCount++;
+if($('optInvoice').checked){const inv=await out.embedPage(sp,{left:0,bottom:0,right:pw,top:ph*(1-c.b/100)});
+const ip=out.addPage([595.28,841.89]);const is=Math.min(560/pw,800/(ph*(1-c.b/100)));
+ip.drawPage(inv,{x:(595.28-pw*is)/2,y:841.89-20-ph*(1-c.b/100)*is,width:pw*is,height:ph*(1-c.b/100)*is});cellIdx=0;}
+}
+const bytes=await out.save();download(bytes,'GBC-Label-Studio-'+PRESETS[mp].label+'-Labels.pdf');counter(outCount);reportUsage(outCount,mp);
+setStatus('✅ Ho gaya! '+outCount+' label(s) download ho gaye. Print karke parcel par lagao.','ok');
+}catch(e){setStatus('Error: '+e.message,'err');}btn.disabled=false;};
+$('pickBtn').onclick=()=>requireRegistration(()=>{const agg={};
+pageMeta.forEach(m=>{if(m.sku)agg[m.sku]=(agg[m.sku]||0)+(m.qty||1);});
+const rows=Object.entries(agg).sort((a,b)=>a[0].localeCompare(b[0]));
+if(!rows.length){setStatus('Pick list ke liye SKU nahi mila is PDF me.','err');return;}
+const csv='SKU,Total Qty\n'+rows.map(r=>'"'+r[0]+'",'+r[1]).join('\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));
+a.download='GBC-Label-Studio-Pick-List.csv';a.click();setStatus('📋 Pick list download ho gayi — '+rows.length+' SKU.','ok');});
+/* merge */
+setupDrop('mergeDrop','mergeIn',files=>{files.forEach(f=>mergeFiles.push(f));renderMerge();});
+function renderMerge(){const box=$('mergeList');box.innerHTML='';mergeFiles.forEach((f,i)=>{const d=document.createElement('div');d.className='mergeitem';d.innerHTML='<b>'+(i+1)+'. '+f.name+'</b>';[['↑',()=>{if(i>0){[mergeFiles[i-1],mergeFiles[i]]=[mergeFiles[i],mergeFiles[i-1]];renderMerge();}}],['↓',()=>{if(i<mergeFiles.length-1){[mergeFiles[i+1],mergeFiles[i]]=[mergeFiles[i],mergeFiles[i+1]];renderMerge();}}],['✕',()=>{mergeFiles.splice(i,1);renderMerge();}]].forEach(([t,fn])=>{const b=document.createElement('button');b.textContent=t;b.onclick=fn;d.appendChild(b);});box.appendChild(d);});$('mergeBtn').disabled=mergeFiles.length<1;}
+$('mergeBtn').onclick=()=>requireRegistration(mergePdfs);
+async function mergePdfs(){const btn=$('mergeBtn');btn.disabled=true;$('mergeStatus').textContent='Merge ho raha hai…';
+try{const{PDFDocument}=PDFLib;const out=await PDFDocument.create();let pages=0;
+for(const f of mergeFiles){const doc=await PDFDocument.load(new Uint8Array(await f.arrayBuffer()),{ignoreEncryption:true});(await out.copyPages(doc,doc.getPageIndices())).forEach(p=>{out.addPage(p);pages++;});}
+download(await out.save(),'GBC-Label-Studio-Merged.pdf');reportUsage(pages,'merge');$('mergeStatus').textContent='✅ '+mergeFiles.length+' file(s), '+pages+' page(s) merge hokar download ho gaye.';$('mergeStatus').className='status ok';
+}catch(e){$('mergeStatus').textContent='Error: '+e.message;$('mergeStatus').className='status err';}btn.disabled=false;};
+/* init */
+loadSettings();applyPreset();refreshStampPreview();counter(0);
+</script>
+</body>
+</html>
