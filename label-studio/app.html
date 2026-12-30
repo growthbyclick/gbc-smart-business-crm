@@ -174,11 +174,79 @@ footer a, .foot a{padding:5px 0}
   *{animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
 :focus-visible{outline:3px solid rgba(0,138,158,.55);outline-offset:2px}
-</style></head><body>
+</style>
+<style id="seller27">
+:root{--navy:#0A1A2F;--teal:#00AEEF;--deep:#013C48;--bg:#F4F7FA;--txt:#172B3A;--mut:#5b7183;--line:#e2ebf1}
+body{font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;background:var(--bg)}
+h1{font-size:22px!important;letter-spacing:-.4px;color:var(--navy);line-height:1.2}
+h3{font-size:16px;letter-spacing:-.2px}
+.card{border-radius:16px;padding:18px;box-shadow:0 4px 18px rgba(10,26,47,.045)}
+.card:hover{transform:none}
+.btn{border-radius:10px;padding:10px 16px;font-size:14px;transition:filter .15s,transform .15s}
+.btn:hover{filter:brightness(1.06)}.btn:active{transform:scale(.98)}
+.btn.small{padding:8px 13px;font-size:13px}
+input,select,textarea{border-radius:10px;padding:10px 12px;font-size:14px}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(0,174,239,.45);border-color:var(--teal)}
+.logoutbtn{background:#fff;color:#c62828;border:1.5px solid #f3c2c2;box-shadow:none;display:inline-flex;align-items:center;gap:6px}
+.logoutbtn:hover{background:#fdf0f0}
+.side{width:248px;padding:22px 14px;background:linear-gradient(180deg,#0A1A2F,#013C48)}
+.side nav{margin-top:14px;gap:2px}
+.navgroup{color:#7fa8bc;font-size:10.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;padding:14px 12px 5px}
+.side nav button{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;font-size:13.5px;font-weight:600;color:#c4dde9;transition:background .15s,color .15s;text-align:left;width:100%}
+.side nav button .ic-svg{width:17px;height:17px;flex:none;opacity:.85}
+.side nav button:hover{background:rgba(255,255,255,.09);color:#fff}
+.side nav button.on{background:linear-gradient(90deg,rgba(0,174,239,.28),rgba(0,174,239,.12));color:#fff;box-shadow:inset 3px 0 0 var(--teal)}
+.sideuser{margin-top:24px;padding:14px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);border-radius:14px;font-size:13px}
+.side-logout{margin-top:12px;width:100%;justify-content:center}
+.main{padding:0 26px 34px;max-width:1240px}
+.topbar{position:sticky;top:0;z-index:50;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:rgba(244,247,250,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:16px 0 14px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.titlewrap{min-width:0}
+.pagesub{color:var(--mut);font-size:13px;margin-top:2px}
+.menubtn{display:none}
+.backdrop{display:none}
+.kpi{display:flex;align-items:center;gap:13px;padding:16px}
+.kpi-ic{width:42px;height:42px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#e6f6fe,#d3eefb);color:#0077a8}
+.kpi-ic svg{width:21px;height:21px}
+.kpi b{font-size:23px;letter-spacing:-.5px;line-height:1.15}
+.kpi span{font-size:12px}
+table{font-size:13.5px}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);padding:10px 8px;white-space:nowrap}
+td{padding:10px 8px}
+tr:hover td{background:#f7fbfd}
+.toolcard{border-radius:16px;padding:18px}
+.authwrap{background:linear-gradient(160deg,#0A1A2F,#013C48 70%,#00697a)}
+.authcard{border-radius:20px;padding:32px 30px}
+.continuebox{background:#eef8fd;border:1.5px solid #bfe9fa;border-radius:14px;padding:16px;margin-top:16px}
+.continuebox b{color:var(--navy);font-size:15px}
+.continuebox p{color:var(--mut);font-size:13.5px;margin:5px 0 12px}
+@media(max-width:900px){.g4{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){
+ .menubtn{display:inline-flex;align-items:center;gap:6px}
+ .side{left:-262px;width:248px;transition:left .25s ease;box-shadow:0 0 40px rgba(0,0,0,.35);z-index:90}
+ .side.open{left:0}
+ .backdrop{display:block;position:fixed;inset:0;background:rgba(10,26,47,.45);z-index:80;opacity:0;pointer-events:none;transition:opacity .25s}
+ .backdrop.show{opacity:1;pointer-events:auto}
+ .main{padding:0 16px 30px}
+ .topbar{padding:13px 0 12px;gap:8px}
+ h1{font-size:20px!important}
+ .pagesub{font-size:12.5px}
+ #planBadge{display:none}
+ .g2{grid-template-columns:1fr}
+ .card{padding:16px;border-radius:14px}
+ .kpi{padding:14px;gap:11px}.kpi b{font-size:20px}.kpi-ic{width:38px;height:38px}
+ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ th,td{white-space:nowrap}
+ td .mut{white-space:normal}
+ .authcard{padding:26px 20px}
+}
+@media(max-width:480px){.g4{grid-template-columns:1fr 1fr;gap:11px}.g3{grid-template-columns:1fr}}
+</style>
+</head><body>
 
 <div id="authView" class="authwrap"><div class="authcard">
 <div class="logo"><div class="glogo gbc-logo-img" role="img" aria-label="Growth By Click logo"></div><div><b>GBC SellerHub</b><span>BY GROWTH BY CLICK</span></div></div>
 <p class="mut" style="margin-top:12px">Meesho, Flipkart aur Amazon sellers ke liye ek hi platform — label cropper, PDF tools, analytics aur calculators. Abhi <b>free</b> shuru karo.</p>
+<div id="continueBox" class="continuebox hidden"><b id="continueName"></b><p>Aap is device par pehle se login hain. Dashboard kholna hai ya dusre account se login karna hai?</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn small" id="continueBtn">Dashboard Kholo</button><button class="btn small ghost" id="switchBtn">Logout Karke Dusra Account</button></div></div>
 <div class="tabs"><button id="tabLogin" class="on">Login</button><button id="tabReg">Register Free</button></div>
 
 <form id="loginForm">
@@ -216,13 +284,16 @@ footer a, .foot a{padding:5px 0}
 <aside class="side" id="side">
 <div class="logo"><div class="glogo gbc-logo-img" role="img" aria-label="Growth By Click logo"></div><div><b>GBC SellerHub</b><span style="color:#9fc6d8">SELLER DASHBOARD</span></div></div>
 <nav id="sideNav"></nav>
-<div style="margin-top:26px;padding:14px;background:rgba(255,255,255,.09);border-radius:14px;font-size:13px">
+<div class="sideuser">
 <b id="sideName" style="color:#fff"></b><div id="sidePlan" style="color:#9fc6d8;margin-top:3px"></div>
-<button class="btn small ghost" id="logoutBtn" style="margin-top:12px;width:100%">Logout</button></div>
+<button class="btn small logoutbtn side-logout" id="logoutBtn">Logout</button></div>
 </aside>
-<main class="main">
-<div class="topbar"><button class="btn ghost small" id="burger"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg> Menu</button><h1 id="pageTitle">Overview</h1><span class="badge free" id="planBadge">FREE PLAN</span>
-<a class="btn ghost small" href="index.html" style="margin-left:auto"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg> Website</a></div>
+<div class="backdrop" id="backdrop" onclick="toggleSide(false)"></div><main class="main">
+<div class="topbar"><button class="btn ghost small menubtn" id="burger"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg> Menu</button>
+<div class="titlewrap"><h1 id="pageTitle">Overview</h1><p class="pagesub" id="pageSub">Aapke SellerHub ka overview</p></div>
+<span class="badge" id="planBadge" style="margin-left:auto">FREE PLAN</span>
+<a class="btn ghost small" href="index.html">Website</a>
+<button class="btn small logoutbtn" id="logoutTop"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg> Logout</button></div>
 <div id="announce"></div>
 <div id="pageBody"></div>
 </main></div>
@@ -232,7 +303,11 @@ const API='https://gbc-account-panel-api.vercel.app/api/v1';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const inr=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
-let token=localStorage.getItem('gbcSellerToken')||'';
+let token=sessionStorage.getItem('gbcSellerToken')||localStorage.getItem('gbcSellerToken')||'';
+function saveToken(t){token=t;sessionStorage.setItem('gbcSellerToken',t);localStorage.removeItem('gbcSellerToken');}
+function clearSession(){token='';ME=null;sessionStorage.removeItem('gbcSellerToken');localStorage.removeItem('gbcSellerToken');localStorage.removeItem('gbcLabelUser');localStorage.removeItem('gbcLabelUserKey');}
+function showAuth(){$('dashView').classList.add('hidden');$('authView').classList.remove('hidden');$('continueBox').classList.add('hidden');toggleSide(false);}
+function doLogout(){clearSession();showAuth();history.replaceState(null,'',location.pathname);window.scrollTo(0,0);}
 let ME=null, PUBLIC=null;
 async function api(path,opts={}){const r=await fetch(API+path,{...opts,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(opts.headers||{})}});
 const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Kuch galat ho gaya');return j;}
@@ -247,21 +322,21 @@ document.querySelectorAll('#rMps .chip').forEach(c=>c.onclick=()=>c.classList.to
 if(location.hash==='#register')$('tabReg').click();
 $('loginForm').onsubmit=async e=>{e.preventDefault();$('liErr').textContent='';
 try{const j=await api('/sellerhub/auth/login',{method:'POST',body:JSON.stringify({email:$('liEmail').value,password:$('liPass').value})});
-token=j.token;localStorage.setItem('gbcSellerToken',token);await enterDash();}catch(err){$('liErr').textContent=err.message;}};
+saveToken(j.token);await enterDash();}catch(err){$('liErr').textContent=err.message;}};
 $('regForm').onsubmit=async e=>{e.preventDefault();$('rErr').textContent='';
 const body={name:$('rName').value,businessName:$('rBiz').value,whatsapp:$('rWa').value,email:$('rEmail').value,password:$('rPass').value,
 city:$('rCity').value,state:$('rState').value,businessType:$('rType').value,storeName:$('rStore').value,experience:$('rExp').value,
 marketplaces:[...document.querySelectorAll('#rMps .chip.on')].map(c=>c.textContent),marketingConsent:$('rConsent').checked};
 try{const j=await api('/sellerhub/auth/register',{method:'POST',body:JSON.stringify(body)});
-token=j.token;localStorage.setItem('gbcSellerToken',token);
+saveToken(j.token);
 localStorage.setItem('gbcLabelUserKey','sellerhub');localStorage.setItem('gbcLabelUser',JSON.stringify({name:body.name}));
 await enterDash();}catch(err){$('rErr').textContent=err.message;}};
 $('forgotLink').onclick=async e=>{e.preventDefault();const email=$('liEmail').value.trim();
 if(!email){$('liErr').textContent='Pehle upar apna email likho, phir ye dabao.';return;}
 try{const j=await api('/sellerhub/auth/forgot',{method:'POST',body:JSON.stringify({email})});$('liErr').style.color='var(--ok)';$('liErr').textContent=j.message;}
 catch(err){$('liErr').textContent=err.message;}};
-$('logoutBtn').onclick=()=>{token='';localStorage.removeItem('gbcSellerToken');location.reload();};
-$('burger').onclick=()=>$('side').classList.toggle('open');
+$('logoutBtn').onclick=doLogout;$('logoutTop').onclick=doLogout;
+$('burger').onclick=()=>toggleSide();
 
 /* ---------- dashboard shell ---------- */
 const PAGES=[['overview','<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg> Overview'],['accounts','<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg> Marketplace Accounts'],['shipping','<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg> Shipping Tools'],['pdf','<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> PDF Tools'],
@@ -276,13 +351,19 @@ async function enterDash(){
   $('sidePlan').textContent=(ME.plan?ME.plan.name:'Free')+' plan';
   $('planBadge').textContent=(ME.plan?ME.plan.name:'Free').toUpperCase()+' PLAN';
   if(ME.settings&&ME.settings.announcement)$('announce').innerHTML='<div class="card" style="margin-bottom:16px;background:#fff8e1;border-color:#f3ddae"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg> '+esc(ME.settings.announcement)+'</div>';
-  $('sideNav').innerHTML=PAGES.map(([k,label])=>'<button data-p="'+k+'" class="'+(k===page?'on':'')+'">'+label+'</button>').join('');
-  document.querySelectorAll('#sideNav button').forEach(b=>b.onclick=()=>{page=b.dataset.p;$('side').classList.remove('open');render();});
+  const GROUPS={overview:'Overview',accounts:'My Business',shipping:'Seller Tools',notifications:'Account',help:'Support'};
+  $('sideNav').innerHTML=PAGES.map(([k,label])=>(GROUPS[k]?'<div class="navgroup">'+GROUPS[k]+'</div>':'')+'<button data-p="'+k+'" class="'+(k===page?'on':'')+'">'+label+'</button>').join('');
+  document.querySelectorAll('#sideNav button').forEach(b=>b.onclick=()=>{page=b.dataset.p;toggleSide(false);render();});
   render();
 }
 async function refreshMe(){ME=await api('/sellerhub/me');}
+const SUBS={overview:'Aapke SellerHub ka overview',accounts:'Marketplace store accounts manage karo',shipping:'Label cropper aur shipping tools',pdf:'Merge, split, rotate aur PDF tools',product:'SKU, barcode, MRP tag aur listing tools',analytics:'Orders, sales, returns aur RTO analysis',finance:'GST, profit, margin aur pricing calculators',ai:'AI tools — jald aa rahe hain',files:'Aapki files aur privacy',notifications:'Updates aur announcements',subscription:'Plan, limits aur upgrade',profile:'Aapki profile details',help:'Support ticket banao aur replies dekho'};
+function toggleSide(force){const open=force!==undefined?force:!$('side').classList.contains('open');$('side').classList.toggle('open',open);const bd=$('backdrop');if(bd)bd.classList.toggle('show',open);}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleSide(false);});
 function render(){
+  if(!token){showAuth();return;}
   document.querySelectorAll('#sideNav button').forEach(b=>b.classList.toggle('on',b.dataset.p===page));
+  if($('pageSub'))$('pageSub').textContent=SUBS[page]||'';
   $('pageTitle').textContent=((PAGES.find(p=>p[0]===page)||[])[1]||'').replace(/<svg[\s\S]*?<\/svg>\s*/,'').trim();
   ({overview:pgOverview,accounts:pgAccounts,shipping:pgShipping,pdf:pgPdf,product:pgProduct,analytics:pgAnalytics,
     finance:pgFinance,ai:pgAi,files:pgFiles,notifications:pgNotifs,subscription:pgSub,profile:pgProfile,help:pgHelp}[page]||pgOverview)();
@@ -292,15 +373,16 @@ function toolCard(icon,title,desc,badge,onclick){return '<button class="toolcard
 window.go=p=>{page=p;render();};
 window.openLabel=mp=>{location.href='index.html#tool';};
 
+function kpiTile(v,l,ic){return '<div class="card kpi"><div class="kpi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ic+'</svg></div><div class="kpi-tx"><b>'+v+'</b><span>'+l+'</span></div></div>';}
 function pgOverview(){
   const u=ME.usage||{totalJobs:0,totalUnits:0,byTool:{},recent:[]};
   $('pageBody').innerHTML=
   '<p class="mut" style="margin-bottom:16px">Namaste <b>'+esc(ME.seller.name)+'</b> Aapka SellerHub dashboard ready hai.</p>'+
   '<div class="grid g4">'+
-  '<div class="card kpi"><b>'+u.totalJobs+'</b><span>Total tool jobs</span></div>'+
-  '<div class="card kpi"><b>'+u.totalUnits+'</b><span>Labels / units processed</span></div>'+
-  '<div class="card kpi"><b>'+ME.accounts.length+'</b><span>Marketplace accounts</span></div>'+
-  '<div class="card kpi"><b>'+esc(ME.plan?ME.plan.name:'Free')+'</b><span>Current plan</span></div></div>'+
+  kpiTile(u.totalJobs,'Total tool jobs','<path d="M3 3v18h18"/><path d="m7 15 4-6 4 3 5-8"/>')+
+  kpiTile(u.totalUnits,'Labels / units processed','<path d="M6 2v20M18 2v20M2 12h20"/>')+
+  kpiTile(ME.accounts.length,'Marketplace accounts','<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>')+
+  kpiTile(esc(ME.plan?ME.plan.name:'Free'),'Current plan','<path d="M6 3h12l4 6-10 12L2 9z"/>')+'</div>'+
   '<h3 style="margin:26px 0 12px;color:var(--navy)">Quick Actions</h3><div class="toolgrid">'+
   toolCard('<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>','Label Cropper','Meesho / Flipkart / Amazon label crop + store stamp','FREE',"openLabel()")+
   toolCard('<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>','PDF Tools','Merge, split, rotate, extract pages','FREE',"go('pdf')")+
@@ -706,7 +788,10 @@ window.sendTicket=async()=>{
 };
 
 /* boot */
-if(token){enterDash().catch(()=>{token='';localStorage.removeItem('gbcSellerToken');});}
+window.addEventListener('pageshow',()=>{if(!token&&!$('dashView').classList.contains('hidden'))showAuth();});
+if(token){api('/sellerhub/me').then(me=>{ME=me;$('continueName').textContent='Namaste, '+me.seller.name;$('continueBox').classList.remove('hidden');}).catch(()=>clearSession());}
+$('continueBtn').onclick=()=>enterDash().catch(()=>{clearSession();showAuth();});
+$('switchBtn').onclick=doLogout;
 
 </script>
 
