@@ -1,109 +1,273 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GBC Label Studio — Admin Panel | Growth By Click</title>
-<meta name="robots" content="noindex,nofollow">
+<title>GBC SellerHub — Super Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--ivory:#F7F5EF;--deep:#013C48;--teal:#008A9E;--mut:#5c7177;--line:#e3ded2;--gold:#E8A33D}
-*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Segoe UI',system-ui,Roboto,Arial,sans-serif;background:var(--ivory);color:#12262b}
-.wrap{max-width:1180px;margin:0 auto;padding:24px 20px}
-h1{color:var(--deep);font-size:28px}.sub{color:var(--mut);margin:6px 0 22px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:20px}
-.btn{background:var(--teal);color:#fff;border:0;padding:11px 22px;border-radius:11px;font-weight:700;cursor:pointer;font-size:15px}
-.btn:hover{background:var(--deep)}.btn.ghost{background:#fff;color:var(--deep);border:2px solid var(--deep)}
-input{padding:11px 13px;border:1.5px solid #cfd8da;border-radius:10px;font-size:15px;width:100%;margin:6px 0 14px}
-label{font-weight:700;color:var(--deep);font-size:13.5px}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
-.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
-.kpi b{font-size:34px;color:var(--deep);display:block}.kpi span{color:var(--mut);font-size:13.5px;font-weight:600}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.bar{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:14.5px}
-.bar .nm{width:130px;font-weight:600;color:var(--deep);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar .tr{flex:1;background:#eef2f2;border-radius:99px;height:16px}.bar .fl{background:var(--teal);height:16px;border-radius:99px}
-table{width:100%;border-collapse:collapse;font-size:14.5px}
-th{text-align:left;color:var(--deep);padding:10px 8px;border-bottom:2px solid var(--line);white-space:nowrap}
-td{padding:10px 8px;border-bottom:1px solid #f0ece1;vertical-align:top}
-a{color:var(--teal);font-weight:600;text-decoration:none}
-.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
-.toolbar input{flex:1;min-width:220px;margin:0}
-.err{color:#c0392b;font-weight:700;min-height:20px}
-.hidden{display:none!important}
-@media(max-width:800px){.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.tblwrap{overflow-x:auto}}
-</style></head><body><div class="wrap">
-<h1>🏷️ GBC Label Studio — Admin Panel</h1>
-<p class="sub">Free-trial registered sellers • Marketing ke liye leads • Growth By Click</p>
+:root{--navy:#0A1A2F;--teal:#00AEEF;--deep:#013C48;--bg:#F7F9FC;--txt:#172B3A;--mut:#5b7183;--line:#dfe8ef;--ok:#0a9d58;--bad:#d93025}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--txt)}
+.btn{background:linear-gradient(135deg,var(--teal),#0087c2);color:#fff;border:0;border-radius:11px;padding:11px 18px;font-weight:800;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--deep);border:1.5px solid var(--line)}.btn.small{padding:7px 12px;font-size:13px}
+.btn.danger{background:#fff;color:var(--bad);border:1.5px solid #f3c2bf}
+input,select,textarea{padding:11px 13px;border:1.5px solid var(--line);border-radius:11px;font:inherit;background:#fff;width:100%}
+label.f{display:block;font-weight:700;font-size:13px;margin:13px 0 5px;color:var(--deep)}
+.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 6px 22px rgba(10,26,47,.05)}
+.grid{display:grid;gap:15px}.g2{grid-template-columns:1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.g2,.g4{grid-template-columns:1fr 1fr}}
+.kpi b{font-size:28px;color:var(--navy);display:block}.kpi span{color:var(--mut);font-size:12.5px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--deep)}
+.err{color:var(--bad);font-weight:700;margin-top:10px;min-height:19px}.okmsg{color:var(--ok);font-weight:700;margin-top:10px}
+.hidden{display:none!important}.mut{color:var(--mut);font-size:13.5px}
+.badge{display:inline-block;background:#e6f6fe;color:#0077a8;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px}
+.layout{display:flex;min-height:100vh}.side{width:238px;background:linear-gradient(180deg,var(--navy),var(--deep));color:#cfe6f2;padding:20px 13px;position:sticky;top:0;height:100vh;overflow:auto;flex-shrink:0}
+.side nav{margin-top:20px;display:flex;flex-direction:column;gap:4px}.side nav button{background:transparent;border:0;color:#cfe6f2;text-align:left;padding:10px 13px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer}
+.side nav button.on,.side nav button:hover{background:rgba(255,255,255,.13);color:#fff}
+.main{flex:1;padding:24px;max-width:1220px;margin:0 auto;width:100%}
+.authwrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.authcard{max-width:420px;width:100%;background:#fff;border-radius:22px;padding:32px;box-shadow:0 24px 60px rgba(10,26,47,.14)}
+.bar-row{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:13.5px}.bar-row span{width:130px;font-weight:700}
+.bar{flex:1;height:13px;background:#edf3f7;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--deep));border-radius:99px}
+@media(max-width:860px){.side{position:fixed;left:-250px;z-index:90;transition:.25s}.side.open{left:0}}
+</style></head><body>
 
-<div class="card" id="loginCard" style="max-width:440px">
-<h3 style="color:var(--deep);margin-bottom:14px">Admin Login</h3>
-<label>Admin ID</label><input id="uid" autocomplete="username">
-<label>Password</label><input id="pwd" type="password" autocomplete="current-password">
-<div class="err" id="loginErr"></div>
-<button class="btn" id="loginBtn" style="width:100%">Login Karo</button>
-<p style="color:var(--mut);font-size:13px;margin-top:12px">Wahi admin ID/password jo GBC Account Panel ke liye set kiya tha.</p>
-</div>
+<div id="authView" class="authwrap"><div class="authcard">
+<h2 style="color:var(--navy)">🔐 GBC SellerHub<br>Super Admin</h2>
+<p class="mut" style="margin-top:8px">Sirf Growth By Click admin ke liye. Wahi admin ID/password jo Account Panel ke liye set kiya tha.</p>
+<label class="f">Admin ID</label><input id="aUser" placeholder="Admin ID">
+<label class="f">Password</label><input id="aPass" type="password" placeholder="••••••••">
+<div class="err" id="aErr"></div>
+<button class="btn" style="width:100%" onclick="adminLogin()">Login Karo →</button>
+</div></div>
 
-<div id="dash" class="hidden">
-<div class="kpis">
-<div class="kpi"><b id="kUsers">0</b><span>Total Registered Sellers</span></div>
-<div class="kpi"><b id="kLabels">0</b><span>Total Labels Processed</span></div>
-<div class="kpi"><b id="kCities">0</b><span>Cities</span></div>
-<div class="kpi"><b id="kToday">0</b><span>Aaj Ke New Users</span></div>
-</div>
-<div class="grid2">
-<div class="card"><h3 style="color:var(--deep);margin-bottom:12px">🏙️ City-wise Users</h3><div id="cityBars"></div></div>
-<div class="card"><h3 style="color:var(--deep);margin-bottom:12px">🛒 Platform-wise Users</h3><div id="platBars"></div></div>
-</div>
-<div class="card">
-<div class="toolbar">
-<input id="search" placeholder="🔍 Naam, city, WhatsApp, store se search karo…">
-<button class="btn" id="csvBtn">⬇️ CSV Export (Excel)</button>
-<button class="btn ghost" id="waBtn">💬 WhatsApp List Copy</button>
-<button class="btn ghost" id="refreshBtn">↻ Refresh</button>
-</div>
-<div class="tblwrap"><table><thead><tr><th>Naam</th><th>City</th><th>WhatsApp</th><th>Email</th><th>Platform</th><th>Store</th><th>Labels</th><th>Registered</th><th>Last Active</th></tr></thead>
-<tbody id="tbody"></tbody></table></div>
-<p class="sub" id="rowCount" style="margin-top:14px"></p>
-</div>
-<div class="card" style="margin-top:20px">
-<h3 style="color:var(--deep);margin-bottom:14px">📩 Contact Form Leads</h3>
-<div class="tblwrap"><table><thead><tr><th>Naam</th><th>Topic</th><th>WhatsApp</th><th>City/State</th><th>Store</th><th>Products</th><th>Platforms</th><th>Message</th><th>Date</th></tr></thead>
-<tbody id="leadBody"></tbody></table></div>
-<p class="sub" id="leadCount" style="margin-top:14px"></p>
-</div>
-</div>
-</div>
+<div id="dashView" class="layout hidden">
+<aside class="side" id="side">
+<div style="color:#fff;font-weight:900;font-size:18px;padding:2px 8px">GBC SellerHub</div>
+<div style="color:#9fc6d8;font-size:10px;letter-spacing:2px;font-weight:800;padding:0 8px">SUPER ADMIN</div>
+<nav id="sideNav"></nav>
+<button class="btn ghost small" style="width:100%;margin-top:22px" onclick="logout()">Logout</button>
+</aside>
+<main class="main">
+<div style="display:flex;gap:12px;align-items:center;margin-bottom:20px;flex-wrap:wrap">
+<button class="btn ghost small" onclick="document.getElementById('side').classList.toggle('open')">☰ Menu</button>
+<h1 id="pageTitle" style="font-size:25px;color:var(--navy)">Dashboard</h1>
+<a href="index.html" class="btn ghost small" style="margin-left:auto;text-decoration:none">🏠 Website</a></div>
+<div id="pageBody"></div>
+</main></div>
+
 <script>
 const API='https://gbc-account-panel-api.vercel.app/api/v1';
-const $=id=>document.getElementById(id);const esc2=v=>String(v||'').replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));let users=[],token=sessionStorage.getItem('gbcLabelAdminToken')||'';
-function fmtDate(s){if(!s)return'—';return new Date(s).toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});}
-function bars(el,obj){const max=Math.max(1,...Object.values(obj));el.innerHTML=Object.entries(obj).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<div class="bar"><span class="nm">'+k+'</span><div class="tr"><div class="fl" style="width:'+(v/max*100)+'%"></div></div><b>'+v+'</b></div>').join('')||'<p style="color:var(--mut)">Abhi koi user nahi</p>';}
-function render(){const q=$('search').value.toLowerCase();
-const rows=users.filter(u=>!q||[u.name,u.city,u.whatsapp,u.email,u.platform,u.storeName].join(' ').toLowerCase().includes(q));
-$('tbody').innerHTML=rows.map(u=>'<tr><td><b>'+u.name+'</b></td><td>'+u.city+'</td><td><a target="_blank" href="https://wa.me/91'+u.whatsapp+'">'+u.whatsapp+'</a></td><td>'+(u.email||'—')+'</td><td>'+(u.platform||'—')+'</td><td>'+(u.storeName||'—')+'</td><td><b>'+(u.labelsProcessed||0)+'</b></td><td>'+fmtDate(u.createdAt)+'</td><td>'+fmtDate(u.lastActiveAt)+'</td></tr>').join('');
-$('rowCount').textContent=rows.length+' seller(s) dikh rahe hain (total '+users.length+')';}
-async function load(){const r=await fetch(API+'/label-studio/admin/users',{headers:{Authorization:'Bearer '+token}});
-if(!r.ok)throw new Error('Session expire ho gaya, dobara login karo');
-const j=await r.json();users=j.users;
-const leads=j.contactLeads||[];
-$('leadBody').innerHTML=leads.map(l=>'<tr><td><b>'+esc2(l.name)+'</b></td><td>'+esc2(l.topic)+'</td><td><a href="https://wa.me/91'+l.whatsapp+'" target="_blank">'+l.whatsapp+'</a></td><td>'+esc2([l.city,l.state,l.pin].filter(Boolean).join(', '))+'</td><td>'+esc2(l.storeName)+'</td><td>'+esc2(l.products)+'</td><td>'+esc2(l.platforms)+'</td><td>'+esc2(l.message)+'</td><td>'+new Date(l.createdAt).toLocaleDateString('en-IN')+'</td></tr>').join('')||'<tr><td colspan="9">Abhi koi contact lead nahi hai.</td></tr>';
-$('leadCount').textContent=leads.length+' contact lead(s)';
-$('kUsers').textContent=j.totalUsers;$('kLabels').textContent=j.totalLabels;
-$('kCities').textContent=Object.keys(j.byCity).length;
-const today=new Date().toDateString();$('kToday').textContent=users.filter(u=>new Date(u.createdAt).toDateString()===today).length;
-bars($('cityBars'),j.byCity);bars($('platBars'),j.byPlatform);render();
-$('loginCard').classList.add('hidden');$('dash').classList.remove('hidden');}
-$('loginBtn').onclick=async()=>{$('loginErr').textContent='';
-try{const r=await fetch(API+'/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:$('uid').value.trim(),password:$('pwd').value})});
-const j=await r.json();if(!r.ok)throw new Error(j.error||'Login fail');
-if(j.user.role!=='admin')throw new Error('Ye admin account nahi hai');
-token=j.token;sessionStorage.setItem('gbcLabelAdminToken',token);await load();
-}catch(e){$('loginErr').textContent=e.message;}};
-$('search').addEventListener('input',render);
-$('refreshBtn').onclick=()=>load().catch(e=>alert(e.message));
-$('csvBtn').onclick=()=>{const head='Name,City,WhatsApp,Email,Platform,Store,Labels Processed,Registered,Last Active\n';
-const esc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-const csv=head+users.map(u=>[u.name,u.city,u.whatsapp,u.email,u.platform,u.storeName,u.labelsProcessed,u.createdAt,u.lastActiveAt].map(esc).join(',')).join('\n');
-const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='gbc-label-studio-sellers.csv';a.click();};
-$('waBtn').onclick=async()=>{const list=users.map(u=>u.name+' ('+u.city+') - '+u.whatsapp).join('\n');
-try{await navigator.clipboard.writeText(list);alert(users.length+' sellers ki WhatsApp list copy ho gayi!');}catch(e){prompt('Copy karo:',list);}};
-if(token)load().catch(()=>{sessionStorage.removeItem('gbcLabelAdminToken');});
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let token=localStorage.getItem('gbcAdminToken')||'';
+async function api(path,opts={}){const r=await fetch(API+path,{...opts,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})}});
+const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Error');return j;}
+const SA='/sellerhub/admin';
+async function adminLogin(){
+  $('aErr').textContent='';
+  try{const j=await api('/auth/login',{method:'POST',body:JSON.stringify({username:$('aUser').value.trim(),password:$('aPass').value})});
+    if(j.user.role!=='admin')throw new Error('Ye admin account nahi hai');
+    token=j.token;localStorage.setItem('gbcAdminToken',token);enter();
+  }catch(e){$('aErr').textContent=e.message;}
+}
+function logout(){token='';localStorage.removeItem('gbcAdminToken');location.reload();}
+const PAGES=[['dashboard','📊 Dashboard'],['sellers','👥 Seller Database'],['leads','🎯 Marketing Leads'],['labelusers','✂️ Label Tool Users'],
+['activity','📈 User Activity'],['tools','🧰 Tools Management'],['plans','💎 Subscriptions & Plans'],['coupons','🎟️ Coupons'],
+['contact','📩 Contact Leads'],['tickets','🆘 Support Tickets'],['settings','⚙️ Settings'],['audit','🧾 Audit Logs']];
+let page='dashboard';
+function enter(){
+  $('authView').classList.add('hidden');$('dashView').classList.remove('hidden');
+  $('sideNav').innerHTML=PAGES.map(([k,l])=>'<button data-p="'+k+'">'+l+'</button>').join('');
+  document.querySelectorAll('#sideNav button').forEach(b=>b.onclick=()=>{page=b.dataset.p;$('side').classList.remove('open');render();});
+  render();
+}
+function render(){
+  document.querySelectorAll('#sideNav button').forEach(b=>b.classList.toggle('on',b.dataset.p===page));
+  $('pageTitle').textContent=(PAGES.find(p=>p[0]===page)||[])[1].replace(/^\S+\s/,'');
+  ({dashboard:pgDash,sellers:()=>pgSellers(false),leads:()=>pgSellers(true),labelusers:pgLabel,activity:pgActivity,
+    tools:pgTools,plans:pgPlans,coupons:pgCoupons,contact:pgContact,tickets:pgTickets,settings:pgSettings,audit:pgAudit}[page]||pgDash)();
+}
+function bars(obj){const entries=Object.entries(obj||{}).sort((a,b)=>b[1]-a[1]);const max=Math.max(...entries.map(e=>e[1]),1);
+  return entries.length?entries.map(([k,v])=>'<div class="bar-row"><span>'+esc(k)+'</span><div class="bar"><i style="width:'+(v/max*100)+'%"></i></div><b>'+v+'</b></div>').join(''):'<p class="mut">Data nahi hai.</p>';}
+async function pgDash(){
+  $('pageBody').innerHTML='<p class="mut">Load ho raha hai…</p>';
+  try{
+    const d=await api(SA+'/dashboard');const t=d.totals;
+    const kpi=(v,l)=>'<div class="card kpi"><b>'+v+'</b><span>'+l+'</span></div>';
+    $('pageBody').innerHTML='<div class="grid g4">'+
+    kpi(t.totalSellers,'Registered sellers')+kpi(t.activeSellers30d,'Active (30 din)')+
+    kpi(t.newInRange,'New registrations')+kpi(t.marketingOptedIn,'Marketing opt-in')+
+    kpi(t.freeUsers,'Free users')+kpi(t.paidSubscribers,'Paid subscribers')+
+    kpi('₹'+t.mrr.toLocaleString('en-IN'),'MRR (estimated)')+kpi(t.openTickets,'Open tickets')+
+    kpi(t.labelStudioUsers,'Label tool users')+kpi(t.labelsProcessed,'Labels processed')+
+    kpi(t.totalJobs,'Tool jobs')+kpi(t.contactLeads,'Contact leads')+'</div>'+
+    '<div class="grid g2" style="margin-top:16px">'+
+    '<div class="card"><h3 style="color:var(--navy);margin-bottom:10px">City-wise Sellers</h3>'+bars(d.byCity)+'</div>'+
+    '<div class="card"><h3 style="color:var(--navy);margin-bottom:10px">Marketplace-wise</h3>'+bars(d.byMarketplace)+'</div>'+
+    '<div class="card"><h3 style="color:var(--navy);margin-bottom:10px">Top Tools (units)</h3>'+bars(d.byTool)+'</div>'+
+    '<div class="card"><h3 style="color:var(--navy);margin-bottom:10px">Lead Status</h3>'+bars(d.byLeadStatus)+'</div></div>'+
+    '<div class="card" style="margin-top:16px"><h3 style="color:var(--navy);margin-bottom:10px">Recent Registrations</h3>'+
+    (d.recentSellers.length?'<table><tr><th>ID</th><th>Naam</th><th>City</th><th>WhatsApp</th><th>Store</th><th>Date</th></tr>'+
+    d.recentSellers.map(s=>'<tr><td>'+esc(s.sellerCode)+'</td><td><b>'+esc(s.name)+'</b></td><td>'+esc(s.city||'-')+'</td><td>'+esc(s.whatsapp)+'</td><td>'+esc(s.storeName||'-')+'</td><td>'+new Date(s.createdAt).toLocaleDateString('en-IN')+'</td></tr>').join('')+'</table>':'<p class="mut">Abhi koi registration nahi hai.</p>')+'</div>';
+  }catch(e){$('pageBody').innerHTML='<p class="err">'+esc(e.message)+'</p>';}
+}
+let sellerCache=[];
+async function pgSellers(leadsOnly){
+  $('pageBody').innerHTML='<div class="card"><div class="grid" style="grid-template-columns:2fr 1fr 1fr 1fr">'+
+  '<input id="q" placeholder="🔍 Naam / WhatsApp / email / store dhundo">'+
+  '<select id="fMp"><option value="">Sab Marketplace</option><option>Meesho</option><option>Flipkart</option><option>Amazon</option></select>'+
+  '<select id="fLead"><option value="">Sab Lead Status</option>'+['New','Contacted','Interested','Follow-up','Converted','Not Interested'].map(s=>'<option>'+s+'</option>').join('')+'</select>'+
+  '<select id="fConsent"><option value="">Consent: Sab</option><option value="yes">Opt-in</option><option value="no">Opt-out</option></select></div>'+
+  '<div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn small" onclick="loadSellers('+leadsOnly+')">Search Karo</button>'+
+  '<button class="btn ghost small" onclick="exportSellers()">⬇️ CSV Export</button>'+
+  '<button class="btn ghost small" onclick="copyWa()">📋 WhatsApp List Copy (opt-in)</button></div>'+
+  '<div id="sellerList" style="margin-top:16px;overflow:auto"><p class="mut">Load ho raha hai…</p></div></div>';
+  loadSellers(leadsOnly);
+}
+window.loadSellers=async leadsOnly=>{
+  const params=new URLSearchParams({perPage:200});
+  if($('q').value)params.set('q',$('q').value);
+  if($('fMp').value)params.set('marketplace',$('fMp').value);
+  if($('fLead').value)params.set('leadStatus',$('fLead').value);
+  if(leadsOnly)params.set('consent','yes');else if($('fConsent').value)params.set('consent',$('fConsent').value);
+  try{
+    const j=await api(SA+'/sellers?'+params);sellerCache=j.sellers;
+    $('sellerList').innerHTML='<p class="mut" style="margin-bottom:10px">Total <b>'+j.total+'</b> sellers'+(leadsOnly?' (sirf marketing opt-in)':'')+'</p>'+
+    (j.sellers.length?'<table><tr><th>Seller</th><th>Contact</th><th>City/State</th><th>Marketplace / Store</th><th>Plan / Usage</th><th>Lead Status</th><th>Status</th><th>Action</th></tr>'+
+    j.sellers.map(s=>'<tr><td><b>'+esc(s.name)+'</b><br><span class="mut">'+esc(s.sellerCode)+' · '+esc(s.businessName||'')+'</span></td>'+
+    '<td><a href="https://wa.me/91'+esc(s.whatsapp)+'" target="_blank">💬 '+esc(s.whatsapp)+'</a><br><span class="mut">'+esc(s.email)+'</span></td>'+
+    '<td>'+esc(s.city||'-')+'<br><span class="mut">'+esc(s.state||'')+'</span></td>'+
+    '<td>'+esc((s.marketplaces||[]).join(', '))+'<br><span class="mut">'+esc(s.storeName||'')+'</span></td>'+
+    '<td><span class="badge">'+esc(s.plan)+'</span><br><span class="mut">'+s.toolUnits+' units</span></td>'+
+    '<td><select onchange="setLead(\''+s.id+'\',this.value)" style="width:auto;padding:6px">'+
+    ['New','Contacted','Interested','Follow-up','Converted','Not Interested'].map(x=>'<option '+(x===s.leadStatus?'selected':'')+'>'+x+'</option>').join('')+'</select></td>'+
+    '<td>'+esc(s.status)+(s.marketingConsent?'<br><span class="badge">OPT-IN</span>':'')+'</td>'+
+    '<td style="white-space:nowrap"><button class="btn ghost small" onclick="grantPlan(\''+s.id+'\')">Plan Do</button> '+
+    (s.status==='active'?'<button class="btn danger small" onclick="setStatus(\''+s.id+'\',\'blocked\')">Block</button>':
+    '<button class="btn ghost small" onclick="setStatus(\''+s.id+'\',\'active\')">Unblock</button>')+'</td></tr>').join('')+'</table>'
+    :'<p class="mut">Koi seller nahi mila.</p>');
+  }catch(e){$('sellerList').innerHTML='<p class="err">'+esc(e.message)+'</p>';}
+};
+window.setLead=async(id,v)=>{await api(SA+'/sellers/'+id,{method:'PATCH',body:JSON.stringify({leadStatus:v})});};
+window.setStatus=async(id,v)=>{if(!confirm('Seller ko '+v+' karein?'))return;await api(SA+'/sellers/'+id,{method:'PATCH',body:JSON.stringify({status:v})});render();};
+window.grantPlan=async id=>{
+  const plan=prompt('Plan code likho: free / starter / growth / professional / business','growth');if(!plan)return;
+  const days=prompt('Kitne din ke liye?','30');if(!days)return;
+  try{await api(SA+'/sellers/'+id+'/subscription',{method:'POST',body:JSON.stringify({planCode:plan.trim(),days:Number(days)})});
+  alert('✅ Plan active ho gaya.');render();}catch(e){alert(e.message);}
+};
+window.exportSellers=()=>{
+  const head='Seller ID,Name,Business,WhatsApp,Email,City,State,Marketplaces,Store,Plan,Lead Status,Marketing Consent,Registered';
+  const rows=sellerCache.map(s=>[s.sellerCode,s.name,s.businessName||'',s.whatsapp,s.email,s.city||'',s.state||'',
+    (s.marketplaces||[]).join(' / '),s.storeName||'',s.plan,s.leadStatus,s.marketingConsent?'Yes':'No',s.createdAt]
+    .map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(','));
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([[head,...rows].join('\n')],{type:'text/csv'}));
+  a.download='sellerhub-sellers.csv';a.click();
+};
+window.copyWa=async()=>{
+  const list=sellerCache.filter(s=>s.marketingConsent).map(s=>s.whatsapp).join('\n');
+  if(!list){alert('Opt-in sellers nahi hain.');return;}
+  await navigator.clipboard.writeText(list);alert('✅ '+list.split('\n').length+' WhatsApp numbers copy ho gaye (sirf opt-in).');
+};
+async function pgLabel(){
+  $('pageBody').innerHTML='<p class="mut">Load ho raha hai…</p>';
+  try{
+    const d=await api('/label-studio/admin/users');
+    $('pageBody').innerHTML='<div class="grid g4"><div class="card kpi"><b>'+d.totalUsers+'</b><span>Label tool users</span></div>'+
+    '<div class="card kpi"><b>'+d.totalLabels+'</b><span>Labels processed</span></div></div>'+
+    '<div class="grid g2" style="margin-top:16px"><div class="card"><h3 style="color:var(--navy);margin-bottom:10px">City-wise</h3>'+bars(d.byCity)+'</div>'+
+    '<div class="card"><h3 style="color:var(--navy);margin-bottom:10px">Platform-wise</h3>'+bars(d.byPlatform)+'</div></div>'+
+    '<div class="card" style="margin-top:16px;overflow:auto"><table><tr><th>Naam</th><th>City</th><th>WhatsApp</th><th>Email</th><th>Platform</th><th>Store</th><th>Labels</th><th>Last Active</th></tr>'+
+    d.users.map(u=>'<tr><td><b>'+esc(u.name)+'</b></td><td>'+esc(u.city)+'</td><td><a href="https://wa.me/91'+esc(u.whatsapp)+'" target="_blank">💬 '+esc(u.whatsapp)+'</a></td><td>'+esc(u.email||'-')+'</td><td>'+esc(u.platform||'-')+'</td><td>'+esc(u.storeName||'-')+'</td><td>'+u.labelsProcessed+'</td><td>'+new Date(u.lastActiveAt).toLocaleDateString('en-IN')+'</td></tr>').join('')+'</table></div>';
+  }catch(e){$('pageBody').innerHTML='<p class="err">'+esc(e.message)+'</p>';}
+}
+async function pgActivity(){
+  const d=await api(SA+'/activity');
+  $('pageBody').innerHTML='<div class="card" style="overflow:auto"><h3 style="color:var(--navy);margin-bottom:10px">Tool Usage Activity</h3>'+
+  (d.usage.length?'<table><tr><th>Tool</th><th>Marketplace</th><th>Units</th><th>Samay</th></tr>'+
+  d.usage.slice(0,100).map(u=>'<tr><td><b>'+esc(u.tool)+'</b></td><td>'+esc(u.marketplace||'-')+'</td><td>'+u.units+'</td><td>'+new Date(u.created_at).toLocaleString('en-IN')+'</td></tr>').join('')+'</table>':'<p class="mut">Abhi activity nahi hai.</p>')+'</div>';
+}
+async function pgTools(){
+  const d=await api(SA+'/tools');
+  $('pageBody').innerHTML='<div class="card"><h3 style="color:var(--navy);margin-bottom:12px">Tools Management</h3>'+
+  '<table><tr><th>Tool</th><th>Category</th><th>Free Limit (0 = unlimited)</th><th>Enabled</th><th></th></tr>'+
+  d.tools.map(t=>'<tr><td><b>'+esc(t.name)+'</b><br><span class="mut">'+esc(t.code)+'</span></td><td>'+esc(t.category)+'</td>'+
+  '<td><input type="number" id="lim-'+t.id+'" value="'+t.free_limit+'" style="width:110px"></td>'+
+  '<td><input type="checkbox" id="en-'+t.id+'" '+(t.is_enabled?'checked':'')+' style="width:auto"></td>'+
+  '<td><button class="btn ghost small" onclick="saveTool(\''+t.id+'\')">Save</button></td></tr>').join('')+'</table></div>';
+}
+window.saveTool=async id=>{await api(SA+'/tools/'+id,{method:'PATCH',body:JSON.stringify({isEnabled:$('en-'+id).checked,freeLimit:Number($('lim-'+id).value)})});alert('✅ Save ho gaya');};
+async function pgPlans(){
+  const d=await api(SA+'/plans');
+  $('pageBody').innerHTML='<p class="mut" style="margin-bottom:14px">Prices yahan se badlo — website aur seller dashboard par auto update hoga. Payment (Razorpay) abhi coming soon hai.</p>'+
+  '<div class="grid g2">'+d.plans.map(p=>'<div class="card"><h3 style="color:var(--navy)">'+esc(p.name)+' <span class="badge">'+esc(p.code)+'</span></h3>'+
+  '<div class="grid" style="grid-template-columns:1fr 1fr 1fr"><div><label class="f">Monthly ₹</label><input type="number" id="pm-'+p.id+'" value="'+p.priceMonthly+'"></div>'+
+  '<div><label class="f">Quarterly ₹</label><input type="number" id="pq-'+p.id+'" value="'+p.priceQuarterly+'"></div>'+
+  '<div><label class="f">Annual ₹</label><input type="number" id="pa-'+p.id+'" value="'+p.priceAnnual+'"></div></div>'+
+  '<label class="f">Features (har line ek)</label><textarea id="pf-'+p.id+'" rows="3">'+esc((p.features||[]).join('\n'))+'</textarea>'+
+  '<div class="checkrow" style="display:flex;gap:8px;margin-top:12px"><input type="checkbox" id="pact-'+p.id+'" '+(p.isActive?'checked':'')+' style="width:auto"><span>Plan active hai</span></div>'+
+  '<button class="btn small" style="margin-top:12px" onclick="savePlan(\''+p.id+'\')">Save Karo</button></div>').join('')+'</div>';
+}
+window.savePlan=async id=>{
+  await api(SA+'/plans/'+id,{method:'PATCH',body:JSON.stringify({priceMonthly:Number($('pm-'+id).value),priceQuarterly:Number($('pq-'+id).value),
+  priceAnnual:Number($('pa-'+id).value),features:$('pf-'+id).value.split('\n').map(s=>s.trim()).filter(Boolean),isActive:$('pact-'+id).checked})});
+  alert('✅ Plan update ho gaya');
+};
+async function pgCoupons(){
+  const d=await api(SA+'/coupons');
+  $('pageBody').innerHTML='<div class="card"><h3 style="color:var(--navy)">🎟️ Coupons</h3>'+
+  '<div class="grid" style="grid-template-columns:1fr 1fr 1fr auto;align-items:end"><div><label class="f">Code</label><input id="cpCode" placeholder="LAUNCH50"></div>'+
+  '<div><label class="f">Discount %</label><input id="cpDisc" type="number" placeholder="50"></div>'+
+  '<div><label class="f">Max Uses (0=unlimited)</label><input id="cpMax" type="number" placeholder="100"></div>'+
+  '<button class="btn" onclick="addCoupon()">+ Banao</button></div>'+
+  '<table style="margin-top:18px"><tr><th>Code</th><th>Discount</th><th>Used</th><th>Active</th><th></th></tr>'+
+  d.coupons.map(c=>'<tr><td><b>'+esc(c.code)+'</b></td><td>'+c.discount_percent+'%</td><td>'+c.used_count+' / '+(c.max_uses||'∞')+'</td><td>'+(c.is_active?'✅':'❌')+'</td>'+
+  '<td><button class="btn ghost small" onclick="toggleCoupon(\''+c.id+'\','+(!c.is_active)+')">'+(c.is_active?'Band Karo':'Chalu Karo')+'</button></td></tr>').join('')+'</table></div>';
+}
+window.addCoupon=async()=>{await api(SA+'/coupons',{method:'POST',body:JSON.stringify({code:$('cpCode').value,discountPercent:Number($('cpDisc').value),maxUses:Number($('cpMax').value)})});render();};
+window.toggleCoupon=async(id,v)=>{await api(SA+'/coupons/'+id,{method:'PATCH',body:JSON.stringify({isActive:v})});render();};
+async function pgContact(){
+  const d=await api('/label-studio/admin/users');
+  const leads=d.contactLeads||[];
+  $('pageBody').innerHTML='<div class="card" style="overflow:auto"><h3 style="color:var(--navy);margin-bottom:12px">📩 Contact Form Leads ('+leads.length+')</h3>'+
+  (leads.length?'<table><tr><th>Naam</th><th>Topic</th><th>WhatsApp</th><th>City</th><th>Store</th><th>Message</th><th>Date</th></tr>'+
+  leads.map(l=>'<tr><td><b>'+esc(l.name)+'</b></td><td>'+esc(l.topic||'-')+'</td><td><a href="https://wa.me/91'+esc(l.whatsapp)+'" target="_blank">💬 '+esc(l.whatsapp)+'</a></td><td>'+esc(l.city||'-')+'</td><td>'+esc(l.storeName||'-')+'</td><td>'+esc(l.message||'-')+'</td><td>'+new Date(l.createdAt).toLocaleDateString('en-IN')+'</td></tr>').join('')+'</table>':'<p class="mut">Abhi koi contact lead nahi hai.</p>')+'</div>';
+}
+async function pgTickets(){
+  const d=await api(SA+'/tickets');
+  $('pageBody').innerHTML='<div class="card"><h3 style="color:var(--navy);margin-bottom:12px">🆘 Support Tickets</h3>'+
+  (d.tickets.length?d.tickets.map(t=>'<div style="padding:14px 0;border-bottom:1px solid var(--line)"><b>'+esc(t.subject)+'</b> <span class="badge">'+esc(t.status)+'</span>'+
+  '<p class="mut">'+esc(t.name||'')+' · '+esc(t.whatsapp||'')+' · '+new Date(t.created_at).toLocaleString('en-IN')+'</p><p>'+esc(t.message||'')+'</p>'+
+  '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><input id="rep-'+t.id+'" placeholder="Reply likho…" value="'+esc(t.admin_reply||'')+'" style="flex:1;min-width:200px">'+
+  '<select id="st-'+t.id+'" style="width:auto">'+['open','in-progress','resolved','closed'].map(s=>'<option '+(s===t.status?'selected':'')+'>'+s+'</option>').join('')+'</select>'+
+  '<button class="btn small" onclick="replyTicket(\''+t.id+'\')">Save</button></div></div>').join(''):'<p class="mut">Abhi koi ticket nahi hai.</p>')+'</div>';
+}
+window.replyTicket=async id=>{await api(SA+'/tickets/'+id,{method:'PATCH',body:JSON.stringify({status:$('st-'+id).value,adminReply:$('rep-'+id).value})});alert('✅ Ticket update ho gaya');render();};
+async function pgSettings(){
+  const d=await api(SA+'/settings');const s=d.settings;
+  $('pageBody').innerHTML='<div class="grid g2"><div class="card"><h3 style="color:var(--navy)">⚙️ Platform Settings</h3>'+
+  '<label class="f">Announcement Banner (seller dashboard par dikhega)</label><input id="setAnn" value="'+esc(s.announcement||'')+'" placeholder="e.g. Naya tool launch ho gaya!">'+
+  '<label class="f">Support WhatsApp</label><input id="setWa" value="'+esc(s.supportWhatsapp||'9977077027')+'">'+
+  '<div style="display:flex;gap:8px;margin-top:16px"><input type="checkbox" id="setReg" '+(s.registrationOpen?'checked':'')+' style="width:auto"><span>Registration open hai</span></div>'+
+  '<div style="display:flex;gap:8px;margin-top:10px"><input type="checkbox" id="setMaint" '+(s.maintenance?'checked':'')+' style="width:auto"><span>Maintenance mode</span></div>'+
+  '<button class="btn" style="margin-top:18px" onclick="saveSettings()">Save Karo</button><div class="okmsg" id="setOk"></div></div>'+
+  '<div class="card"><h3 style="color:var(--navy)">📢 Sab Sellers Ko Notification Bhejo</h3>'+
+  '<label class="f">Title</label><input id="annTitle" placeholder="Naya feature aa gaya!">'+
+  '<label class="f">Message</label><textarea id="annBody" rows="3"></textarea>'+
+  '<button class="btn" style="margin-top:14px" onclick="announce()">Bhejo</button><div class="okmsg" id="annOk"></div></div></div>';
+}
+window.saveSettings=async()=>{
+  await api(SA+'/settings',{method:'PATCH',body:JSON.stringify({announcement:$('setAnn').value,supportWhatsapp:$('setWa').value,
+  registrationOpen:$('setReg').checked,maintenance:$('setMaint').checked})});
+  $('setOk').textContent='✅ Settings save ho gayi.';
+};
+window.announce=async()=>{
+  const j=await api(SA+'/announce',{method:'POST',body:JSON.stringify({title:$('annTitle').value,body:$('annBody').value})});
+  $('annOk').textContent='✅ '+j.sentTo+' sellers ko notification gaya.';
+};
+async function pgAudit(){
+  const d=await api(SA+'/activity');
+  $('pageBody').innerHTML='<div class="card" style="overflow:auto"><h3 style="color:var(--navy);margin-bottom:12px">🧾 Audit Logs</h3>'+
+  (d.audit.length?'<table><tr><th>Action</th><th>Entity</th><th>Samay</th></tr>'+
+  d.audit.map(a=>'<tr><td><b>'+esc(a.action)+'</b></td><td>'+esc(a.entity||'-')+'</td><td>'+new Date(a.created_at).toLocaleString('en-IN')+'</td></tr>').join('')+'</table>':'<p class="mut">Abhi audit log khaali hai.</p>')+'</div>';
+}
+if(token){api('/auth/me').then(j=>{if(j.user.role==='admin')enter();else logout();}).catch(()=>{});}
 </script></body></html>

@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GBC SellerHub — Seller Dashboard</title>
+<meta name="description" content="GBC SellerHub seller dashboard: label cropper, PDF tools, product tools, analytics and finance calculators for Meesho, Flipkart and Amazon sellers.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+:root{--navy:#0A1A2F;--teal:#00AEEF;--deep:#013C48;--bg:#F7F9FC;--txt:#172B3A;--mut:#5b7183;--line:#dfe8ef;--ok:#0a9d58;--bad:#d93025;--gold:#f5b301}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--txt)}
+a{color:var(--deep);text-decoration:none}button{font-family:inherit;cursor:pointer}
+.btn{background:linear-gradient(135deg,var(--teal),#0087c2);color:#fff;border:0;border-radius:12px;padding:12px 20px;font-weight:800;font-size:15px;box-shadow:0 8px 20px rgba(0,174,239,.3)}
+.btn.ghost{background:#fff;color:var(--deep);border:1.5px solid var(--line);box-shadow:none}
+.btn.small{padding:8px 14px;font-size:13px}.btn:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:15px;background:#fff}
+label.f{display:block;font-weight:700;font-size:13px;margin:14px 0 6px;color:var(--deep)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 6px 24px rgba(10,26,47,.05)}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.err{color:var(--bad);font-weight:700;font-size:14px;min-height:20px;margin-top:10px}
+.okmsg{color:var(--ok);font-weight:700;font-size:14px;margin-top:10px}
+.hidden{display:none!important}.mut{color:var(--mut);font-size:14px}
+.badge{display:inline-block;background:#e6f6fe;color:#0077a8;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:.5px}
+.badge.soon{background:#fff4d6;color:#8a6400}.badge.free{background:#e6f7ee;color:#067a43}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{color:var(--deep)}
+/* auth */
+.authwrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(900px 500px at 20% 0,#dff4fd,transparent),var(--bg)}
+.authcard{max-width:520px;width:100%;background:#fff;border-radius:24px;padding:34px;box-shadow:0 24px 60px rgba(10,26,47,.14)}
+.logo{display:flex;align-items:center;gap:12px}.logomark{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,var(--navy),var(--deep));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px}
+.logo b{font-size:19px;color:var(--navy)}.logo span{display:block;font-size:10px;letter-spacing:2px;color:var(--mut);font-weight:800}
+.tabs{display:flex;background:#eef3f7;border-radius:13px;padding:5px;margin:20px 0}.tabs button{flex:1;border:0;background:transparent;padding:11px;border-radius:9px;font-weight:800;color:var(--mut)}
+.tabs button.on{background:#fff;color:var(--navy);box-shadow:0 3px 10px rgba(0,0,0,.08)}
+.checkrow{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px}.checkrow input{width:auto;margin-top:3px}
+.chiprow{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;font-weight:700;font-size:13px}.chip.on{background:var(--navy);color:#fff}
+/* dashboard */
+.layout{display:flex;min-height:100vh}
+.side{width:250px;background:linear-gradient(180deg,var(--navy),var(--deep));color:#cfe6f2;padding:22px 14px;position:sticky;top:0;height:100vh;overflow:auto;flex-shrink:0}
+.side .logo b{color:#fff}.side nav{margin-top:24px;display:flex;flex-direction:column;gap:4px}
+.side nav button{background:transparent;border:0;color:#cfe6f2;text-align:left;padding:11px 14px;border-radius:11px;font-weight:700;font-size:14.5px}
+.side nav button.on,.side nav button:hover{background:rgba(255,255,255,.13);color:#fff}
+.main{flex:1;padding:26px;max-width:1180px;margin:0 auto;width:100%}
+.topbar{display:flex;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+.topbar h1{font-size:26px;color:var(--navy)}
+.kpi b{font-size:30px;color:var(--navy);display:block}.kpi span{color:var(--mut);font-size:13px;font-weight:700}
+.toolgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.toolcard{text-align:left;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;transition:.2s}
+.toolcard:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(10,26,47,.1)}
+.toolcard .ic{font-size:30px}.toolcard h3{margin:10px 0 5px;color:var(--navy);font-size:16px}.toolcard p{color:var(--mut);font-size:13.5px}
+.result{background:#f0f9fd;border:1.5px solid #bfe9fa;border-radius:14px;padding:16px;margin-top:16px;font-size:15px;line-height:1.7}
+canvas.chart{width:100%;height:220px;background:#fff;border:1px solid var(--line);border-radius:14px}
+@media(max-width:860px){.side{position:fixed;left:-260px;z-index:90;transition:.25s}.side.open{left:0;box-shadow:0 0 60px rgba(0,0,0,.4)}.main{padding:18px}}
+</style></head><body>
+
+<div id="authView" class="authwrap"><div class="authcard">
+<div class="logo"><div class="logomark">G</div><div><b>GBC SellerHub</b><span>BY GROWTH BY CLICK</span></div></div>
+<p class="mut" style="margin-top:12px">Meesho, Flipkart aur Amazon sellers ke liye ek hi platform — label cropper, PDF tools, analytics aur calculators. Abhi <b>free</b> shuru karo.</p>
+<div class="tabs"><button id="tabLogin" class="on">Login</button><button id="tabReg">Register Free</button></div>
+
+<form id="loginForm">
+<label class="f">Email</label><input id="liEmail" type="email" required placeholder="you@example.com">
+<label class="f">Password</label><input id="liPass" type="password" required placeholder="••••••••">
+<div class="err" id="liErr"></div>
+<button class="btn" style="width:100%">Login Karo →</button>
+<p class="mut" style="margin-top:14px;text-align:center"><a href="#" id="forgotLink">Password bhool gaye?</a></p>
+</form>
+
+<form id="regForm" class="hidden">
+<div class="grid g2">
+<div><label class="f">Poora Naam *</label><input id="rName" required placeholder="Rahul Sharma"></div>
+<div><label class="f">Business Naam</label><input id="rBiz" placeholder="Sharma Fashion Hub"></div>
+<div><label class="f">WhatsApp Number *</label><input id="rWa" required inputmode="numeric" maxlength="13" placeholder="10-digit mobile"></div>
+<div><label class="f">Email *</label><input id="rEmail" type="email" required placeholder="you@example.com"></div>
+<div><label class="f">Password * (8+ characters)</label><input id="rPass" type="password" required minlength="8" placeholder="••••••••"></div>
+<div><label class="f">City</label><input id="rCity" placeholder="Indore"></div>
+<div><label class="f">State</label><input id="rState" placeholder="Madhya Pradesh"></div>
+<div><label class="f">Business Type</label><select id="rType"><option>Retail Seller</option><option>Manufacturer</option><option>Wholesaler</option><option>Dropshipper</option><option>Agency</option><option>Other</option></select></div>
+<div><label class="f">Store / Account Naam</label><input id="rStore" placeholder="Aapka store naam"></div>
+<div><label class="f">Selling Experience</label><select id="rExp"><option>New seller</option><option>0-1 saal</option><option>1-3 saal</option><option>3+ saal</option></select></div>
+</div>
+<label class="f">Aap kahan bechte hain?</label>
+<div class="chiprow" id="rMps"><button type="button" class="chip on">Meesho</button><button type="button" class="chip">Flipkart</button><button type="button" class="chip">Amazon</button><button type="button" class="chip">Myntra</button><button type="button" class="chip">Ajio</button><button type="button" class="chip">Shopify</button></div>
+<div class="checkrow"><input type="checkbox" id="rConsent"><span>Mujhe Growth By Click ke offers aur seller tips WhatsApp/email par bheje ja sakte hain. <span class="mut">(Optional hai — bina tick kiye bhi account banega)</span></span></div>
+<p class="mut" style="margin-top:12px">🔒 Hum aapka marketplace password kabhi nahi mangte.</p>
+<div class="err" id="rErr"></div>
+<button class="btn" style="width:100%">✅ Free Account Banao</button>
+</form>
+<p class="mut" style="text-align:center;margin-top:18px"><a href="index.html">← Website par wapas</a></p>
+</div></div>
+
+<div id="dashView" class="layout hidden">
+<aside class="side" id="side">
+<div class="logo"><div class="logomark" style="background:rgba(255,255,255,.15)">G</div><div><b>GBC SellerHub</b><span style="color:#9fc6d8">SELLER DASHBOARD</span></div></div>
+<nav id="sideNav"></nav>
+<div style="margin-top:26px;padding:14px;background:rgba(255,255,255,.09);border-radius:14px;font-size:13px">
+<b id="sideName" style="color:#fff"></b><div id="sidePlan" style="color:#9fc6d8;margin-top:3px"></div>
+<button class="btn small ghost" id="logoutBtn" style="margin-top:12px;width:100%">Logout</button></div>
+</aside>
+<main class="main">
+<div class="topbar"><button class="btn ghost small" id="burger">☰ Menu</button><h1 id="pageTitle">Overview</h1><span class="badge free" id="planBadge">FREE PLAN</span>
+<a class="btn ghost small" href="index.html" style="margin-left:auto">🏠 Website</a></div>
+<div id="announce"></div>
+<div id="pageBody"></div>
+</main></div>
+
+<script>
+const API='https://gbc-account-panel-api.vercel.app/api/v1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+let token=localStorage.getItem('gbcSellerToken')||'';
+let ME=null, PUBLIC=null;
+async function api(path,opts={}){const r=await fetch(API+path,{...opts,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(opts.headers||{})}});
+const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Kuch galat ho gaya');return j;}
+function track(tool,units=1,marketplace){if(!token)return;api('/sellerhub/usage',{method:'POST',body:JSON.stringify({tool,units,marketplace})}).catch(()=>{});}
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+function downloadText(text,name,type='text/csv'){download(new Blob([text],{type}),name);}
+
+/* ---------- auth ---------- */
+$('tabLogin').onclick=()=>{$('tabLogin').classList.add('on');$('tabReg').classList.remove('on');$('loginForm').classList.remove('hidden');$('regForm').classList.add('hidden');};
+$('tabReg').onclick=()=>{$('tabReg').classList.add('on');$('tabLogin').classList.remove('on');$('regForm').classList.remove('hidden');$('loginForm').classList.add('hidden');};
+document.querySelectorAll('#rMps .chip').forEach(c=>c.onclick=()=>c.classList.toggle('on'));
+if(location.hash==='#register')$('tabReg').click();
+$('loginForm').onsubmit=async e=>{e.preventDefault();$('liErr').textContent='';
+try{const j=await api('/sellerhub/auth/login',{method:'POST',body:JSON.stringify({email:$('liEmail').value,password:$('liPass').value})});
+token=j.token;localStorage.setItem('gbcSellerToken',token);await enterDash();}catch(err){$('liErr').textContent=err.message;}};
+$('regForm').onsubmit=async e=>{e.preventDefault();$('rErr').textContent='';
+const body={name:$('rName').value,businessName:$('rBiz').value,whatsapp:$('rWa').value,email:$('rEmail').value,password:$('rPass').value,
+city:$('rCity').value,state:$('rState').value,businessType:$('rType').value,storeName:$('rStore').value,experience:$('rExp').value,
+marketplaces:[...document.querySelectorAll('#rMps .chip.on')].map(c=>c.textContent),marketingConsent:$('rConsent').checked};
+try{const j=await api('/sellerhub/auth/register',{method:'POST',body:JSON.stringify(body)});
+token=j.token;localStorage.setItem('gbcSellerToken',token);
+localStorage.setItem('gbcLabelUserKey','sellerhub');localStorage.setItem('gbcLabelUser',JSON.stringify({name:body.name}));
+await enterDash();}catch(err){$('rErr').textContent=err.message;}};
+$('forgotLink').onclick=async e=>{e.preventDefault();const email=$('liEmail').value.trim();
+if(!email){$('liErr').textContent='Pehle upar apna email likho, phir ye dabao.';return;}
+try{const j=await api('/sellerhub/auth/forgot',{method:'POST',body:JSON.stringify({email})});$('liErr').style.color='var(--ok)';$('liErr').textContent=j.message;}
+catch(err){$('liErr').textContent=err.message;}};
+$('logoutBtn').onclick=()=>{token='';localStorage.removeItem('gbcSellerToken');location.reload();};
+$('burger').onclick=()=>$('side').classList.toggle('open');
+
+/* ---------- dashboard shell ---------- */
+const PAGES=[['overview','🏠 Overview'],['accounts','🛒 Marketplace Accounts'],['shipping','✂️ Shipping Tools'],['pdf','📄 PDF Tools'],
+['product','🏷️ Product Tools'],['analytics','📊 Analytics'],['finance','💰 Finance'],['ai','🤖 AI Tools'],['files','🗂️ My Files'],
+['notifications','🔔 Notifications'],['subscription','💎 Subscription'],['profile','👤 My Profile'],['help','🆘 Help & Support']];
+let page='overview';
+async function enterDash(){
+  ME=await api('/sellerhub/me');
+  PUBLIC=await api('/sellerhub/public').catch(()=>({plans:[],tools:[],settings:{}}));
+  $('authView').classList.add('hidden');$('dashView').classList.remove('hidden');
+  $('sideName').textContent=ME.seller.name+' ('+ME.seller.sellerCode+')';
+  $('sidePlan').textContent=(ME.plan?ME.plan.name:'Free')+' plan';
+  $('planBadge').textContent=(ME.plan?ME.plan.name:'Free').toUpperCase()+' PLAN';
+  if(ME.settings&&ME.settings.announcement)$('announce').innerHTML='<div class="card" style="margin-bottom:16px;background:#fff8e1;border-color:#f3ddae">📢 '+esc(ME.settings.announcement)+'</div>';
+  $('sideNav').innerHTML=PAGES.map(([k,label])=>'<button data-p="'+k+'" class="'+(k===page?'on':'')+'">'+label+'</button>').join('');
+  document.querySelectorAll('#sideNav button').forEach(b=>b.onclick=()=>{page=b.dataset.p;$('side').classList.remove('open');render();});
+  render();
+}
+async function refreshMe(){ME=await api('/sellerhub/me');}
+function render(){
+  document.querySelectorAll('#sideNav button').forEach(b=>b.classList.toggle('on',b.dataset.p===page));
+  $('pageTitle').textContent=(PAGES.find(p=>p[0]===page)||[])[1].replace(/^\S+\s/,'');
+  ({overview:pgOverview,accounts:pgAccounts,shipping:pgShipping,pdf:pgPdf,product:pgProduct,analytics:pgAnalytics,
+    finance:pgFinance,ai:pgAi,files:pgFiles,notifications:pgNotifs,subscription:pgSub,profile:pgProfile,help:pgHelp}[page]||pgOverview)();
+  window.scrollTo(0,0);
+}
+function toolCard(icon,title,desc,badge,onclick){return '<button class="toolcard" onclick="'+onclick+'"><div class="ic">'+icon+'</div><h3>'+title+'</h3><p>'+desc+'</p>'+(badge?'<p style="margin-top:10px"><span class="badge '+(badge==='FREE'?'free':badge==='COMING SOON'?'soon':'')+'">'+badge+'</span></p>':'')+'</button>';}
+window.go=p=>{page=p;render();};
+window.openLabel=mp=>{location.href='index.html#tool';};
+
+function pgOverview(){
+  const u=ME.usage||{totalJobs:0,totalUnits:0,byTool:{},recent:[]};
+  $('pageBody').innerHTML=
+  '<p class="mut" style="margin-bottom:16px">Namaste <b>'+esc(ME.seller.name)+'</b> 👋 Aapka SellerHub dashboard ready hai.</p>'+
+  '<div class="grid g4">'+
+  '<div class="card kpi"><b>'+u.totalJobs+'</b><span>Total tool jobs</span></div>'+
+  '<div class="card kpi"><b>'+u.totalUnits+'</b><span>Labels / units processed</span></div>'+
+  '<div class="card kpi"><b>'+ME.accounts.length+'</b><span>Marketplace accounts</span></div>'+
+  '<div class="card kpi"><b>'+esc(ME.plan?ME.plan.name:'Free')+'</b><span>Current plan</span></div></div>'+
+  '<h3 style="margin:26px 0 12px;color:var(--navy)">Quick Actions</h3><div class="toolgrid">'+
+  toolCard('✂️','Label Cropper','Meesho / Flipkart / Amazon label crop + store stamp','FREE',"openLabel()")+
+  toolCard('📄','PDF Tools','Merge, split, rotate, extract pages','FREE',"go('pdf')")+
+  toolCard('🏷️','Product Tools','SKU, barcode, MRP tag, packing list','FREE',"go('product')")+
+  toolCard('📊','Analytics','Sales report upload karke analysis','FREE',"go('analytics')")+
+  toolCard('💰','Finance Calculators','GST, profit, margin, break-even','FREE',"go('finance')")+
+  toolCard('🎨','Store Branding','Thank-you card + QR generator','FREE',"go('shipping')")+
+  '</div>'+
+  '<div class="grid g2" style="margin-top:22px"><div class="card"><h3 style="color:var(--navy);margin-bottom:10px">Recent Activity</h3>'+
+  (u.recent.length?'<table><tr><th>Tool</th><th>Units</th><th>Samay</th></tr>'+u.recent.slice(0,8).map(r=>'<tr><td>'+esc(r.tool)+'</td><td>'+r.units+'</td><td>'+new Date(r.created_at).toLocaleString('en-IN')+'</td></tr>').join('')+'</table>':'<p class="mut">Abhi koi activity nahi hai. Pehla label crop karke shuru karo!</p>')+
+  '</div><div class="card"><h3 style="color:var(--navy);margin-bottom:10px">Tool Usage</h3>'+
+  (Object.keys(u.byTool).length?Object.entries(u.byTool).map(([k,v])=>'<p style="padding:6px 0;border-bottom:1px solid var(--line)"><b>'+esc(k)+'</b> — '+v+' units</p>').join(''):'<p class="mut">Usage yahan dikhega jab aap tools use karenge.</p>')+
+  '</div></div>';
+}
+function pgAccounts(){
+  $('pageBody').innerHTML='<div class="card"><h3 style="color:var(--navy)">Marketplace Accounts</h3><p class="mut" style="margin:6px 0 14px">Apne store accounts jodo. Marketplace password kabhi nahi manga jata.</p>'+
+  (ME.accounts.length?'<table><tr><th>Marketplace</th><th>Store</th><th>Status</th><th></th></tr>'+ME.accounts.map(a=>'<tr><td><b>'+esc(a.marketplace)+'</b></td><td>'+esc(a.store_name)+'</td><td>'+esc(a.status)+'</td><td><button class="btn ghost small" onclick="delAccount(\''+a.id+'\')">Delete</button></td></tr>').join('')+'</table>':'<p class="mut">Abhi koi account nahi joda.</p>')+
+  '<div class="grid g3" style="margin-top:18px"><div><label class="f">Marketplace</label><select id="acMp"><option>Meesho</option><option>Flipkart</option><option>Amazon</option><option>Myntra</option><option>Ajio</option><option>Shopify</option><option>Etsy</option><option>eBay</option></select></div>'+
+  '<div><label class="f">Store Naam</label><input id="acStore" placeholder="Store naam"></div>'+
+  '<div><label class="f">City</label><input id="acCity" placeholder="City"></div></div>'+
+  '<div class="err" id="acErr"></div><button class="btn" onclick="addAccount()">+ Account Jodo</button></div>';
+}
+window.addAccount=async()=>{try{await api('/sellerhub/accounts',{method:'POST',body:JSON.stringify({marketplace:$('acMp').value,storeName:$('acStore').value,city:$('acCity').value})});await refreshMe();render();}catch(e){$('acErr').textContent=e.message;}};
+window.delAccount=async id=>{if(!confirm('Ye account delete karein?'))return;await api('/sellerhub/accounts/'+id,{method:'DELETE'});await refreshMe();render();};
+
+function pgShipping(){
+  $('pageBody').innerHTML='<div class="toolgrid">'+
+  toolCard('🟣','Meesho Label Cropper','A4 label crop + invoice + store stamp + QR greeting','FREE',"openLabel('meesho')")+
+  toolCard('🟡','Flipkart Label Cropper','Label crop, serial number, SKU sort','FREE',"openLabel('flipkart')")+
+  toolCard('🟠','Amazon Label Cropper','Label crop + branding stamp','FREE',"openLabel('amazon')")+
+  '</div><div class="card" style="margin-top:20px"><h3 style="color:var(--navy)">🎨 Store Branding / Thank-You Card Generator</h3>'+
+  '<p class="mut" style="margin:6px 0">Store naam, link aur message se printable thank-you card banao — QR ke saath. PNG ya PDF download.</p>'+
+  '<div class="grid g2"><div><label class="f">Store Naam</label><input id="brStore" value="'+esc(ME.seller.storeName||ME.seller.businessName||'')+'">'+
+  '<label class="f">Store / Instagram Link (QR ke liye)</label><input id="brLink" placeholder="https://...">'+
+  '<label class="f">Thank-you Message</label><textarea id="brMsg" rows="2">Thank you for shopping with us! Aapka order pack karke bheja hai, ummeed hai pasand aayega.</textarea>'+
+  '<label class="f">Brand Color</label><input id="brColor" type="color" value="#013C48" style="height:48px;padding:4px"></div>'+
+  '<div><label class="f">Preview</label><canvas id="brCanvas" width="600" height="380" style="width:100%;border:1px solid var(--line);border-radius:14px;background:#fff"></canvas></div></div>'+
+  '<div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn ghost" onclick="drawBrand()">Preview Update</button>'+
+  '<button class="btn" onclick="brandPng()">⬇️ PNG Download</button><button class="btn" onclick="brandPdf()">⬇️ PDF Download</button></div></div>';
+  drawBrand();
+}
+window.drawBrand=async()=>{
+  const c=$('brCanvas');if(!c)return;const x=c.getContext('2d');const col=$('brColor').value;
+  x.fillStyle='#fff';x.fillRect(0,0,600,380);x.fillStyle=col;x.fillRect(0,0,600,86);
+  x.fillStyle='#fff';x.font='900 30px Inter';x.textAlign='center';x.fillText('THANK YOU!',300,55);
+  x.fillStyle='#172B3A';x.font='800 26px Inter';x.fillText($('brStore').value||'YOUR STORE',300,140);
+  x.font='400 17px Inter';x.fillStyle='#5b7183';
+  const words=($('brMsg').value||'').split(' ');let line='',yy=180;
+  words.forEach(w=>{if((line+' '+w).length>44){x.fillText(line,300,yy);yy+=26;line=w;}else line=line?line+' '+w:w;});
+  if(line)x.fillText(line,300,yy);
+  x.font='400 30px Inter';x.fillText('★★★★★',300,yy+52);
+  x.font='700 15px Inter';x.fillStyle='#172B3A';x.fillText('Loved it? Rate us 5 stars!',300,yy+80);
+  const link=$('brLink').value.trim();
+  if(link&&window.QRCode){try{const url=await QRCode.toDataURL(link,{width:220,margin:1});const img=new Image();
+    img.onload=()=>{x.drawImage(img,470,110,110,110);};img.src=url;}catch(e){}}
+};
+window.brandPng=async()=>{await drawBrand();setTimeout(()=>{$('brCanvas').toBlob(b=>{download(b,'thank-you-card.png');track('store-branding');});},350);};
+window.brandPdf=async()=>{await drawBrand();setTimeout(async()=>{const {PDFDocument}=PDFLib;const doc=await PDFDocument.create();
+  const png=await doc.embedPng($('brCanvas').toDataURL('image/png'));const p=doc.addPage([432,288]);p.drawImage(png,{x:0,y:0,width:432,height:288});
+  download(new Blob([await doc.save()],{type:'application/pdf'}),'thank-you-card.pdf');track('store-branding');},350);};
+/* ---------- PDF tools ---------- */
+let pdfFiles=[];
+function pgPdf(){
+  $('pageBody').innerHTML='<div class="card"><h3 style="color:var(--navy)">📄 PDF Tools</h3>'+
+  '<p class="mut" style="margin:6px 0 14px">Merge, split, rotate, extract, delete, rearrange aur compress — sab browser me, file server par nahi jati.</p>'+
+  '<label class="f">PDF Files Chuno (ek ya zyada)</label><input type="file" id="pdfIn" accept="application/pdf,.pdf" multiple>'+
+  '<div id="pdfList" style="margin-top:12px"></div>'+
+  '<div class="grid g3" style="margin-top:16px"><div><label class="f">Pages (jaise 1,3,5-7) — extract/delete ke liye</label><input id="pdfPages" placeholder="1,3,5-7"></div>'+
+  '<div><label class="f">Rotate (degree)</label><select id="pdfRot"><option>90</option><option>180</option><option>270</option></select></div>'+
+  '<div><label class="f">Naya Order (jaise 3,1,2)</label><input id="pdfOrder" placeholder="3,1,2"></div></div>'+
+  '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">'+
+  '<button class="btn" onclick="pdfOp(\'merge\')">Merge</button><button class="btn ghost" onclick="pdfOp(\'split\')">Split (har page alag)</button>'+
+  '<button class="btn ghost" onclick="pdfOp(\'extract\')">Extract Pages</button><button class="btn ghost" onclick="pdfOp(\'delete\')">Delete Pages</button>'+
+  '<button class="btn ghost" onclick="pdfOp(\'rotate\')">Rotate</button><button class="btn ghost" onclick="pdfOp(\'rearrange\')">Rearrange</button>'+
+  '<button class="btn ghost" onclick="pdfOp(\'compress\')">Compress (basic)</button></div>'+
+  '<div class="err" id="pdfErr"></div><div class="okmsg" id="pdfOk"></div></div>';
+  $('pdfIn').onchange=e=>{pdfFiles=[...e.target.files];
+    $('pdfList').innerHTML=pdfFiles.map((f,i)=>'<p style="padding:8px 0;border-bottom:1px solid var(--line)">📄 <b>'+esc(f.name)+'</b> <span class="mut">('+(f.size/1024).toFixed(0)+' KB)</span></p>').join('');};
+}
+function parsePages(str,total){const out=new Set();String(str||'').split(',').forEach(part=>{part=part.trim();if(!part)return;
+  if(part.includes('-')){const[a,b]=part.split('-').map(Number);for(let i=a;i<=b;i++)if(i>=1&&i<=total)out.add(i-1);}
+  else{const n=Number(part);if(n>=1&&n<=total)out.add(n-1);}});return [...out].sort((a,b)=>a-b);}
+window.pdfOp=async op=>{
+  $('pdfErr').textContent='';$('pdfOk').textContent='';
+  if(!pdfFiles.length){$('pdfErr').textContent='Pehle PDF file chuno.';return;}
+  try{
+    const {PDFDocument,degrees}=PDFLib;
+    const load=async f=>PDFDocument.load(await f.arrayBuffer());
+    if(op==='merge'){
+      const out=await PDFDocument.create();
+      for(const f of pdfFiles){const d=await load(f);(await out.copyPages(d,d.getPageIndices())).forEach(p=>out.addPage(p));}
+      download(new Blob([await out.save()],{type:'application/pdf'}),'merged.pdf');
+    }else{
+      const src=await load(pdfFiles[0]);const total=src.getPageCount();
+      if(op==='split'){
+        for(let i=0;i<total;i++){const out=await PDFDocument.create();const[p]=await out.copyPages(src,[i]);out.addPage(p);
+          download(new Blob([await out.save()],{type:'application/pdf'}),'page-'+(i+1)+'.pdf');}
+      }else if(op==='extract'||op==='delete'){
+        let idx=parsePages($('pdfPages').value,total);
+        if(!idx.length)throw new Error('Pages likho, jaise 1,3,5-7');
+        if(op==='delete')idx=src.getPageIndices().filter(i=>!idx.includes(i));
+        const out=await PDFDocument.create();(await out.copyPages(src,idx)).forEach(p=>out.addPage(p));
+        download(new Blob([await out.save()],{type:'application/pdf'}),op+'-pages.pdf');
+      }else if(op==='rotate'){
+        src.getPages().forEach(p=>p.setRotation(degrees(((p.getRotation().angle||0)+Number($('pdfRot').value))%360)));
+        download(new Blob([await src.save()],{type:'application/pdf'}),'rotated.pdf');
+      }else if(op==='rearrange'){
+        const idx=String($('pdfOrder').value).split(',').map(s=>Number(s.trim())-1).filter(i=>i>=0&&i<total);
+        if(!idx.length)throw new Error('Naya order likho, jaise 3,1,2');
+        const out=await PDFDocument.create();(await out.copyPages(src,idx)).forEach(p=>out.addPage(p));
+        download(new Blob([await out.save()],{type:'application/pdf'}),'rearranged.pdf');
+      }else if(op==='compress'){
+        const bytes=await src.save({useObjectStreams:true});
+        download(new Blob([bytes],{type:'application/pdf'}),'compressed.pdf');
+        $('pdfOk').textContent='Basic compress ho gaya ('+(pdfFiles[0].size/1024).toFixed(0)+' KB → '+(bytes.length/1024).toFixed(0)+' KB). Image-heavy PDF me zyada farak nahi padta.';
+      }
+    }
+    track('pdf-tools',pdfFiles.length);
+    if(op!=='compress')$('pdfOk').textContent='✅ Ho gaya! Download check karo.';
+  }catch(e){$('pdfErr').textContent=e.message;}
+};
+
+/* ---------- product tools ---------- */
+function pgProduct(){
+  $('pageBody').innerHTML='<div class="grid g2">'+
+  '<div class="card"><h3 style="color:var(--navy)">🏷️ SKU Generator</h3>'+
+  '<label class="f">Product Naam / Category</label><input id="skuName" placeholder="Cotton Kurti Red">'+
+  '<label class="f">Size / Variant (comma se)</label><input id="skuVar" placeholder="S,M,L,XL">'+
+  '<label class="f">Prefix</label><input id="skuPre" placeholder="GBC">'+
+  '<button class="btn" style="margin-top:16px" onclick="genSku()">SKU Banao</button><div class="result hidden" id="skuOut"></div></div>'+
+  '<div class="card"><h3 style="color:var(--navy)">▦ Barcode Generator (Code 39)</h3>'+
+  '<label class="f">Barcode Text / SKU</label><input id="bcText" placeholder="GBC-KURTI-001">'+
+  '<button class="btn" style="margin-top:16px" onclick="genBarcode()">Barcode Banao</button>'+
+  '<div style="margin-top:14px;text-align:center"><canvas id="bcCanvas" width="520" height="170" style="max-width:100%;background:#fff;border:1px solid var(--line);border-radius:12px"></canvas></div>'+
+  '<button class="btn ghost small" onclick="dlCanvas(\'bcCanvas\',\'barcode.png\')">⬇️ PNG</button></div>'+
+  '<div class="card"><h3 style="color:var(--navy)">💲 MRP Tag / Product Label</h3>'+
+  '<label class="f">Product Naam</label><input id="mrpName" placeholder="Cotton Kurti">'+
+  '<div class="grid g2"><div><label class="f">MRP (₹)</label><input id="mrpVal" type="number" placeholder="999"></div>'+
+  '<div><label class="f">Selling Price (₹)</label><input id="mrpSell" type="number" placeholder="499"></div></div>'+
+  '<label class="f">SKU</label><input id="mrpSku" placeholder="GBC-KURTI-001">'+
+  '<button class="btn" style="margin-top:16px" onclick="genMrp()">Tag Banao</button>'+
+  '<div style="margin-top:14px;text-align:center"><canvas id="mrpCanvas" width="520" height="300" style="max-width:100%;background:#fff;border:1px solid var(--line);border-radius:12px"></canvas></div>'+
+  '<button class="btn ghost small" onclick="dlCanvas(\'mrpCanvas\',\'mrp-tag.png\')">⬇️ PNG</button></div>'+
+  '<div class="card"><h3 style="color:var(--navy)">📦 Packing List Generator</h3>'+
+  '<label class="f">Items (har line: SKU, Qty)</label><textarea id="pkItems" rows="5" placeholder="GBC-KURTI-001, 2&#10;GBC-SAREE-010, 1"></textarea>'+
+  '<div style="display:flex;gap:10px;margin-top:14px"><button class="btn" onclick="genPacking()">Packing List CSV</button></div>'+
+  '<h3 style="color:var(--navy);margin-top:26px">🧹 Excel / CSV Cleaner + Duplicate SKU Finder</h3>'+
+  '<label class="f">CSV File ya neeche paste karo</label><input type="file" id="csvIn" accept=".csv,.txt">'+
+  '<textarea id="csvText" rows="5" placeholder="sku,name,price&#10;ABC-1,Kurti,499" style="margin-top:10px"></textarea>'+
+  '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn" onclick="cleanCsv()">Clean + Download CSV</button>'+
+  '<button class="btn ghost" onclick="findDup()">Duplicate SKU Dhundo</button></div><div class="result hidden" id="csvOut"></div></div>'+
+  '</div>';
+  $('csvIn').onchange=async e=>{if(e.target.files[0])$('csvText').value=await e.target.files[0].text();};
+}
+window.dlCanvas=(id,name)=>{$(id).toBlob(b=>download(b,name));track('product-tools');};
+window.genSku=()=>{
+  const base=(($('skuPre').value||'GBC')+'-'+($('skuName').value||'PRODUCT')).toUpperCase().replace(/[^A-Z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,24);
+  const vars=$('skuVar').value.split(',').map(s=>s.trim().toUpperCase()).filter(Boolean);
+  const skus=vars.length?vars.map(v=>base+'-'+v.replace(/[^A-Z0-9]+/g,'-')):[base+'-001'];
+  $('skuOut').classList.remove('hidden');
+  $('skuOut').innerHTML='<b>'+skus.length+' SKU bane:</b><br>'+skus.map(esc).join('<br>')+
+  '<br><button class="btn ghost small" style="margin-top:10px" onclick="downloadText(\''+skus.join('\\n')+'\',\'skus.csv\')">⬇️ CSV</button>';
+  track('product-tools',skus.length);
+};
+const CODE39={'0':'nnnwwnwnn','1':'wnnwnnnnw','2':'nnwwnnnnw','3':'wnwwnnnnn','4':'nnnwwnnnw','5':'wnnwwnnnn','6':'nnwwwnnnn','7':'nnnwnnwnw','8':'wnnwnnwnn','9':'nnwwnnwnn','A':'wnnnnwnnw','B':'nnwnnwnnw','C':'wnwnnwnnn','D':'nnnnwwnnw','E':'wnnnwwnnn','F':'nnwnwwnnn','G':'nnnnnwwnw','H':'wnnnnwwnn','I':'nnwnnwwnn','J':'nnnnwwwnn','K':'wnnnnnnww','L':'nnwnnnnww','M':'wnwnnnnwn','N':'nnnnwnnww','O':'wnnnwnnwn','P':'nnwnwnnwn','Q':'nnnnnnwww','R':'wnnnnnwwn','S':'nnwnnnwwn','T':'nnnnwnwwn','U':'wwnnnnnnw','V':'nwwnnnnnw','W':'wwwnnnnnn','X':'nwnnwnnnw','Y':'wwnnwnnnn','Z':'nwwnwnnnn','-':'nwnnnnwnw','.':'wwnnnnwnn',' ':'nwwnnnwnn','*':'nwnnwnwnn'};
+window.genBarcode=()=>{
+  const text=('*'+($('bcText').value||'GBC-001').toUpperCase().replace(/[^0-9A-Z\-. ]/g,'-')+'*');
+  const c=$('bcCanvas'),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,520,170);x.fillStyle='#000';
+  let px=20;const unit=Math.max(1.4,480/(text.length*16));
+  for(const ch of text){const pat=CODE39[ch]||CODE39['-'];let bar=true;
+    for(const s of pat){const w=(s==='w'?3:1)*unit;if(bar)x.fillRect(px,18,w,105);px+=w;bar=!bar;}px+=unit;}
+  x.font='700 20px Inter';x.textAlign='center';x.fillText(text.slice(1,-1),260,152);track('product-tools');
+};
+window.genMrp=()=>{
+  const c=$('mrpCanvas'),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,520,300);
+  x.strokeStyle='#013C48';x.lineWidth=5;x.strokeRect(10,10,500,280);
+  x.fillStyle='#0A1A2F';x.textAlign='center';x.font='900 34px Inter';
+  x.fillText(($('mrpName').value||'Product').slice(0,26),260,72);
+  x.font='400 22px Inter';x.fillStyle='#5b7183';x.fillText('SKU: '+($('mrpSku').value||'-'),260,112);
+  const mrp=Number($('mrpVal').value||0),sell=Number($('mrpSell').value||0);
+  x.font='700 26px Inter';x.fillStyle='#d93025';
+  x.fillText('MRP: ₹'+mrp.toLocaleString('en-IN'),260,168);
+  if(mrp&&sell&&sell<mrp){x.beginPath();x.moveTo(150,158);x.lineTo(370,158);x.strokeStyle='#d93025';x.lineWidth=3;x.stroke();
+    x.fillStyle='#0a9d58';x.font='900 40px Inter';x.fillText('₹'+sell.toLocaleString('en-IN')+'  ('+Math.round((1-sell/mrp)*100)+'% OFF)',260,228);}
+  x.font='400 15px Inter';x.fillStyle='#5b7183';x.fillText('Inclusive of all taxes • Packed by '+esc(ME.seller.storeName||ME.seller.businessName||'Seller'),260,268);
+  track('product-tools');
+};
+window.genPacking=()=>{
+  const rows=$('pkItems').value.split('\n').map(l=>l.trim()).filter(Boolean).map((l,i)=>{
+    const[sku,qty]=l.split(',').map(s=>(s||'').trim());return [i+1,sku,qty||1,''];});
+  downloadText('S.No,SKU,Qty,Checked\n'+rows.map(r=>r.join(',')).join('\n'),'packing-list.csv');track('product-tools',rows.length);
+};
+function parseCsv(text){return text.split(/\r?\n/).filter(l=>l.trim()).map(l=>l.split(',').map(c=>c.trim().replace(/^"|"$/g,'')));}
+window.cleanCsv=()=>{
+  const rows=parseCsv($('csvText').value);if(!rows.length)return;
+  const seen=new Set();const out=[];
+  rows.forEach((r,i)=>{const clean=r.map(c=>c.replace(/\s+/g,' '));const key=clean.join('|').toLowerCase();
+    if(i===0||!seen.has(key)){out.push(clean);seen.add(key);}});
+  downloadText(out.map(r=>r.map(c=>c.includes(',')?'"'+c+'"':c).join(',')).join('\n'),'cleaned-data.csv');
+  $('csvOut').classList.remove('hidden');
+  $('csvOut').innerHTML='✅ '+rows.length+' rows me se <b>'+out.length+'</b> saaf rows bache (duplicate/extra-space hataye).';
+  track('product-tools',out.length);
+};
+window.findDup=()=>{
+  const rows=parseCsv($('csvText').value);if(rows.length<2)return;
+  const head=rows[0].map(h=>h.toLowerCase());let col=head.findIndex(h=>h.includes('sku'));if(col<0)col=0;
+  const counts={};rows.slice(1).forEach(r=>{const k=(r[col]||'').toUpperCase();if(k)counts[k]=(counts[k]||0)+1;});
+  const dups=Object.entries(counts).filter(([,v])=>v>1);
+  $('csvOut').classList.remove('hidden');
+  $('csvOut').innerHTML=dups.length?'<b>'+dups.length+' duplicate SKU mile:</b><br>'+dups.map(([k,v])=>esc(k)+' — '+v+' baar').join('<br>'):'✅ Koi duplicate SKU nahi mila.';
+  track('product-tools');
+};
+
+/* ---------- analytics ---------- */
+let analyticsRows=[];
+function pgAnalytics(){
+  $('pageBody').innerHTML='<div class="card"><h3 style="color:var(--navy)">📊 Sales Analytics</h3>'+
+  '<p class="mut" style="margin:6px 0 14px">Marketplace sales report (CSV / Excel) upload karo. Columns jaise: order_id, sku, amount, status (delivered/returned/cancelled/rto), date. '+
+  'Report aapke browser me hi banti hai. <b>Estimated figures alag se mark honge</b> — ye official marketplace API data nahi hai.</p>'+
+  '<input type="file" id="anIn" accept=".csv,.xlsx,.xls">'+
+  '<div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn" onclick="runAnalytics()">Analysis Karo</button>'+
+  '<button class="btn ghost" onclick="sampleAnalytics()">Sample Data Se Try Karo</button></div>'+
+  '<div class="err" id="anErr"></div><div id="anOut" style="margin-top:18px"></div></div>';
+  $('anIn').onchange=async e=>{
+    const f=e.target.files[0];if(!f)return;
+    try{
+      if(/\.xlsx?$/.test(f.name)){const wb=XLSX.read(await f.arrayBuffer());const ws=wb.Sheets[wb.SheetNames[0]];
+        analyticsRows=XLSX.utils.sheet_to_json(ws,{defval:''});}
+      else{const rows=parseCsv(await f.text());const head=rows[0];
+        analyticsRows=rows.slice(1).map(r=>Object.fromEntries(head.map((h,i)=>[h,r[i]||''])));}
+      $('anErr').textContent='';runAnalytics();
+    }catch(err){$('anErr').textContent='File padh nahi paye: '+err.message;}
+  };
+}
+window.sampleAnalytics=()=>{
+  analyticsRows=[];
+  const skus=['KURTI-RED-M','SAREE-BLUE','TSHIRT-BLK-L','JEANS-32'];
+  for(let i=0;i<60;i++)analyticsRows.push({order_id:'ORD'+(1000+i),sku:skus[i%4],amount:399+(i%7)*50,
+    status:i%9===0?'returned':i%13===0?'cancelled':i%17===0?'rto':'delivered',
+    date:'2026-12-'+String(1+(i%28)).padStart(2,'0')});
+  runAnalytics();
+};
+window.runAnalytics=()=>{
+  if(!analyticsRows.length){$('anErr').textContent='Pehle report file upload karo ya sample try karo.';return;}
+  const pick=(r,names)=>{for(const n of names){const k=Object.keys(r).find(x=>x.toLowerCase().replace(/[^a-z]/g,'').includes(n));if(k)return r[k];}return '';};
+  let sales=0,delivered=0,returns=0,cancelled=0,rto=0;const bySku={},byDate={};
+  analyticsRows.forEach(r=>{
+    const amt=Number(String(pick(r,['amount','price','total','value'])).replace(/[^0-9.]/g,''))||0;
+    const st=String(pick(r,['status','state'])).toLowerCase();
+    const sku=String(pick(r,['sku','product'])||'Unknown');const date=String(pick(r,['date'])||'').slice(0,10);
+    if(st.includes('return'))returns++;else if(st.includes('cancel'))cancelled++;
+    else if(st.includes('rto'))rto++;else{delivered++;sales+=amt;
+      bySku[sku]=bySku[sku]||{orders:0,sales:0};bySku[sku].orders++;bySku[sku].sales+=amt;
+      if(date)byDate[date]=(byDate[date]||0)+amt;}
+  });
+  const total=analyticsRows.length;
+  const estFees=sales*0.18;
+  const skuRows=Object.entries(bySku).sort((a,b)=>b[1].sales-a[1].sales);
+  $('anOut').innerHTML='<div class="grid g4">'+
+  '<div class="card kpi"><b>'+total+'</b><span>Total orders</span></div>'+
+  '<div class="card kpi"><b>'+inr(sales)+'</b><span>Delivered sales</span></div>'+
+  '<div class="card kpi"><b>'+returns+' / '+rto+'</b><span>Returns / RTO</span></div>'+
+  '<div class="card kpi"><b>'+cancelled+'</b><span>Cancelled</span></div></div>'+
+  '<p class="mut" style="margin:14px 0">Return rate: <b>'+(total?((returns+rto)/total*100).toFixed(1):0)+'%</b> · '+
+  'Estimated marketplace fees (~18%, <b>estimated</b>): <b>'+inr(estFees)+'</b> · Estimated net: <b>'+inr(sales-estFees)+'</b></p>'+
+  '<canvas class="chart" id="anChart" width="900" height="220"></canvas>'+
+  '<h3 style="margin:20px 0 10px;color:var(--navy)">SKU Performance</h3>'+
+  '<table><tr><th>SKU</th><th>Orders</th><th>Sales</th></tr>'+
+  skuRows.map(([k,v])=>'<tr><td><b>'+esc(k)+'</b></td><td>'+v.orders+'</td><td>'+inr(v.sales)+'</td></tr>').join('')+'</table>'+
+  '<button class="btn ghost small" style="margin-top:14px" onclick="exportAnalytics()">⬇️ SKU Report CSV</button>';
+  window._skuRows=skuRows;
+  const dates=Object.entries(byDate).sort();const c=$('anChart');if(c&&dates.length){
+    const x=c.getContext('2d');const max=Math.max(...dates.map(d=>d[1]),1);const bw=860/dates.length;
+    x.fillStyle='#00AEEF';dates.forEach(([d,v],i)=>{const h=v/max*170;x.fillRect(20+i*bw,195-h,Math.max(3,bw-4),h);});
+    x.fillStyle='#5b7183';x.font='12px Inter';x.fillText('Date-wise delivered sales',20,18);
+  }
+  track('analytics',total);
+};
+window.exportAnalytics=()=>{downloadText('SKU,Orders,Sales\n'+(window._skuRows||[]).map(([k,v])=>[k,v.orders,v.sales].join(',')).join('\n'),'sku-report.csv');};
+
+/* ---------- finance ---------- */
+function num(id){return Number($(id)?.value||0);}
+function pgFinance(){
+  const field=(id,label,ph)=>'<div><label class="f">'+label+'</label><input id="'+id+'" type="number" step="any" placeholder="'+ph+'"></div>';
+  $('pageBody').innerHTML='<div class="grid g2">'+
+  '<div class="card"><h3 style="color:var(--navy)">🧾 GST Calculator</h3><div class="grid g2">'+
+  field('gstAmt','Amount (₹)','1180')+field('gstRate','GST Rate %','18')+'</div>'+
+  '<div style="display:flex;gap:10px;margin-top:14px"><button class="btn" onclick="gstCalc(true)">GST Inclusive</button>'+
+  '<button class="btn ghost" onclick="gstCalc(false)">GST Exclusive (add)</button></div><div class="result hidden" id="gstOut"></div></div>'+
+  '<div class="card"><h3 style="color:var(--navy)">💰 Profit / Margin / Break-even</h3><div class="grid g2">'+
+  field('pfCost','Product Cost (₹)','200')+field('pfSell','Selling Price (₹)','499')+
+  field('pfFee','Marketplace Fee %','15')+field('pfShip','Shipping (₹)','60')+
+  field('pfAds','Ads / Other (₹)','30')+field('pfFixed','Monthly Fixed Cost (₹)','10000')+'</div>'+
+  '<button class="btn" style="margin-top:14px" onclick="profitCalc()">Calculate Karo</button><div class="result hidden" id="pfOut"></div></div>'+
+  '<div class="card"><h3 style="color:var(--navy)">🎯 Selling Price Calculator</h3><div class="grid g2">'+
+  field('spCost','Total Cost (₹)','290')+field('spMargin','Chahiye Margin %','30')+field('spFee','Marketplace Fee %','15')+'</div>'+
+  '<button class="btn" style="margin-top:14px" onclick="priceCalc()">Price Nikalo</button><div class="result hidden" id="spOut"></div></div>'+
+  '<div class="card"><h3 style="color:var(--navy)">🚚 Shipping / Fee Estimator</h3><div class="grid g2">'+
+  field('shWeight','Weight (kg)','0.5')+field('shRate','Rate per kg (₹)','60')+field('shPrice','Order Value (₹)','499')+field('shFee','Fee %','15')+'</div>'+
+  '<button class="btn" style="margin-top:14px" onclick="shipCalc()">Estimate Karo</button><div class="result hidden" id="shOut"></div>'+
+  '<p class="mut" style="margin-top:10px">Ye estimates hain — asal fee marketplace aur category par nirbhar karti hai.</p></div></div>';
+}
+window.gstCalc=inclusive=>{
+  const amt=num('gstAmt'),rate=num('gstRate');let base,gst,total;
+  if(inclusive){base=amt/(1+rate/100);gst=amt-base;total=amt;}else{base=amt;gst=amt*rate/100;total=amt+gst;}
+  $('gstOut').classList.remove('hidden');
+  $('gstOut').innerHTML='Base amount: <b>'+inr(base)+'</b><br>GST ('+rate+'%): <b>'+inr(gst)+'</b> (CGST '+inr(gst/2)+' + SGST '+inr(gst/2)+')<br>Total: <b>'+inr(total)+'</b>';
+  track('finance');
+};
+window.profitCalc=()=>{
+  const cost=num('pfCost'),sell=num('pfSell'),fee=sell*num('pfFee')/100,ship=num('pfShip'),ads=num('pfAds');
+  const profit=sell-cost-fee-ship-ads;const margin=sell?profit/sell*100:0;
+  const be=profit>0?Math.ceil(num('pfFixed')/profit):0;
+  $('pfOut').classList.remove('hidden');
+  $('pfOut').innerHTML='Marketplace fee: <b>'+inr(fee)+'</b><br>Profit per order: <b style="color:'+(profit>=0?'var(--ok)':'var(--bad)')+'">'+inr(profit)+'</b><br>'+
+  'Margin: <b>'+margin.toFixed(1)+'%</b>'+(be?'<br>Break-even: mahine me <b>'+be+' orders</b> chahiye fixed cost nikalne ke liye':'<br>⚠️ Per-order profit negative hai — price ya cost adjust karo.');
+  track('finance');
+};
+window.priceCalc=()=>{
+  const cost=num('spCost'),margin=num('spMargin')/100,fee=num('spFee')/100;
+  const denom=1-margin-fee;const price=denom>0?cost/denom:0;
+  $('spOut').classList.remove('hidden');
+  $('spOut').innerHTML=price?'Suggested selling price: <b>'+inr(Math.ceil(price))+'</b><br><span class="mut">Is price par margin aur fee dono cover honge.</span>':'⚠️ Margin + fee 100% se zyada hai, values kam karo.';
+  track('finance');
+};
+window.shipCalc=()=>{
+  const ship=Math.ceil(num('shWeight'))*num('shRate');const fee=num('shPrice')*num('shFee')/100;
+  $('shOut').classList.remove('hidden');
+  $('shOut').innerHTML='Estimated shipping: <b>'+inr(ship)+'</b><br>Estimated marketplace fee: <b>'+inr(fee)+'</b><br>Total estimated deduction: <b>'+inr(ship+fee)+'</b>';
+  track('finance');
+};
+
+/* ---------- misc pages ---------- */
+function pgAi(){
+  const tools=['AI Product Listing Generator','AI Title Generator','AI Description Generator','AI Keyword Suggestions','AI SEO Optimization','AI Sales Report Analyzer','AI Return Analysis','AI Profitability Analysis','AI Business Growth Recommendations'];
+  $('pageBody').innerHTML='<div class="card" style="margin-bottom:16px"><h3 style="color:var(--navy)">🤖 AI Tools</h3>'+
+  '<p class="mut" style="margin-top:6px">AI tools abhi <b>configuration ke baad</b> launch honge — hum fake results nahi dikhate. Launch par Growth plan se AI credits milenge.</p></div>'+
+  '<div class="toolgrid">'+tools.map(t=>toolCard('🤖',t,'Jald aa raha hai','COMING SOON',"alert('Ye AI tool jald launch hoga.')")).join('')+'</div>';
+}
+function pgFiles(){
+  $('pageBody').innerHTML='<div class="card"><h3 style="color:var(--navy)">🗂️ My Files</h3>'+
+  '<p class="mut" style="margin-top:8px">Privacy ke liye aapki label/PDF files server par save nahi hoti — sab processing browser me hoti hai aur download seedha aapke device par aata hai. Isliye yahan koi file list nahi hai.</p>'+
+  '<p style="margin-top:14px"><button class="btn" onclick="openLabel()">✂️ Label Cropper Kholo</button> <button class="btn ghost" onclick="go(\'pdf\')">📄 PDF Tools</button></p></div>';
+}
+function pgNotifs(){
+  const list=ME.notifications||[];
+  $('pageBody').innerHTML='<div class="card"><h3 style="color:var(--navy)">🔔 Notifications</h3>'+
+  (list.length?list.map(n=>'<div style="padding:13px 0;border-bottom:1px solid var(--line)"><b>'+esc(n.title)+'</b>'+(n.is_read?'':' <span class="badge">NEW</span>')+'<p class="mut">'+esc(n.body||'')+'</p><span class="mut">'+new Date(n.created_at).toLocaleString('en-IN')+'</span></div>').join(''):'<p class="mut" style="margin-top:10px">Abhi koi notification nahi hai.</p>')+
+  '<button class="btn ghost small" style="margin-top:16px" onclick="markRead()">Sab Read Mark Karo</button></div>';
+}
+window.markRead=async()=>{await api('/sellerhub/notifications/read',{method:'POST',body:'{}'});await refreshMe();render();};
+function pgSub(){
+  const plans=(PUBLIC.plans&&PUBLIC.plans.length)?PUBLIC.plans:[];
+  $('pageBody').innerHTML='<p class="mut" style="margin-bottom:16px">Abhi <b>Free plan</b> active hai. Online payment (Razorpay) jald aa raha hai — tab tak saare core tools free use karo.</p>'+
+  '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">'+
+  plans.map(p=>'<div class="card" style="text-align:center'+((ME.plan&&ME.plan.code===p.code)?';border:2px solid var(--teal)':'')+'">'+
+  '<h3 style="color:var(--navy)">'+esc(p.name)+'</h3><div style="font-size:34px;font-weight:900;color:var(--navy);margin:10px 0">₹'+p.priceMonthly.toLocaleString('en-IN')+'</div>'+
+  '<p class="mut">per month<br>Quarterly ₹'+p.priceQuarterly.toLocaleString('en-IN')+' · Annual ₹'+p.priceAnnual.toLocaleString('en-IN')+'</p>'+
+  '<ul style="text-align:left;margin:16px 0;font-size:14px;list-style:none">'+(p.features||[]).map(f=>'<li style="padding:5px 0;border-bottom:1px solid var(--line)">✓ '+esc(f)+'</li>').join('')+'</ul>'+
+  ((ME.plan&&ME.plan.code===p.code)?'<span class="badge free">CURRENT PLAN</span>':
+   p.code==='free'?'<button class="btn ghost small" onclick="subscribe(\'free\')">Free Activate</button>':
+   '<button class="btn small" onclick="subscribe(\''+p.code+'\')">Upgrade Karo</button>')+'</div>').join('')+'</div>'+
+  '<div class="err" id="subErr"></div><div class="okmsg" id="subOk"></div>';
+}
+window.subscribe=async code=>{
+  $('subErr').textContent='';$('subOk').textContent='';
+  try{const j=await api('/sellerhub/subscribe',{method:'POST',body:JSON.stringify({planCode:code})});$('subOk').textContent=j.message;await refreshMe();}
+  catch(e){$('subErr').textContent=e.message;}
+};
+function pgProfile(){
+  const s=ME.seller;
+  $('pageBody').innerHTML='<div class="card"><h3 style="color:var(--navy)">👤 My Profile</h3><p class="mut">Seller ID: <b>'+esc(s.sellerCode)+'</b> · '+esc(s.email)+'</p>'+
+  '<div class="grid g2"><div><label class="f">Naam</label><input id="pName" value="'+esc(s.name)+'"></div>'+
+  '<div><label class="f">Business Naam</label><input id="pBiz" value="'+esc(s.businessName||'')+'"></div>'+
+  '<div><label class="f">WhatsApp</label><input id="pWa" value="'+esc(s.whatsapp)+'"></div>'+
+  '<div><label class="f">Store Naam</label><input id="pStore" value="'+esc(s.storeName||'')+'"></div>'+
+  '<div><label class="f">City</label><input id="pCity" value="'+esc(s.city||'')+'"></div>'+
+  '<div><label class="f">State</label><input id="pState" value="'+esc(s.state||'')+'"></div>'+
+  '<div><label class="f">Naya Password (badalna ho to)</label><input id="pPass" type="password" placeholder="••••••••"></div></div>'+
+  '<div class="checkrow"><input type="checkbox" id="pConsent" '+(s.marketingConsent?'checked':'')+'><span>Offers aur seller tips WhatsApp/email par bheje ja sakte hain (marketing consent)</span></div>'+
+  '<div class="err" id="pErr"></div><div class="okmsg" id="pOk"></div>'+
+  '<button class="btn" style="margin-top:14px" onclick="saveProfile()">Save Karo</button></div>';
+}
+window.saveProfile=async()=>{
+  try{await api('/sellerhub/me',{method:'PATCH',body:JSON.stringify({name:$('pName').value,businessName:$('pBiz').value,whatsapp:$('pWa').value,
+    storeName:$('pStore').value,city:$('pCity').value,state:$('pState').value,password:$('pPass').value||undefined,marketingConsent:$('pConsent').checked})});
+  await refreshMe();$('pOk').textContent='✅ Profile save ho gaya.';}catch(e){$('pErr').textContent=e.message;}
+};
+async function pgHelp(){
+  $('pageBody').innerHTML='<div class="grid g2"><div class="card"><h3 style="color:var(--navy)">🆘 Support Ticket</h3>'+
+  '<label class="f">Subject</label><input id="tSub" placeholder="Problem short me likho">'+
+  '<label class="f">Details</label><textarea id="tMsg" rows="4" placeholder="Kya problem aa rahi hai?"></textarea>'+
+  '<div class="err" id="tErr"></div><button class="btn" style="margin-top:12px" onclick="sendTicket()">Ticket Bhejo</button>'+
+  '<p class="mut" style="margin-top:16px">Turant madad ke liye WhatsApp: <a href="https://wa.me/919977077027" target="_blank"><b>9977077027</b></a></p></div>'+
+  '<div class="card"><h3 style="color:var(--navy)">Mere Tickets</h3><div id="tList"><p class="mut">Load ho raha hai…</p></div></div></div>';
+  try{const j=await api('/sellerhub/tickets');
+    $('tList').innerHTML=j.tickets.length?j.tickets.map(t=>'<div style="padding:11px 0;border-bottom:1px solid var(--line)"><b>'+esc(t.subject)+'</b> <span class="badge">'+esc(t.status)+'</span><p class="mut">'+esc(t.message||'')+'</p>'+(t.admin_reply?'<p>💬 '+esc(t.admin_reply)+'</p>':'')+'</div>').join(''):'<p class="mut">Abhi koi ticket nahi hai.</p>';
+  }catch(e){$('tList').innerHTML='<p class="err">'+esc(e.message)+'</p>';}
+}
+window.sendTicket=async()=>{
+  try{await api('/sellerhub/tickets',{method:'POST',body:JSON.stringify({subject:$('tSub').value,message:$('tMsg').value})});render();}
+  catch(e){$('tErr').textContent=e.message;}
+};
+
+/* boot */
+if(token){enterDash().catch(()=>{token='';localStorage.removeItem('gbcSellerToken');});}
+
+</script>
+</body></html>
