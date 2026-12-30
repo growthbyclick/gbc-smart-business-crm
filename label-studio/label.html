@@ -461,6 +461,7 @@ header.scrolled{box-shadow:0 6px 20px rgba(10,26,47,.10)}
 <div class="switchrow"><span>Buyer greeting</span><label class="sw"><input type="checkbox" id="optGreet" checked><i></i></label></div>
 <div class="switchrow"><span>Rating stars</span><label class="sw"><input type="checkbox" id="optStars" checked><i></i></label></div>
 </div>
+<div class="autohint" id="custAutoHint"></div>
 <div class="prevlabel">Preview on label</div>
 <div class="stampprev" id="stampPrev">
 <div class="left">
@@ -654,10 +655,10 @@ const CLOSE=["Enjoy your purchase!","Umeed hai aapko bahut pasand aayega!","Phir
 const MESSAGES=[];OPEN.forEach(o=>CLOSE.forEach(c=>MESSAGES.push(o+' '+c)));
 const GREET_OPEN=['Dear','Hello','Hey','Hi'];
 function msgFor(i,name){return GREET_OPEN[i%4]+' '+(name||'Customer')+', '+MESSAGES[i%100];}
-function parseMeta(text){const sku=(text.match(/SKU\s*[:\-]?\s*([A-Za-z0-9_\-\/]+)/i)||[])[1]||'';
+function parseMeta(text,items){const sku=(text.match(/SKU\s*[:\-]?\s*([A-Za-z0-9_\-\/]+)/i)||[])[1]||'';
 const qty=parseInt((text.match(/Qty\s*[:\-]?\s*(\d+)/i)||[])[1]||'1');
 const cod=/\bCOD\b|cash on delivery/i.test(text);
-return{sku,qty,cod,name:extractName(text),store:extractStore(text)};}
+return{sku,qty,cod,name:(items?extractNameFromItems(items):null)||extractName(text),store:extractStore(text)};}
 function cleanStore(s){if(!s)return null;s=s.replace(/\s+/g,' ').replace(/[,;|]+$/,'').trim();
 s=s.split(/\s{2,}|\bGSTIN\b|\bGST\b/i)[0].trim();
 if(s.length<3||s.length>48)return null;
@@ -665,12 +666,12 @@ if(/^(address|india|invoice|order|customer|ship|deliver)/i.test(s))return null;
 if(/^\d/.test(s))return null;
 return s.replace(/\b\w/g,c=>c.toUpperCase()).replace(/\b(Pvt|Ltd|LlP|LLP)\b/gi,m=>m.toUpperCase()==='LLP'?'LLP':m[0].toUpperCase()+m.slice(1).toLowerCase());}
 function extractStore(text){if(!text)return null;
-const pats=[/If undelivered,?\s*return to:?\s*\n\s*([^\n]+)/i,
-/Return Address:?\s*\n\s*([^\n]+)/i,
-/Return to:?\s*\n\s*([^\n]+)/i,
-/Sold by\s*[:\-]\s*([^\n,]+)/i,
-/Seller(?: Name)?\s*[:\-]\s*([^\n,]+)/i,
-/From\s*[:\-]\s*([^\n,]+)/i];
+const pats=[/If undelivered,?\s*return to:?[^\n]*\n\s*([^|\n]+)/i,
+/Return Address:?[^\n]*\n\s*([^|\n]+)/i,
+/Return to:?[^\n]*\n\s*([^|\n]+)/i,
+/Sold by\s*[:\-]\s*([^|\n,]+)/i,
+/Seller(?: Name)?\s*[:\-]\s*([^|\n,]+)/i,
+/From\s*[:\-]\s*([^|\n,]+)/i];
 for(const p of pats){const m=text.match(p);if(m){const v=cleanStore(m[1]);if(v)return v;}}return null;}
 /* content bounds: text items se label+invoice ka poora box auto-detect */
 function contentBounds(items,pw,ph){const its=items.filter(it=>it.str&&it.str.trim());
@@ -799,55 +800,96 @@ window._analyzePromise=analyzePdf();
 async function analyzePdf(){if(!window.pdfjsLib||!pdfBytes)return;
 try{
 const doc=await pdfjsLib.getDocument({data:pdfBytes.slice()}).promise;
-const page=await doc.getPage(1);const vp=page.getViewport({scale:1.7});const cv=$('prevCanvas');cv.width=vp.width;cv.height=vp.height;
-await page.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
-/* poora label preview default dikhao, kuch cut nahi */
-$('prevWrap').classList.remove('hidden');$('prevNote').classList.remove('hidden');
-$('prevToggle').classList.remove('hidden');$('prevToggle').textContent='Preview chhupao';
 pageMeta=[];
 for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i);const tc=await pg.getTextContent();
-const meta=parseMeta(itemsToText(tc.items));
+const meta=parseMeta(itemsToText(tc.items),tc.items);
 const pv=pg.getViewport({scale:1});
 meta.bounds=contentBounds(tc.items,pv.width,pv.height);
 pageMeta.push(meta);}
 window._firstName=pageMeta[0]&&pageMeta[0].name;demoIdx=0;rotateGreeting();
+const ch=$('custAutoHint');
+if(window._firstName){ch.textContent='Customer auto-detect: '+window._firstName+' — greeting me yahi naam aayega.';ch.classList.add('show');}
+else{ch.textContent='Customer naam label se nahi mila — greeting me "Customer" aayega.';ch.classList.add('show');}
+/* preview best-effort, naam/meta ke baad */
+try{const page=await doc.getPage(1);const vp=page.getViewport({scale:1.7});const cv=$('prevCanvas');cv.width=vp.width;cv.height=vp.height;
+await page.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
+$('prevWrap').classList.remove('hidden');$('prevNote').classList.remove('hidden');
+$('prevToggle').classList.remove('hidden');$('prevToggle').textContent='Preview chhupao';}catch(e){}
 /* store name label se auto-catch */
 const autoStore=(pageMeta.find(m=>m.store)||{}).store;
 if(autoStore){const inp=$('storeName');
 if(!inp.value.trim()||inp.dataset.auto==='1'){inp.value=autoStore;inp.dataset.auto='1';}
 const hint=$('storeAutoHint');hint.textContent='Label se auto-detect: '+autoStore+' — badalna ho to upar edit kar do.';
-hint.classList.add('show');saveSettings();refreshStampPreview();
-setStatus('PDF loaded: '+pageCount+' label(s) · Store: '+autoStore+(window._firstName?' · Customer: '+window._firstName:'')+'. Ab Download PDF dabao — file auto-download ho jayegi.','ok');}
+hint.classList.add('show');saveSettings();refreshStampPreview();}
+setStatus('PDF loaded: '+pageCount+' label(s)'+(autoStore?' · Store: '+autoStore:'')+(window._firstName?' · Customer: '+window._firstName:'')+'. Ab Download PDF dabao — file auto-download ho jayegi.','ok');
 requestAnimationFrame(positionCropBox);
 }catch(e){/* preview optional, download phir bhi chalega */}}
-function itemsToText(items){let lines={};
-items.forEach(it=>{const y=Math.round(it.transform[5]);(lines[y]=lines[y]||[]).push(it.str);});
-return Object.keys(lines).sort((a,b)=>b-a).map(y=>lines[y].join(' ')).join('\n');}
-$('prevToggle').onclick=()=>{const w=$('prevWrap'),open=w.classList.contains('hidden');
-w.classList.toggle('hidden',!open);$('prevNote').classList.toggle('hidden',!open);
-$('prevToggle').textContent=open?'Preview chhupao':'Label preview dekho';if(open)requestAnimationFrame(positionCropBox);};
-async function pageText(page){const tc=await page.getTextContent();let lines={},out=[];
-tc.items.forEach(it=>{const y=Math.round(it.transform[5]);(lines[y]=lines[y]||[]).push(it.str);});
-Object.keys(lines).sort((a,b)=>b-a).forEach(y=>out.push(lines[y].join(' ')));return out.join('\n');}
-function cleanName(s){if(!s)return null;s=s.replace(/[^A-Za-z .'-]/g,' ').replace(/\s+/g,' ').trim();
-if(/\b(pvt|ltd|llp|enterprise|enterprises|traders|store|hub|online)\b/i.test(s))return null;
-const bad=/^(address|phone|mobile|pin|order|invoice|ship|deliver|customer|name|india|state|city|id|od|prepaid|cod|pickup|return)$/i;
-if(s.split(' ').some(w=>bad.test(w)))return null;
-const words=s.split(' ').filter(w=>w.length>1&&!bad.test(w));if(!words.length)return null;
-return words.slice(0,3).map(w=>w[0].toUpperCase()+w.slice(1).toLowerCase()).join(' ');}
+/* position-aware text: pdf.js items ko line (y) + column segment (x gap) me todo,
+   taaki right column (Valmo/Pickup/QR side) ka text customer naam me na mile */
+function itemsToLines(items){
+const rows=(items||[]).filter(it=>it&&it.str&&it.str.trim()).map(it=>({
+x:it.transform[4],y:it.transform[5],w:it.width||0,
+h:Math.abs(it.height)||Math.hypot(it.transform[2],it.transform[3])||10,str:it.str.trim()}));
+rows.sort((a,b)=>b.y-a.y||a.x-b.x);
+const lines=[];
+rows.forEach(r=>{const tol=Math.max(2.5,r.h*0.45);
+let ln=lines.find(l=>Math.abs(l.y-r.y)<=tol);
+if(!ln){ln={y:r.y,items:[]};lines.push(ln);}
+ln.items.push(r);});
+lines.sort((a,b)=>b.y-a.y);
+lines.forEach(ln=>{ln.items.sort((a,b)=>a.x-b.x);ln.segs=[];
+ln.items.forEach(r=>{const last=ln.segs[ln.segs.length-1];
+if(last&&r.x-last.end<=28){last.text+=(r.x-last.end>1.2?' ':'')+r.str;last.end=Math.max(last.end,r.x+r.w);}
+else ln.segs.push({x:r.x,end:r.x+r.w,text:r.str});});
+ln.text=ln.segs.map(g=>g.text).join(' | ');});
+return lines;}
+function itemsToText(items){return itemsToLines(items).map(l=>l.text).join('\n');}
+async function pageText(page){const tc=await page.getTextContent();return itemsToText(tc.items);}
+function cleanName(s){if(!s)return null;
+s=String(s).split('|')[0].replace(/\s+-\s+.*$/,'').replace(/,.*$/,'');
+s=s.replace(/^(mr|mrs|ms|miss|shri|smt)\.?\s+/i,'');
+s=s.replace(/[^A-Za-z .'-]/g,' ').replace(/\s+/g,' ').trim();
+if(s.length<3||s.length>42)return null;
+if(/\b(pvt|ltd|llp|enterprise|enterprises|traders|store|hub|online|valmo|pickup|prepaid|cod|invoice|order|address|return|deliver|delivery|ship|customer|india|phone|mobile|pin|gstin|tax|product|details|qty|sku)\b/i.test(s))return null;
+const words=s.split(' ').filter(w=>w.length>1);
+if(!words.length||words.length>4)return null;
+if(words.some(w=>/^[A-Z]{2,}$/.test(w)&&w.length>3&&s===s.toUpperCase())){/* ALL CAPS naam ok */}
+return words.slice(0,3).map(w=>w.split('-').map(p=>p?p[0].toUpperCase()+p.slice(1).toLowerCase():p).join('-')).join(' ');}
+function nameCandidate(raw){if(!raw)return null;
+let t=String(raw).replace(/^\s*(customer address|delivery address|shipping address|ship to|deliver to|bill to\s*\/\s*ship to|bill to|customer name|name)\s*[:\-]?\s*/i,'');
+return cleanName(t.split(/\d/)[0]);}
+function extractNameFromItems(items){
+const lines=itemsToLines(items);if(!lines.length)return null;
+const anchors=[
+{re:/customer address|delivery address|shipping address/i,after:false},
+{re:/bill to\s*\/\s*ship to|bill to|ship to|deliver to|delivery to/i,after:true},
+{re:/customer name/i,after:true}];
+for(const a of anchors){
+for(let i=0;i<lines.length;i++){
+const seg=lines[i].segs.find(g=>a.re.test(g.text));if(!seg)continue;
+/* same segment me label ke baad naam (Ship To: Rahul Verma / BILL TO ... Ajmer Singh - ...) */
+const rest=seg.text.replace(a.re,'').replace(/^\s*[:\-]\s*/,'').trim();
+if(rest&&rest.length>2){const n=nameCandidate(rest);if(n)return n;}
+/* agli lines me wahi column (x anchor ke paas) ka pehla segment = naam */
+for(let j=i+1;j<Math.min(lines.length,i+5);j++){
+if(lines[i].y-lines[j].y>70)break;
+const cand=lines[j].segs.filter(g=>g.x>=seg.x-18&&g.x<=seg.x+70)
+.sort((p,q)=>Math.abs(p.x-seg.x)-Math.abs(q.x-seg.x))[0];
+if(!cand)continue;
+if(/^\d/.test(cand.text.trim()))continue;
+const n=nameCandidate(cand.text);if(n)return n;
+break;}}}
+return null;}
 function extractName(text){if(!text)return null;
-const pats=[/Customer Address[^\n]*\n\s*([A-Za-z][A-Za-z .'-]{2,40})/i,
-/Delivery Address[^\n]*\n\s*([A-Za-z][A-Za-z .'-]{2,40})/i,
-/Ship To:?[^\n]*\n\s*([A-Za-z][A-Za-z .'-]{2,40})/i,
-/Customer Address\s*\n\s*([A-Za-z][A-Za-z .'-]{2,40})/i,
-/BILL TO[^\n]*\n\s*([A-Za-z][A-Za-z .'-]{2,40}?)(?:\s*-|\n)/i,
-/Customer Name\s*[:\-]?\s*([A-Za-z][A-Za-z .'-]{2,40})/i,
-/Ship To\s*[:\-]\s*([A-Za-z][A-Za-z .'-]{2,40})/i,
-/Deliver To\s*[:\-]?\s*([A-Za-z][A-Za-z .'-]{2,40})/i,
-/Delivery Address\s*[:\-]?\s*\n?\s*([A-Za-z][A-Za-z .'-]{2,40})/i,
-/Ship To\s*[:\-]?\s*\n\s*([A-Za-z][A-Za-z .'-]{2,40})/i,
-/BILL TO[^\n]*\n\s*([A-Za-z][A-Za-z .'-]{2,40})/i];
-for(const p of pats){const m=text.match(p);if(m){const n=cleanName(m[1].split(/\d/)[0]);if(n)return n;}}return null;}
+const pats=[/Customer Address[^\n|]*\n\s*([^|\n]+)/i,
+/Delivery Address[^\n|]*\n\s*([^|\n]+)/i,
+/Shipping Address[^\n|]*\n\s*([^|\n]+)/i,
+/BILL TO[^\n]*\n\s*([^|\n]+)/i,
+/Ship To\s*[:\-]\s*([^|\n]+)/i,
+/Ship To[^\n|]*\n\s*([^|\n]+)/i,
+/Deliver To\s*[:\-]?\s*([^|\n]+)/i,
+/Customer Name\s*[:\-]?\s*([^|\n]+)/i];
+for(const p of pats){const m=text.match(p);if(m){const n=nameCandidate(m[1]);if(n)return n;}}return null;}
 function setStatus(html,cls){const s=$('status');s.innerHTML=html;s.className='status '+(cls||'');}
 function setMergeStatus(html,cls){const s=$('mergeStatus');s.innerHTML=html;s.className='status '+(cls||'');}
 function offerDownload(bytes,name,statusFn){
