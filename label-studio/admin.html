@@ -461,6 +461,8 @@ async function pgTickets(){
 window.replyTicket=async id=>{await api(SA+'/tickets/'+id,{method:'PATCH',body:JSON.stringify({status:$('st-'+id).value,adminReply:$('rep-'+id).value})});alert('Ticket update ho gaya');render();};
 async function pgSettings(){
   const d=await api(SA+'/settings');const s=d.settings;
+  let ai={configured:false,dailyLimit:3,usageToday:0,usageTotal:0,recent:[]};
+  try{ai=await api(SA+'/ai-settings');}catch(e){}
   $('pageBody').innerHTML='<div class="grid g2"><div class="card"><h3 style="color:var(--navy)"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1.5 14h5M9.5 8h5M17.5 16h5"/></svg> Platform Settings</h3>'+
   '<label class="f">Announcement Banner (seller dashboard par dikhega)</label><input id="setAnn" value="'+esc(s.announcement||'')+'" placeholder="e.g. Naya tool launch ho gaya!">'+
   '<label class="f">Support WhatsApp</label><input id="setWa" value="'+esc(s.supportWhatsapp||'9977077027')+'">'+
@@ -470,8 +472,33 @@ async function pgSettings(){
   '<div class="card"><h3 style="color:var(--navy)"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg> Sab Sellers Ko Notification Bhejo</h3>'+
   '<label class="f">Title</label><input id="annTitle" placeholder="Naya feature aa gaya!">'+
   '<label class="f">Message</label><textarea id="annBody" rows="3"></textarea>'+
-  '<button class="btn" style="margin-top:14px" onclick="announce()">Bhejo</button><div class="okmsg" id="annOk"></div></div></div>';
+  '<button class="btn" style="margin-top:14px" onclick="announce()">Bhejo</button><div class="okmsg" id="annOk"></div></div></div>'+
+  '<div class="card" style="margin-top:16px"><h3 style="color:var(--navy)">Gemini AI Image Generation</h3>'+
+  '<p class="mut" style="margin:6px 0 4px">Image Generator ke White Background / AI Background ke liye Gemini API key. Key server par encrypted store hoti hai, website par kabhi nahi dikhti.</p>'+
+  '<p style="margin:8px 0"><b>Status:</b> '+(ai.configured?'<span style="color:var(--ok,#1a7f4b);font-weight:800">Connected</span> ('+esc(ai.maskedKey||'')+(ai.source==='env'?', server env se':'')+')':'<span style="color:#b3261e;font-weight:800">AI setup pending hai</span> — key set karo')+'</p>'+
+  '<label class="f">Gemini API Key (aistudio.google.com → Get API key)</label>'+
+  '<input id="aiKey" type="password" autocomplete="off" placeholder="'+(ai.configured?'Nayi key dalne par purani replace ho jayegi':'AIza... key yahan paste karo')+'">'+
+  '<label class="f">Daily Limit per seller/IP (0 = unlimited)</label>'+
+  '<input id="aiLimit" type="number" min="0" max="1000" value="'+(ai.dailyLimit!=null?ai.dailyLimit:3)+'">'+
+  '<p class="mut" style="margin-top:10px">Aaj AI images bani: <b>'+(ai.usageToday||0)+'</b> · Kul ab tak: <b>'+(ai.usageTotal||0)+'</b></p>'+
+  '<div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn" onclick="saveAiSettings()">AI Settings Save Karo</button>'+
+  (ai.configured&&ai.source!=='env'?'<button class="btn" style="background:#fff;color:#b3261e;border:1.5px solid #b3261e" onclick="clearAiKey()">Key Hatao</button>':'')+
+  '</div><div class="okmsg" id="aiOk"></div>'+
+  (ai.recent&&ai.recent.length?'<h4 style="color:var(--navy);margin:18px 0 8px">Recent AI Usage</h4><table><tr><th>Mode</th><th>Category</th><th>Result</th><th>Samay</th></tr>'+
+   ai.recent.map(r=>'<tr><td>'+esc(r.mode||'-')+'</td><td>'+esc(r.category||'-')+'</td><td>'+(r.success?'<b style="color:var(--ok,#1a7f4b)">Success</b>':'<span style="color:#b3261e">Fail</span>')+'</td><td>'+new Date(r.createdAt).toLocaleString('en-IN')+'</td></tr>').join('')+'</table>':'')+
+  '</div>';
 }
+window.saveAiSettings=async()=>{
+  const body={dailyLimit:Number($('aiLimit').value)||0};
+  const k=$('aiKey').value.trim();if(k)body.geminiApiKey=k;
+  try{const j=await api(SA+'/ai-settings',{method:'PATCH',body:JSON.stringify(body)});
+   $('aiKey').value='';
+   $('aiOk').textContent=j.configured?'AI settings save ho gayi — Gemini connected hai ('+(j.maskedKey||'')+').':'Daily limit save ho gaya. Key abhi set nahi hai.';
+   setTimeout(render,900);
+  }catch(e){$('aiOk').textContent=e.message;}
+};
+window.clearAiKey=async()=>{if(!confirm('Gemini API key hata dein? AI image generation band ho jayegi.'))return;
+  await api(SA+'/ai-settings',{method:'PATCH',body:JSON.stringify({clearKey:true})});render();};
 window.saveSettings=async()=>{
   await api(SA+'/settings',{method:'PATCH',body:JSON.stringify({announcement:$('setAnn').value,supportWhatsapp:$('setWa').value,
   registrationOpen:$('setReg').checked,maintenance:$('setMaint').checked})});

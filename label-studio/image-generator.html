@@ -1204,7 +1204,7 @@ header#hdr .navlinks{gap:22px;font-size:15px}
     <label class="ig-sw"><input type="checkbox" id="optAi" aria-label="Change Background AI Style"><i></i></label>
    </div>
   </div>
-  <p class="ig-optnote">Note: White/AI background ke liye professional ML background-removal model browser me chalta hai — pehli baar model download hone me thoda time lagega, phir cache se fast hoga. Image server par nahi jati.</p>
+  <p class="ig-optnote">Note: White/AI background ab <b>Gemini AI</b> se professional generate hota hai (product waisa ka waisa, background naya). Iske liye image secure server par bheji jati hai. Roz ki free AI limit hai — limit ke baad browser wala option milega.</p>
   <button class="btn ig-gen" id="genBtn">Generate Images</button>
   <div id="mlProg" style="display:none;margin-top:12px"><div style="height:10px;background:#e8eef2;border-radius:99px;overflow:hidden"><div id="mlBar" style="height:100%;width:0%;background:linear-gradient(90deg,#008a9e,#00c2a8);border-radius:99px;transition:width .3s"></div></div><p id="mlTxt" style="font-size:13px;color:var(--mut);margin-top:6px;font-weight:700">AI background removal ready ho raha hai…</p></div>
   <div class="ig-err" id="igErr"></div>
@@ -1625,7 +1625,12 @@ function makeVariant(v,opts,idx,cut){
  const b=Math.round(S*0.035),inner=S-b*2;
  ctx.save();ctx.beginPath();ctx.rect(b,b,inner,inner);ctx.clip();
  let mode='Original';
- if(opts.ai){
+ if(opts.aiImg){
+  mode=opts.aiModeLabel||'AI Background';
+  const scale=Math.max(inner/opts.aiImg.naturalWidth,inner/opts.aiImg.naturalHeight);
+  const w=opts.aiImg.naturalWidth*scale,h=opts.aiImg.naturalHeight*scale;
+  ctx.drawImage(opts.aiImg,(S-w)/2,(S-h)/2,w,h);
+ }else if(opts.ai){
   const bd=BACKDROPS[idx%BACKDROPS.length];mode='AI · '+bd.name;
   drawBackdrop(ctx,bd,b,b,inner);
   drawCutoutContain(ctx,cut,b,b,inner,true);
@@ -1644,6 +1649,33 @@ function makeVariant(v,opts,idx,cut){
  return c;
 }
 let variants=[];
+/* --- Gemini AI background (backend, key server-side) --- */
+let aiCache={for:null,white:null,studio:null};
+async function generateWithGemini(mode){
+ if(aiCache.for===imgObj&&aiCache[mode])return aiCache[mode];
+ const MAX=1024,sc=Math.min(1,MAX/Math.max(imgObj.naturalWidth,imgObj.naturalHeight));
+ const c=document.createElement('canvas');
+ c.width=Math.round(imgObj.naturalWidth*sc);c.height=Math.round(imgObj.naturalHeight*sc);
+ c.getContext('2d').drawImage(imgObj,0,0,c.width,c.height);
+ const dataUrl=c.toDataURL('image/jpeg',0.88);
+ const headers={'Content-Type':'application/json'};
+ try{const st=localStorage.getItem('gbcSellerToken');if(st)headers.Authorization='Bearer '+st;}catch(e){}
+ let r;
+ try{
+  r=await fetch(API+'/sellerhub/ai-image',{method:'POST',headers,body:JSON.stringify({
+   mode,category:selected.length?selected[0].name:'',mimeType:'image/jpeg',
+   imageBase64:dataUrl.split(',')[1]})});
+ }catch(e){throw new Error('Server se connect nahi ho paya — internet check karke dobara try karo.');}
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok)throw new Error(j.error||'AI image generate nahi ho payi, dobara try karo.');
+ const im=await new Promise((res,rej)=>{const i=new Image();
+  i.onload=()=>res(i);i.onerror=()=>rej(new Error('AI image load nahi hui, dobara try karo.'));
+  i.src='data:'+(j.mimeType||'image/png')+';base64,'+j.imageBase64;});
+ if(aiCache.for!==imgObj)aiCache={for:imgObj,white:null,studio:null};
+ aiCache[mode]=im;
+ if(j.remainingToday!=null)$('igErr').textContent='AI image ready. Aaj ki free AI limit me '+j.remainingToday+' image aur bachi hai.';
+ return im;
+}
 $('genBtn').onclick=async()=>{
  $('igErr').textContent='';
  if(!selected.length){$('igErr').textContent='Pehle kam se kam 1 category select karo.';catInput.focus();window.scrollTo({top:0,behavior:'smooth'});return;}
@@ -1651,7 +1683,25 @@ $('genBtn').onclick=async()=>{
  const btn=$('genBtn');btn.disabled=true;btn.textContent='Generating…';
  const opts={white:$('optWhite').checked,sticker:$('optSticker').checked,ai:$('optAi').checked};
  let cut=null;
- if(opts.white||opts.ai){
+ if((opts.white||opts.ai)&&!window._forceML){
+  $('mlProg').style.display='block';
+  $('mlBar').style.width='15%';$('mlTxt').textContent='Gemini AI se professional background generate ho raha hai…';
+  try{
+   const aiImg=await generateWithGemini(opts.ai?'studio':'white');
+   opts.aiImg=aiImg;
+   opts.aiModeLabel=opts.ai?'AI Studio Background':'AI White Background';
+   $('mlBar').style.width='100%';$('mlTxt').textContent='AI background ready hai';
+  }catch(e){
+   $('mlProg').style.display='none';
+   btn.disabled=false;btn.textContent='Generate Images';
+   $('igErr').innerHTML=(e.message||'AI image generate nahi ho payi.')+
+    '<br><button type="button" class="btn" id="mlFallbackBtn" style="margin-top:10px;padding:11px 18px">Browser ML se banao (fallback)</button>';
+   $('mlFallbackBtn').onclick=()=>{window._forceML=true;$('igErr').textContent='';$('genBtn').click();};
+   return;
+  }
+  setTimeout(()=>{$('mlProg').style.display='none';},900);
+ }else if(opts.white||opts.ai){
+  window._forceML=false;
   $('mlProg').style.display='block';
   cut=await makeCutoutML((pct,txt)=>{$('mlBar').style.width=pct+'%';$('mlTxt').textContent=txt;});
   setTimeout(()=>{$('mlProg').style.display='none';},900);
