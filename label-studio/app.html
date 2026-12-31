@@ -192,9 +192,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(0,174,239,.45);bo
 .side{width:248px;padding:22px 14px;background:linear-gradient(180deg,#0A1A2F,#013C48)}
 .side nav{margin-top:14px;gap:2px}
 .navgroup{color:#7fa8bc;font-size:10.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;padding:14px 12px 5px}
-.side nav button{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;font-size:13.5px;font-weight:600;color:#c4dde9;transition:background .15s,color .15s;text-align:left;width:100%}
-.side nav button .ic-svg{width:17px;height:17px;flex:none;opacity:.85}
-.side nav button:hover{background:rgba(255,255,255,.09);color:#fff}
+.side nav button,.side nav a{display:flex;align-items:center;gap:10px;text-decoration:none;box-sizing:border-box;padding:9px 12px;border-radius:10px;font-size:13.5px;font-weight:600;color:#c4dde9;transition:background .15s,color .15s;text-align:left;width:100%}
+.side nav button .ic-svg,.side nav a .ic-svg{width:17px;height:17px;flex:none;opacity:.85}
+.side nav button:hover,.side nav a:hover{background:rgba(255,255,255,.09);color:#fff}
 .side nav button.on{background:linear-gradient(90deg,rgba(0,174,239,.28),rgba(0,174,239,.12));color:#fff;box-shadow:inset 3px 0 0 var(--teal)}
 .sideuser{margin-top:24px;padding:14px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);border-radius:14px;font-size:13px}
 .side-logout{margin-top:12px;width:100%;justify-content:center}
@@ -352,7 +352,9 @@ async function enterDash(){
   $('planBadge').textContent=(ME.plan?ME.plan.name:'Free').toUpperCase()+' PLAN';
   if(ME.settings&&ME.settings.announcement)$('announce').innerHTML='<div class="card" style="margin-bottom:16px;background:#fff8e1;border-color:#f3ddae"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg> '+esc(ME.settings.announcement)+'</div>';
   const GROUPS={overview:'Overview',accounts:'My Business',shipping:'Seller Tools',notifications:'Account',help:'Support'};
-  $('sideNav').innerHTML=PAGES.map(([k,label])=>(GROUPS[k]?'<div class="navgroup">'+GROUPS[k]+'</div>':'')+'<button data-p="'+k+'" class="'+(k===page?'on':'')+'">'+label+'</button>').join('');
+  const EXT='<a href="tools.html"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg> All Tools</a>'
+  +'<a href="extension.html"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v3a2 2 0 1 0 4 0h2v6h-3a2 2 0 1 0 0 4h3v5H9v-3a2 2 0 1 0-4 0H3V9h3a2 2 0 1 0 0-4H3V3h6z" transform="scale(.92) translate(1 1)"/></svg> Chrome Extension</a>';
+  $('sideNav').innerHTML=PAGES.map(([k,label])=>(GROUPS[k]?'<div class="navgroup">'+GROUPS[k]+'</div>':'')+'<button data-p="'+k+'" class="'+(k===page?'on':'')+'">'+label+'</button>'+(k==='shipping'?EXT:'')).join('');
   document.querySelectorAll('#sideNav button').forEach(b=>b.onclick=()=>{page=b.dataset.p;toggleSide(false);render();});
   render();
 }
