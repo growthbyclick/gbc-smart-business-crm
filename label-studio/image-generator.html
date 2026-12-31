@@ -1120,6 +1120,22 @@ header#hdr .navlinks{gap:22px;font-size:15px}
 .var-rate b{font-size:21px;color:var(--ok)}
 .var-cat{display:inline-block;background:#e6f6fa;color:var(--deep);font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;margin:8px 0 12px}
 .var-dl{width:100%;padding:12px;border-radius:12px}
+
+.ig-opts{margin:18px 0 4px;border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+.ig-opt{display:flex;align-items:center;gap:14px;padding:15px 16px;background:#fff}
+.ig-opt+.ig-opt{border-top:1px solid #eef2f2}
+.ig-opt .ot{flex:1;min-width:0}
+.ig-opt .ot b{display:block;color:var(--ink);font-size:15.5px}
+.ig-opt .ot small{display:block;color:var(--mut);font-size:13px;margin-top:2px;line-height:1.45}
+.ig-sw{position:relative;width:56px;height:32px;flex:none}
+.ig-sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}
+.ig-sw i{position:absolute;inset:0;background:#c9d4d6;border-radius:999px;transition:.25s}
+.ig-sw i:before{content:'';position:absolute;width:26px;height:26px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.25s cubic-bezier(.22,1,.36,1);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.ig-sw input:checked+i{background:var(--teal)}
+.ig-sw input:checked+i:before{transform:translateX(24px)}
+.ig-sw input:focus-visible+i{box-shadow:0 0 0 4px rgba(0,180,200,.25)}
+.ig-optnote{font-size:12.5px;color:var(--mut);margin-top:10px;line-height:1.5}
+.var-mode{display:inline-block;background:#fdf3e0;color:#8a5a00;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;margin:0 0 12px 6px}
 .ig-honest{background:#fff8ec;border:1px solid #f3dfba;color:#7a5a17;border-radius:14px;padding:13px 16px;font-size:13.5px;margin-top:16px}
 .ig-recent{display:none}
 .ig-recent.show{display:block}
@@ -1172,7 +1188,23 @@ header#hdr .navlinks{gap:22px;font-size:15px}
 
  <div class="ig-card">
   <h2><span class="ig-step">3</span>Generate Images</h2>
-  <p class="sub">8 variants banenge — alag border colour, sticker aur crop ke saath. Jo pasand aaye download karke Meesho first image me lagao.</p>
+  <p class="sub">8 variants banenge — alag border colour aur crop ke saath. Neeche ke options se White Background, Stickers aur AI Background control karo. Jo pasand aaye download karke Meesho first image me lagao.</p>
+  
+  <div class="ig-opts" role="group" aria-label="Image options">
+   <div class="ig-opt">
+    <div class="ot"><b>White Background</b><small>Enable karne par image ka background white ho jayega. Disable rakho to original background rahega.</small></div>
+    <label class="ig-sw"><input type="checkbox" id="optWhite" aria-label="White Background"><i></i></label>
+   </div>
+   <div class="ig-opt">
+    <div class="ot"><b>Stickers</b><small>Enable karne par BEST QUALITY / HOT SALE jaise stickers aayenge. Disable rakho to sirf border rahega, sticker nahi.</small></div>
+    <label class="ig-sw"><input type="checkbox" id="optSticker" aria-label="Stickers" checked><i></i></label>
+   </div>
+   <div class="ig-opt">
+    <div class="ot"><b>Change Background — AI Style</b><small>Enable karne par product premium studio backdrops (Ivory Studio, Teal Premium, Festive Warm, Marble Luxury) par ultra realistic style me lagega, har variant me alag backdrop.</small></div>
+    <label class="ig-sw"><input type="checkbox" id="optAi" aria-label="Change Background AI Style"><i></i></label>
+   </div>
+  </div>
+  <p class="ig-optnote">Note: Ye AI Background presets hain jo browser me product cutout par lagte hain. Server AI key configure hone par true AI background generation enable hoga.</p>
   <button class="btn ig-gen" id="genBtn">Generate Images</button>
   <div class="ig-err" id="igErr"></div>
   <div class="details-bar" id="detailsBar"></div>
@@ -1339,7 +1371,7 @@ function loadFile(f){
  if(!/^image\//.test(f.type)){$('igErr').textContent='Sirf image file upload karo (JPG/PNG).';return;}
  if(f.size>25*1024*1024){$('igErr').textContent='Image 25MB se badi hai, chhoti image upload karo.';return;}
  const url=URL.createObjectURL(f);const im=new Image();
- im.onload=()=>{imgObj=im;imgName=f.name;
+ im.onload=()=>{imgObj=im;imgName=f.name;cutoutCache=null;cutoutFor=null;
   $('prevImg').src=url;
   $('prevMeta').innerHTML='<b style="color:var(--ink)">'+f.name.replace(/</g,'&lt;')+'</b><br>'+im.naturalWidth+' × '+im.naturalHeight+' px · '+(f.size/1024/1024).toFixed(2)+' MB<br><button type="button" id="changeImg" style="background:none;border:0;color:var(--teal2);font-weight:800;cursor:pointer;padding:0;font-family:inherit">Image change karo</button>';
   $('prev').classList.add('show');
@@ -1384,16 +1416,130 @@ function drawSticker(ctx,v,S){
  else ctx.fillText(words[0],0,0);
  ctx.restore();
 }
-function makeVariant(v){
+/* --- background cutout (edge flood-fill, browser me hi) --- */
+let cutoutCache=null,cutoutFor=null;
+function makeCutout(){
+ if(cutoutFor===imgObj&&cutoutCache)return cutoutCache;
+ const MAX=900,sc=Math.min(1,MAX/Math.max(imgObj.naturalWidth,imgObj.naturalHeight));
+ const w=Math.max(2,Math.round(imgObj.naturalWidth*sc)),h=Math.max(2,Math.round(imgObj.naturalHeight*sc));
+ const c=document.createElement('canvas');c.width=w;c.height=h;
+ const ctx=c.getContext('2d');ctx.drawImage(imgObj,0,0,w,h);
+ let data;
+ try{data=ctx.getImageData(0,0,w,h);}catch(e){cutoutCache=c;cutoutFor=imgObj;return c;}
+ const px=data.data,n=w*h;
+ // agar image me pehle se transparency hai to wahi cutout hai
+ let transparent=0;for(let i=3;i<px.length;i+=16)if(px[i]<200)transparent++;
+ if(transparent>px.length/16*0.02){cutoutCache=c;cutoutFor=imgObj;return c;}
+ // do pass flood-fill: pehla outer frame/border, doosra andar ka background
+ const TOL=26,FEATHER=60;
+ for(let pass=0;pass<2;pass++){
+  // current opaque bbox
+  let bx0=w,by0=h,bx1=-1,by1=-1;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(px[(y*w+x)*4+3]>24){
+   if(x<bx0)bx0=x;if(x>bx1)bx1=x;if(y<by0)by0=y;if(y>by1)by1=y;}}
+  if(bx1<0)break;
+  // palette: sirf dominant background colours (top + upar wali sides; bottom par product chhuta hai)
+  const raw=[],step=Math.max(1,Math.floor(Math.max(bx1-bx0,by1-by0)/80));
+  const addRaw=(x,y)=>{const i=(y*w+x)*4;if(px[i+3]>24)raw.push([px[i],px[i+1],px[i+2]]);};
+  for(let x=bx0;x<=bx1;x+=step)addRaw(x,by0);
+  const sideEnd=by0+Math.round((by1-by0)*0.55);
+  for(let y=by0;y<=sideEnd;y+=step){addRaw(bx0,y);addRaw(bx1,y);}
+  const clusters={};
+  raw.forEach(c=>{const k=(c[0]>>5)+','+(c[1]>>5)+','+(c[2]>>5);
+   if(!clusters[k])clusters[k]={n:0,r:0,g:0,b:0};
+   const cl=clusters[k];cl.n++;cl.r+=c[0];cl.g+=c[1];cl.b+=c[2];});
+  const pal=Object.values(clusters).filter(cl=>cl.n>=raw.length*0.04)
+   .map(cl=>[cl.r/cl.n,cl.g/cl.n,cl.b/cl.n]);
+  if(!pal.length)break;
+  const distToPal=i=>{let m=1e9;const r=px[i],g=px[i+1],b=px[i+2];
+   for(let k=0;k<pal.length;k++){const dr=r-pal[k][0],dg=g-pal[k][1],db=b-pal[k][2];
+    const d=dr*dr+dg*dg+db*db;if(d<m)m=d;}return Math.sqrt(m);};
+  const bg=new Uint8Array(n),stack=[];
+  const pushBg=(x,y)=>{if(x<0||y<0||x>=w||y>=h)return;const id=y*w+x;if(bg[id])return;
+   if(px[id*4+3]<=24||distToPal(id*4)<=FEATHER){bg[id]=1;stack.push(id);}};
+  for(let x=bx0;x<=bx1;x++){pushBg(x,by0);pushBg(x,by1);}
+  for(let y=by0;y<=by1;y++){pushBg(bx0,y);pushBg(bx1,y);}
+  while(stack.length){const id=stack.pop(),x=id%w,y=(id/w)|0;
+   pushBg(x-1,y);pushBg(x+1,y);pushBg(x,y-1);pushBg(x,y+1);}
+  let removed=0;
+  for(let id=0;id<n;id++){if(!bg[id])continue;const i=id*4;
+   if(px[i+3]<=24)continue;const d=distToPal(i);
+   const a=d<=TOL?0:Math.round(255*(d-TOL)/(FEATHER-TOL));
+   if(a<px[i+3]){px[i+3]=a;removed++;}}
+  if(!removed)break;
+ }
+ ctx.putImageData(data,0,0);
+ // product bounding box crop
+ let minX=w,minY=h,maxX=0,maxY=0,found=false;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(px[(y*w+x)*4+3]>24){
+  found=true;if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y;}}
+ if(found&&(maxX-minX)>w*0.08&&(maxY-minY)>h*0.08){
+  const pad=Math.round(Math.max(w,h)*0.015);
+  minX=Math.max(0,minX-pad);minY=Math.max(0,minY-pad);
+  maxX=Math.min(w-1,maxX+pad);maxY=Math.min(h-1,maxY+pad);
+  const cc=document.createElement('canvas');cc.width=maxX-minX+1;cc.height=maxY-minY+1;
+  cc.getContext('2d').drawImage(c,minX,minY,cc.width,cc.height,0,0,cc.width,cc.height);
+  cutoutCache=cc;
+ }else cutoutCache=c;
+ cutoutFor=imgObj;return cutoutCache;
+}
+/* --- AI-style studio backdrop presets --- */
+const BACKDROPS=[
+ {name:'Ivory Studio',top:'#fdf8ee',mid:'#f3e7d3',floor:'#e6d5ba',accent:'rgba(201,162,39,.35)'},
+ {name:'Teal Premium',top:'#e6f7f9',mid:'#bfe9ee',floor:'#8fd0d8',accent:'rgba(0,138,158,.35)'},
+ {name:'Festive Warm',top:'#fff3e2',mid:'#ffd9ae',floor:'#f2b879',accent:'rgba(217,119,6,.35)'},
+ {name:'Marble Luxury',top:'#f7f7f9',mid:'#e8e9ee',floor:'#cfd2da',accent:'rgba(120,128,145,.35)'}
+];
+function drawBackdrop(ctx,bd,x,y,size){
+ const g=ctx.createLinearGradient(0,y,0,y+size);
+ g.addColorStop(0,bd.top);g.addColorStop(0.68,bd.mid);g.addColorStop(0.681,bd.floor);g.addColorStop(1,bd.floor);
+ ctx.fillStyle=g;ctx.fillRect(x,y,size,size);
+ // soft arch glow peeche
+ const rg=ctx.createRadialGradient(x+size/2,y+size*0.42,size*0.05,x+size/2,y+size*0.42,size*0.55);
+ rg.addColorStop(0,'rgba(255,255,255,.75)');rg.addColorStop(1,'rgba(255,255,255,0)');
+ ctx.fillStyle=rg;ctx.fillRect(x,y,size,size);
+ ctx.save();ctx.strokeStyle=bd.accent;ctx.lineWidth=size*0.006;
+ ctx.beginPath();ctx.arc(x+size/2,y+size*0.68,size*0.36,Math.PI,0);ctx.stroke();
+ ctx.beginPath();ctx.arc(x+size/2,y+size*0.68,size*0.43,Math.PI,0);ctx.stroke();ctx.restore();
+ // floor soft shadow band
+ const fg=ctx.createLinearGradient(0,y+size*0.68,0,y+size);
+ fg.addColorStop(0,'rgba(0,0,0,.10)');fg.addColorStop(0.25,'rgba(0,0,0,0)');
+ ctx.fillStyle=fg;ctx.fillRect(x,y+size*0.68,size,size*0.32);
+}
+function drawCutoutContain(ctx,cut,x,y,size,shadow){
+ const pad=size*0.07,avail=size-pad*2;
+ const sc=Math.min(avail/cut.width,avail/cut.height);
+ const w=cut.width*sc,h=cut.height*sc,dx=x+(size-w)/2,dy=y+(size-h)/2;
+ if(shadow){ctx.save();
+  ctx.fillStyle='rgba(30,30,40,.16)';
+  ctx.beginPath();ctx.ellipse(x+size/2,dy+h+size*0.012,w*0.32,size*0.02,0,0,Math.PI*2);ctx.fill();
+  ctx.shadowColor='rgba(30,30,40,.35)';ctx.shadowBlur=size*0.03;ctx.shadowOffsetY=size*0.012;
+  ctx.drawImage(cut,dx,dy,w,h);ctx.restore();
+ }else ctx.drawImage(cut,dx,dy,w,h);
+}
+function makeVariant(v,opts,idx){
  const S=1200,c=document.createElement('canvas');c.width=S;c.height=S;
  const ctx=c.getContext('2d');
  ctx.fillStyle=v.border;ctx.fillRect(0,0,S,S);
  const b=Math.round(S*0.035),inner=S-b*2;
- const scale=Math.max(inner/imgObj.naturalWidth,inner/imgObj.naturalHeight)*v.zoom;
- const w=imgObj.naturalWidth*scale,h=imgObj.naturalHeight*scale;
  ctx.save();ctx.beginPath();ctx.rect(b,b,inner,inner);ctx.clip();
- ctx.drawImage(imgObj,(S-w)/2,(S-h)/2,w,h);ctx.restore();
- drawSticker(ctx,v,S);
+ let mode='Original';
+ if(opts.ai){
+  const bd=BACKDROPS[idx%BACKDROPS.length];mode='AI · '+bd.name;
+  drawBackdrop(ctx,bd,b,b,inner);
+  drawCutoutContain(ctx,makeCutout(),b,b,inner,true);
+ }else if(opts.white){
+  mode='White Background';
+  ctx.fillStyle='#ffffff';ctx.fillRect(b,b,inner,inner);
+  drawCutoutContain(ctx,makeCutout(),b,b,inner,false);
+ }else{
+  const scale=Math.max(inner/imgObj.naturalWidth,inner/imgObj.naturalHeight)*v.zoom;
+  const w=imgObj.naturalWidth*scale,h=imgObj.naturalHeight*scale;
+  ctx.drawImage(imgObj,(S-w)/2,(S-h)/2,w,h);
+ }
+ ctx.restore();
+ if(opts.sticker)drawSticker(ctx,v,S);
+ c._mode=mode;
  return c;
 }
 let variants=[];
@@ -1403,15 +1549,16 @@ $('genBtn').onclick=()=>{
  if(!imgObj){$('igErr').textContent='Pehle product image upload karo.';drop.scrollIntoView({behavior:'smooth',block:'center'});return;}
  const btn=$('genBtn');btn.disabled=true;btn.textContent='Generating…';
  setTimeout(()=>{
+  const opts={white:$('optWhite').checked,sticker:$('optSticker').checked,ai:$('optAi').checked};
   variants=VARIANTS.map((v,i)=>{
-   const canvas=makeVariant(v);
+   const canvas=makeVariant(v,opts,i);
    const cat=selected[i%selected.length];
-   return{canvas,cat,url:canvas.toDataURL('image/jpeg',0.9)};
+   return{canvas,cat,mode:canvas._mode,url:canvas.toDataURL('image/jpeg',0.9)};
   });
   $('grid').innerHTML=variants.map((v,i)=>
    '<div class="var-card"><img src="'+v.url+'" alt="Generated variant '+(i+1)+'"><div class="var-body">'+
    '<div class="var-rate"><small>SHIPPING RATE (EST.)</small><b>₹'+v.cat.rate+'</b></div>'+
-   '<span class="var-cat">'+v.cat.name+'</span>'+
+   '<span class="var-cat">'+v.cat.name+'</span><span class="var-mode">'+v.mode+'</span>'+
    '<button class="btn var-dl" data-dl="'+i+'">Download Image</button></div></div>').join('');
   $('grid').querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>requireDetails(()=>downloadVar(+b.dataset.dl)));
   $('resultsCard').classList.add('show');
@@ -1493,6 +1640,9 @@ $('regBtn').onclick=async()=>{const btn=$('regBtn');
  }catch(e){$('regErr').textContent=e.message;}
  btn.disabled=false;btn.textContent=pendingAction?'Save & Download':'Save Details';};
 renderDetailsBar();
+/* White Background aur AI Background ek saath nahi — ek on to doosra off */
+$('optWhite').addEventListener('change',e=>{if(e.target.checked)$('optAi').checked=false;});
+$('optAi').addEventListener('change',e=>{if(e.target.checked)$('optWhite').checked=false;});
 </script>
 
 </body></html>
